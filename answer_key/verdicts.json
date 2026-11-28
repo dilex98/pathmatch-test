@@ -1,0 +1,43 @@
+{
+ "_": "Human verdicts on answer_key/draft.json: tag -> right/wrong; missed skills per line.",
+ "batches": {
+  "1": "2026-11-28"
+ },
+ "tags": {
+  "1a": "right",
+  "1b": "right",
+  "2a": "wrong",
+  "3a": "right",
+  "4a": "wrong",
+  "5a": "right",
+  "6a": "right",
+  "7a": "right",
+  "8a": "wrong",
+  "9a": "wrong",
+  "9b": "wrong",
+  "10a": "right",
+  "11a": "wrong",
+  "12a": "right",
+  "13a": "right",
+  "14a": "right",
+  "14b": "right",
+  "15a": "right",
+  "15b": "right",
+  "16a": "right",
+  "17a": "right",
+  "17b": "right",
+  "17c": "right",
+  "18a": "right",
+  "18b": "right",
+  "19a": "right",
+  "20a": "right",
+  "20b": "right",
+  "21a": "right",
+  "22a": "right",
+  "22b": "right",
+  "23a": "right",
+  "24a": "right",
+  "25a": "right"
+ },
+ "missed": {}
+}
