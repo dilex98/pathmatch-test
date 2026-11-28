@@ -1,7 +1,8 @@
 {
  "_": "Human verdicts on answer_key/draft.json: tag -> right/wrong; missed skills per line.",
  "batches": {
-  "1": "2026-11-28"
+  "1": "2026-11-28",
+  "2": "2026-11-28 (no wrong ones given: recorded as all right, to confirm)"
  },
  "tags": {
   "1a": "right",
@@ -37,7 +38,65 @@
   "22b": "right",
   "23a": "right",
   "24a": "right",
-  "25a": "right"
+  "25a": "right",
+  "26a": "right",
+  "26b": "right",
+  "27a": "right",
+  "28a": "right",
+  "29a": "right",
+  "29b": "right",
+  "30a": "right",
+  "31a": "right",
+  "31b": "right",
+  "31c": "right",
+  "32a": "right",
+  "33a": "right",
+  "33b": "right",
+  "34a": "right",
+  "35a": "right",
+  "35b": "right",
+  "36a": "right",
+  "36b": "right",
+  "37a": "right",
+  "38a": "right",
+  "39a": "right",
+  "40a": "right",
+  "41a": "right",
+  "42a": "right",
+  "43a": "right",
+  "44a": "right",
+  "45a": "right",
+  "46a": "right",
+  "47a": "right",
+  "48a": "right",
+  "48b": "right",
+  "49a": "right",
+  "50a": "right",
+  "50b": "right"
  },
- "missed": {}
+ "missed": {
+  "33": [
+   "vendor relations"
+  ],
+  "35": [
+   "lean management",
+   "Kanban"
+  ],
+  "38": [
+   "KPI monitoring",
+   "report preparation"
+  ],
+  "39": [
+   "technical drafting (2D/3D modelling)"
+  ],
+  "40?": [
+   "data integrity (line 46 mentions data integrity; to confirm)"
+  ],
+  "47": [
+   "coordinating with different departments"
+  ],
+  "49": [
+   "communication skills"
+  ]
+ }
 }
