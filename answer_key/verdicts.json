@@ -3,7 +3,8 @@
  "batches": {
   "1": "2026-11-28",
   "2": "2026-11-28 (no wrong ones given: recorded as all right, to confirm)",
-  "3": "2026-11-28 (no wrong ones given: recorded as all right)"
+  "3": "2026-11-28 (no wrong ones given: recorded as all right)",
+  "4": "2026-11-28 (no wrong ones given: recorded as all right)"
  },
  "tags": {
   "1a": "right",
@@ -105,7 +106,42 @@
   "73a": "right",
   "74a": "right",
   "75a": "right",
-  "75b": "right"
+  "75b": "right",
+  "76a": "right",
+  "77a": "right",
+  "77b": "right",
+  "78a": "right",
+  "78b": "right",
+  "79a": "right",
+  "79b": "right",
+  "80a": "right",
+  "81a": "right",
+  "81b": "right",
+  "82a": "right",
+  "82b": "right",
+  "82c": "right",
+  "83a": "right",
+  "83b": "right",
+  "84a": "right",
+  "85a": "right",
+  "86a": "right",
+  "87a": "right",
+  "88a": "right",
+  "89a": "right",
+  "90a": "right",
+  "90b": "right",
+  "91a": "right",
+  "91b": "right",
+  "92a": "right",
+  "93a": "right",
+  "93b": "right",
+  "94a": "right",
+  "95a": "right",
+  "96a": "right",
+  "97a": "right",
+  "98a": "right",
+  "99a": "right",
+  "100a": "right"
  },
  "missed": {
   "33": [
@@ -156,6 +192,30 @@
   ],
   "70": [
    "decision making"
+  ],
+  "76": [
+   "coding"
+  ],
+  "78": [
+   "AI infrastructure"
+  ],
+  "84": [
+   "continuous improvement"
+  ],
+  "91": [
+   "leadership",
+   "teamwork",
+   "team management"
+  ],
+  "92": [
+   "quality control",
+   "maintenance"
+  ],
+  "95": [
+   "report analysis"
+  ],
+  "96": [
+   "compliance"
   ]
  }
 }
