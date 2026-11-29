@@ -68,6 +68,28 @@ shows only as a "please confirm" item.
 
 Hand checks of the AI on postings, 40 random finds each: 22 right (first version), 33, 34 and 33 right after the rules.
 
+## Version 3 (Nov 29): the applicant's own answers
+
+Dilex, on CV 4's first posting: some Gaps are things CV 4's person has done but did not write ("transportation costs",
+"order queues", "shipment status"). The AI is too shy to catch all of them, so the applicant can now answer.
+
+- **On each posting's keyword table**, a Gap asks "Do you have this?" with **Some of it -> Close** and **Yes -> Match**; a
+  Close offers **I have this fully -> Match**. A Match offers nothing (an answer only ever raises a keyword).
+- **A hint** under the Gap, when there is one: *"Our AI: your CV may show this (Order management): 'Analyze and generate
+  purchase orders.'"* when the posting's sentence and a CV sentence share a skill the bold reader sees in both (for a
+  dictionary skill, that very skill; never a skill the posting already counts as a Match); or *"Your CV mentions: ..."*
+  when a CV sentence uses the phrase's main (last) word ("transportation costs" -> "Calculated ... costs"). No hint is
+  better than a wrong one: a common last word ("information") gives none. On CV 4's first posting: 10 hints, all to a
+  sensible sentence (checked by hand).
+- **Nothing changes until the applicant recalculates.** After the first answer a bar asks: **Recalculate my top 10 now**,
+  or **Review the rest of my top 10 first**; then it waits ("3 keywords changed") with one button.
+- An answer counts in **every posting with the same keyword**, and is shown as **"You said you have this. Not written on
+  your CV."** wherever it appears. Score, card and table read the same rows, so their counts always agree (I-16).
+- Answers belong to **this CV** (fingerprint; the last 5 CVs are remembered, on this device only). Another CV starts with
+  none; **Remove** takes one back; "Remove my CV" removes them.
+
+Tests: `claims` (browser, desktop and phone, made-up CV): 45 checks. Every earlier suite still passes (428 checks in all).
+
 ## What to know
 
 - The AI is still shy: it finds about 1 skill in 7 that a sentence holds. What it says, it is nearly always right about.

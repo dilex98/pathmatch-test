@@ -37,7 +37,7 @@ function aiHeader(line){
   if(!ends&&big.length&&big.length<=8&&big.every(w=>/^[^A-Za-zÀ-ÿ]*[A-ZÀ-Þ0-9]/.test(w)))return true;
   return false;
 }
-function aiLines(base){
+function aiLines(base,minWords){
   const fold=s=>Reader.fold(s).replace(/ +/g," ").trim();
   const heads=new Set((CV_HEADINGS||[]).map(fold));
   const BUL=/^[\s•\-*·▪●◦–—>➢✓✔]+/;
@@ -56,7 +56,7 @@ function aiLines(base){
     cur=line;
   }
   push();
-  return out.filter(l=>!/@|https?:\/\/|www\.|\d{3}[-. ]\d{3}[-. ]\d{4}/.test(l)&&l.split(/\s+/).length>=4&&!aiHeader(l));
+  return out.filter(l=>!/@|https?:\/\/|www\.|\d{3}[-. ]\d{3}[-. ]\d{4}/.test(l)&&l.split(/\s+/).length>=(minWords||4)&&!aiHeader(l));
 }
 /* A skill's own name is not always one of the words the dictionary finds it by ("Phone handling" is found by
    "answering phones"). The AI's find is written with a word the dictionary reads back as that skill and only that

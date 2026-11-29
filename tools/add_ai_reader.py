@@ -94,6 +94,9 @@ function xWho(h,n){
     # B: the AI reads the postings too (tools/posting_ai.py); then run tools/ai_postings.cjs on the folder
     import posting_ai
     posting_ai.apply(site)
+    # the applicant's own answers on the keyword table, and the recalculate prompt (tools/claims_patch.py)
+    import claims_patch
+    claims_patch.apply(site)
     print("AI reader added to", site)
 
 

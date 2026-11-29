@@ -382,6 +382,14 @@ button:disabled{opacity:.5;cursor:default}
 .views .vchip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--bg);max-width:100%}
 .views .vchip button{border:0;background:none;padding:2px 8px;font-size:13px;border-radius:999px}
 .views .vchip button:first-child{padding-left:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:360px}
+.claimbox{margin-top:6px;font-size:12.5px;color:var(--mute)}
+.claimbox button,.claimed button{font-size:12px;padding:2px 8px;margin:2px 2px 0 0}
+.claimed{margin-top:6px;font-size:12.5px;color:var(--ok)}
+.aihint{margin-top:6px;font-size:12.5px;color:var(--mute);font-style:italic}
+#claimbar{position:fixed;left:0;right:0;margin:0 auto;bottom:44px;z-index:40;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;padding:10px 14px;border-radius:10px;
+  background:var(--card,#fff);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:14px}
+#claimbar[hidden]{display:none}
 #cmptray{position:fixed;left:0;right:0;margin:0 auto;bottom:14px;z-index:30;display:flex;gap:10px;align-items:center;flex-wrap:wrap;width:max-content;max-width:min(980px,calc(100vw - 20px));padding:8px 12px;border-radius:12px;background:var(--hero);color:var(--hero-ink);box-shadow:0 8px 28px rgba(0,0,0,.3)}
 #cmptray[hidden]{display:none}
 body.cmpon{padding-bottom:84px}
@@ -1161,7 +1169,7 @@ function mkCV(t0){
   const dated0=datedText(t0);
   const t=markSections(t0,CV_HEADINGS,BIG_LINES).text;
   const dated=markSections(dated0,CV_HEADINGS,BIG_LINES).text;
-  const h=cvHash(t);dropOtherTicks(h);
+  const h=cvHash(t);dropOtherTicks(h);claimsFor(h);
   const ai=aiBlock(t);
   const e=withExtras(ai.text);
   return {raw:e.raw,base:t,h,aiAt:ai.at,ai:ai.found,aiAsk:ai.ask,extrasAt:e.at,xspans:e.spans,xsig:xSig(),lv:JobMeta.cvLevel(dated,new Date()),py:null,ix:null};
@@ -1216,7 +1224,7 @@ function aiHeader(line){
   if(!ends&&big.length&&big.length<=8&&big.every(w=>/^[^A-Za-zÀ-ÿ]*[A-ZÀ-Þ0-9]/.test(w)))return true;
   return false;
 }
-function aiLines(base){
+function aiLines(base,minWords){
   const fold=s=>Reader.fold(s).replace(/ +/g," ").trim();
   const heads=new Set((CV_HEADINGS||[]).map(fold));
   const BUL=/^[\s•\-*·▪●◦–—>➢✓✔]+/;
@@ -1235,7 +1243,7 @@ function aiLines(base){
     cur=line;
   }
   push();
-  return out.filter(l=>!/@|https?:\/\/|www\.|\d{3}[-. ]\d{3}[-. ]\d{4}/.test(l)&&l.split(/\s+/).length>=4&&!aiHeader(l));
+  return out.filter(l=>!/@|https?:\/\/|www\.|\d{3}[-. ]\d{3}[-. ]\d{4}/.test(l)&&l.split(/\s+/).length>=(minWords||4)&&!aiHeader(l));
 }
 /* A skill's own name is not always one of the words the dictionary finds it by ("Phone handling" is found by
    "answering phones"). The AI's find is written with a word the dictionary reads back as that skill and only that
@@ -1295,6 +1303,147 @@ function aiBlock(base){
 /* A ticked suggestion belongs to the CV it was ticked on. It is kept with that CV's fingerprint; a tick made on
    another CV, in another test copy or before this rule is dropped when a CV is read (CV 4: "Python",
    "Manufacturing experience" and "Health and safety", ticked on other CVs, were counted on CV 4). */
+/* ---------- The applicant's own answers (tools/claims_block.js, put in the page by tools/add_ai_reader.py) ----------
+   On a posting's keyword table, the applicant can say "I have this" for a Gap or a Close keyword: Gap -> Close ("some of
+   it") or Match ("yes"), Close -> Match. Our AI points to the CV sentence that may show it, when it sees one.
+   - An answer counts in every posting that asks for the same keyword (a skill you have, you have everywhere).
+   - It is marked "you said" wherever it shows, never passed off as written on the CV.
+   - It belongs to this CV (fingerprint), like a ticked AI suggestion; another CV starts with none.
+   - Nothing changes until the applicant chooses to recalculate: after the first answer the page asks whether to
+     recalculate the top 10 now, or to go through the other postings first and recalculate once.
+   - Stored on this device only. */
+let CLAIMS={cv:null,on:{},pending:{}},CLAIMS_V=0,CLAIM_LATER=false;
+/* kept per CV fingerprint, so a CV opened again finds its answers and another CV starts with none (the last 5 CVs) */
+let CLAIM_STORE={};
+try{const c=JSON.parse(localStorage.getItem("pm_claims")||"null");if(c&&c.by&&typeof c.by==="object")CLAIM_STORE=c.by;}catch(e){}
+const CLAIM_RANK={G:0,R:1,M:2};
+const claimKey=n=>aiFold(String(n||""));
+function saveClaims(){
+  if(CLAIMS.cv){if(Object.keys(CLAIMS.on).length)CLAIM_STORE[CLAIMS.cv]={on:CLAIMS.on,at:Date.now()};else delete CLAIM_STORE[CLAIMS.cv];}
+  const keep=Object.entries(CLAIM_STORE).sort((a,b)=>b[1].at-a[1].at).slice(0,5);CLAIM_STORE=Object.fromEntries(keep);
+  try{localStorage.setItem("pm_claims",JSON.stringify({by:CLAIM_STORE}));}catch(e){}
+}
+/* the answers of the CV being read; "Remove my CV" removes that CV's answers too (h = null) */
+function claimsFor(h){
+  if(CLAIMS.cv===h&&h)return;
+  if(!h&&CLAIMS.cv){delete CLAIM_STORE[CLAIMS.cv];}
+  const s=h&&CLAIM_STORE[h];
+  CLAIMS={cv:h,on:s&&s.on&&typeof s.on==="object"?s.on:{},pending:{}};CLAIM_LATER=false;CLAIMS_V++;saveClaims();updateClaimBar();
+}
+const claimOf=n=>{const c=CLAIMS.on[claimKey(n)];return c&&CLAIM_RANK[c.st]!=null?c.st:null;};
+const claimCount=()=>Object.keys(CLAIMS.on).length;
+const pendingCount=()=>Object.keys(CLAIMS.pending).length;
+/* the posting's keywords with the applicant's answers: only ever upwards (a Match is never turned into a Gap) */
+function withClaims(rows){
+  if(!rows||!claimCount())return rows;
+  return rows.map(x=>{const c=claimOf(x.n);return c&&CLAIM_RANK[c]>CLAIM_RANK[x.st]?Object.assign({},x,{st:c,mine:true,was:x.st}):x;});
+}
+/* The hint: the CV sentence that may show a keyword. Our AI's, when it already asked about that very skill, or when the
+   posting's sentence and a CV sentence share a skill the bold reader sees in both (0.6 or more; the surest CV sentence;
+   for a dictionary skill, only that skill). A skill the posting already counts as a Match is too broad to be a reason
+   ("Inventory control" for "accurate records"). Otherwise a plain one: a CV sentence with the phrase's main word. */
+const AI_HINT_P=0.6;
+let AI_CVSK=null;
+function cvSentenceSkills(){
+  if(AI_CVSK&&AI_CVSK.cv===CV)return AI_CVSK.list;
+  const list=(AI.bold&&CV)?aiLines(CV.base).map(l=>({l,sk:new Map(AI.bold.scores(l).filter(x=>x.p>=AI_HINT_P&&!AI_NEVER.has(x.n)).map(x=>[x.n,x.p]))})):[];
+  AI_CVSK={cv:CV,list};
+  return list;
+}
+function sentenceAt(text,sp){
+  if(!sp)return "";
+  let a=sp[0],b=sp[1];
+  while(a>0&&!/[.!?;\n\u2022]/.test(text[a-1]))a--;
+  while(b<text.length&&!/[.!?;\n]/.test(text[b]))b++;
+  return text.slice(a,b+1).replace(/\s+/g," ").trim();
+}
+/* words too common to point to anything ("skills", "experience", "ability") */
+const HINT_WEAK=new Set("skills skill experience ability abilities knowledge strong excellent including various other related information requirements activities details".split(" "));
+function claimHint(m,x){
+  if(!CV||x.mine||x.st==="M")return null;
+  const ask=(CV.aiAsk||{})[x.n];
+  if(ask)return {kind:"ai",skill:x.n,line:ask.line};
+  const cvs=cvSentenceSkills();
+  /* 1. our AI: the posting's sentence and a CV sentence share a skill; for a dictionary skill, that very skill */
+  if(AI.bold){
+    const s=sentenceAt(m.text,x.e.spans&&x.e.spans[0]);
+    if(s&&s.split(/\s+/).length>=4){
+      const matched=new Set(m.rows.filter(r=>r.st==="M").map(r=>r.n));
+      const here=AI.bold.scores(s).filter(y=>y.p>=AI_HINT_P&&!matched.has(y.n)&&!AI_NEVER.has(y.n)&&(x.kind!=="skill"||y.n===x.n)).sort((p,q)=>q.p-p.p);
+      for(const y of here){
+        let best=null;
+        for(const c of cvs){const p=c.sk.get(y.n);if(p&&(!best||p>best.p))best={p,l:c.l};}
+        if(best)return {kind:"ai",skill:y.n,line:best.l};
+      }
+    }
+  }
+  /* 2. the same main word: a phrase's last word, by its first 5 letters ("transportation costs" -> "shipping costs") */
+  if(x.kind==="term"){
+    /* the last word only (the thing named); a common one gives no hint ("tracking information": none, rather than
+       "kept projects on track") */
+    const w=aiFold(x.n).split(" ").pop();
+    if(w&&w.length>=5&&!HINT_WEAK.has(w)){
+      const re=new RegExp("\\b"+w.slice(0,5));
+      const c=aiLines(CV.base,2).map(l=>({l})).find(c=>re.test(aiFold(c.l)));   /* short bullets too (three words: "Calculated freight costs.") */
+      if(c)return {kind:"word",word:w,line:c.l};
+    }
+  }
+  return null;
+}
+/* the controls in the Result column of the keyword table */
+function claimCell(j,x){
+  const k=claimKey(x.n),p=CLAIMS.pending[k],pk=esc(jkey(j)),n=esc(x.n);
+  const lab=st=>st==="M"?"you have this (Match)":st==="R"?"you have some of this (Close)":"back to what your CV shows";
+  if(p)return `<div class="claimed">Your answer: ${lab(p.st)} · counts when you recalculate <button class="lnk" data-claim="undo" data-cn="${n}" data-pk="${pk}">Undo</button></div>`;
+  if(x.mine)return `<div class="claimed">You said ${x.st==="M"?"you have this":"you have some of this"} <button class="lnk" data-claim="" data-cn="${n}" data-pk="${pk}">Remove</button></div>`;
+  if(x.st==="G")return `<div class="claimbox">Do you have this? <button data-claim="R" data-cn="${n}" data-pk="${pk}">Some of it → Close</button> <button data-claim="M" data-cn="${n}" data-pk="${pk}">Yes → Match</button></div>`;
+  if(x.st==="R")return `<div class="claimbox"><button data-claim="M" data-cn="${n}" data-pk="${pk}">I have this fully → Match</button></div>`;
+  return "";
+}
+function claimHintHtml(m,x){
+  /* Gap rows only: a Close row already shows the CV line it is close to */
+  if(x.st!=="G")return "";
+  const h=claimHint(m,x);
+  if(!h)return "";
+  const q=`“${esc(h.line.slice(0,120))}${h.line.length>120?"…":""}”`;
+  return h.kind==="ai"?`<div class="aihint">Our AI: your CV may show this (${esc(h.skill)}): ${q}</div>`:`<div class="aihint">Your CV mentions: ${q}</div>`;
+}
+/* the bar that asks when to recalculate */
+function updateClaimBar(){
+  let bar=document.getElementById("claimbar");
+  const n=pendingCount();
+  if(!bar){if(!n)return;bar=document.createElement("div");bar.id="claimbar";bar.setAttribute("role","region");bar.setAttribute("aria-label","Your answers");document.body.appendChild(bar);}
+  if(!n){bar.hidden=true;return;}
+  bar.hidden=false;
+  const what=n+" keyword"+(n>1?"s":"");
+  bar.innerHTML=CLAIM_LATER
+    ?`<span><b>${what} changed</b>, waiting.</span><button class="primary" data-claimgo="now">Recalculate my top 10</button>`
+    :`<span><b>You changed ${what}.</b> Your answers count in every posting that asks for the same keyword.</span>`+
+     `<button class="primary" data-claimgo="now">Recalculate my top 10 now</button><button data-claimgo="later">Review the rest of my top 10 first</button>`;
+}
+function recalcClaims(){
+  for(const [k,p] of Object.entries(CLAIMS.pending)){if(p.st)CLAIMS.on[k]={st:p.st,n:p.n};else delete CLAIMS.on[k];}
+  CLAIMS.pending={};CLAIM_LATER=false;CLAIMS_V++;saveClaims();updateClaimBar();
+  applyExtras();
+  const s=$("status");if(s)s.textContent="Top 10 recalculated with your answers ("+claimCount()+" keyword"+(claimCount()===1?"":"s")+").";
+}
+document.addEventListener("click",e=>{
+  const g=e.target.closest&&e.target.closest("[data-claimgo]");
+  if(g){if(g.dataset.claimgo==="now")recalcClaims();else{CLAIM_LATER=true;updateClaimBar();}return;}
+  const b=e.target.closest&&e.target.closest("[data-claim]");
+  if(!b||!CV)return;
+  e.preventDefault();
+  const n=b.dataset.cn,k=claimKey(n),st=b.dataset.claim;
+  if(st==="undo")delete CLAIMS.pending[k];
+  else{
+    const now=CLAIMS.on[k]?CLAIMS.on[k].st:"";
+    if(st===now)delete CLAIMS.pending[k];else CLAIMS.pending[k]={st,n};
+  }
+  updateClaimBar();
+  const j=JOBS.find(x=>jkey(x)===b.dataset.pk);
+  if(j)refreshSlot(j);
+});
+
 function cvHash(t){let h=2166136261;const s=String(t).replace(/\s+/g," ").trim();for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
 function dropOtherTicks(h){const n=XTRA.length;XTRA=XTRA.filter(x=>x.k!=="conf"||(h&&x.cv===h));if(XTRA.length!==n)saveExtras();}
 /* the box on "How we read your CV": what the AI found, and what it asks about */
@@ -1352,6 +1501,12 @@ function ensureKw(j){
 }
 /* the keywords of one posting against the CV: [{n, kind, tag, st}] */
 function rowsOf(j){
+  const r=rowsOf0(j);
+  if(!r||!claimCount())return r;
+  if(j._cl&&j._cl.src===r&&j._cl.v===CLAIMS_V)return j._cl.rows;
+  const rows=withClaims(r);j._cl={src:r,v:CLAIMS_V,rows};return rows;
+}
+function rowsOf0(j){
   if(j.od&&!j.pasted&&ODIDX&&CV&&DICT)return odRows(j);
   const kw=ensureKw(j);
   if(!kw||!CV||!DICT)return null;
@@ -1384,6 +1539,8 @@ function mapData(j){
     rows.push({n:e.name,e,kind:"term",counted:scored,st:h.st,tag,hit:h,
       links:h.st==="R"?[{job:e.name,cv:h.shared.join(", "),label:"Shares words",why:h.cvWord?"same word stem: “"+h.cvWord+"” on your CV":"the CV has the word"+(h.shared.length>1?"s":"")+" “"+h.shared.join("”, “")+"” on one line"}]:[]});
   });
+  /* the applicant's answers (claims_block.js): the same as in the score */
+  rows.forEach(x=>{const c=claimOf(x.n);if(c&&CLAIM_RANK[c]>CLAIM_RANK[x.st]){x.was=x.st;x.st=c;x.mine=true;}});
   const ord={M:0,R:1,G:2};
   rows.sort((x,y)=>ord[x.st]-ord[y.st]||TAGW[x.tag]-TAGW[y.tag]||(x.kind==="skill"?0:1)-(y.kind==="skill"?0:1)||((y.e.words||[]).length>1)-((x.e.words||[]).length>1)||x.e.first-y.e.first);
   const cnt=rows.filter(x=>x.counted),M=cnt.filter(x=>x.st==="M").length,R=cnt.filter(x=>x.st==="R").length,N=cnt.length;
@@ -1593,13 +1750,14 @@ function mapPanel(j){
   const cnt=m.rows.filter(x=>x.counted),abt=m.rows.filter(x=>!x.counted);
   const both=cnt.filter(x=>x.st==="M"),near=cnt.filter(x=>x.st==="R"),miss=cnt.filter(x=>x.st==="G");
   const chip=(x,c)=>`<span class="${c}${x.kind==="term"?" t":""}" title="${esc(x.tag||"")}">${esc(x.n)}</span>`;
-  const nearHtml=near.map(x=>`<div class="pair">post “${esc(x.n)}” <i>≈ CV</i> ${x.links.map(l=>`“${esc(l.cv)}” <i title="${esc(l.why)}">(${l.label})</i>`).join(", ")}</div>`).join("")||'<span class="note">None.</span>';
+  const nearHtml=near.map(x=>x.mine?`<div class="pair">post “${esc(x.n)}” <i>· you said you have some of this</i></div>`:`<div class="pair">post “${esc(x.n)}” <i>≈ CV</i> ${x.links.map(l=>`“${esc(l.cv)}” <i title="${esc(l.why)}">(${l.label})</i>`).join(", ")}</div>`).join("")||'<span class="note">None.</span>';
   const flHtml=m.fl.length?m.fl.map(f=>`<div class="pair">${esc(f.name)}</div>`).join(""):'<span class="note">None found in the text.</span>';
   const kindOf=x=>x.kind==="skill"?"Skill":"Phrase";
   const rows=m.rows.filter(x=>x.counted).map(x=>{
     const inPost=snip(m.text,x.e.spans[0])+(x.e.count>1?` <i class="note">×${x.e.count}</i>`:"")+(x.e.ai?` <i class="note">· read by our AI</i>`:"");
     let onCv,res;
-    if(x.st==="M"){
+    if(x.mine){onCv=`<i>You said ${x.st==="M"?"you have this":"you have some of this"}.</i> <span class="note">Not written on your CV.</span>`;res=x.st==="M"?'<span class="pill g" title="Your answer.">Match</span>':'<span class="pill w" title="Your answer. Counts half.">Close</span>';}
+    else if(x.st==="M"){
       if(x.kind==="skill"){const c=cv[x.n];onCv=snip(CV.raw,c.spans[0])+(xBy(c)||xAI(c)?` <i class="note">· ${esc(xWho(c,x.n))}</i>`:c.section&&c.section!=="HEADER"?` <i class="note">· ${esc(c.section)}</i>`:"");}
       else onCv=snip(CV.raw,x.hit.spans[0]);
       res='<span class="pill g" title="The same words are on your CV.">Match</span>';
@@ -1610,7 +1768,7 @@ function mapPanel(j){
       }).join("<br>");
       res='<span class="pill w" title="Counts half. Never a match.">Close</span>';
     }else{onCv="Not written on your CV.";res='<span class="pill b" title="Not written on your CV.">Gap</span>';}
-    return `<tr class="r-${x.st} k-${x.kind}"><td class="sn">${esc(x.n)}</td><td>${kindOf(x)}</td><td>${esc(x.tag||"—")}</td><td class="q">${inPost}</td><td class="q">${onCv}</td><td>${res}</td></tr>`;
+    return `<tr class="r-${x.st} k-${x.kind}"><td class="sn">${esc(x.n)}</td><td>${kindOf(x)}</td><td>${esc(x.tag||"—")}</td><td class="q">${inPost}</td><td class="q">${onCv}${claimHintHtml(m,x)}</td><td>${res}${claimCell(j,x)}</td></tr>`;
   }).join("");
   const hl=PG==="paste"?null:hlPair(m);   /* the paste page shows the two texts side by side, so the map does not repeat them */
   const aboutHtml=abt.length?`<details class="old"><summary>Listed but not counted (${abt.length}): the company / benefits part, single words cut out of a sentence, and degrees (scored under Education)</summary><div class="kw" style="margin-top:6px;max-height:200px;overflow:auto">${abt.map(x=>`<span class="off${x.kind==="term"?" t":""}" title="${esc(x.st==="M"?"Match: on your CV":x.st==="R"?"Close: to something on your CV":"Gap: not on your CV")}">${esc(x.n)}</span>`).join("")}</div></details>`:"";
@@ -2869,7 +3027,7 @@ document.addEventListener("click",e=>{
   else if(b){e.preventDefault();dropSkill(b.dataset.back,true);}
 });
 $("dclear").onclick=()=>{
-  dropOtherTicks(null);CV=null;SCORED_FOR=null;T.shown=10;
+  dropOtherTicks(null);claimsFor(null);CV=null;SCORED_FOR=null;T.shown=10;
   try{sessionStorage.removeItem("pm_cv");}catch(e){}
   $("paste").value="";$("status").textContent="";
   paintStage();renderCvRead();paintNav();run();renderDetails();
