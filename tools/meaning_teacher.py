@@ -41,7 +41,7 @@ def main():
     ap.add_argument("--min-examples", type=int, default=8)
     ap.add_argument("--target", type=float, default=0.85, help="precision for the upper-bound test (as the site's reader)")
     ap.add_argument("--silver-target", type=float, default=0.92, help="precision for silver labels (stricter)")
-    ap.add_argument("--C", nargs="*", type=float, default=[0.05, 0.2, 1.0], help="tried on the validation employers")
+    ap.add_argument("--C", nargs="*", type=float, default=[0.01, 0.02, 0.05], help="tried on the validation employers")
     ap.add_argument("--cache", default="e5_cache.npz")
     ap.add_argument("--exclude", nargs="*", default=["Monitoring", "Evaluation"])
     a = ap.parse_args()
@@ -115,15 +115,20 @@ def main():
     for C in a.C:
         W, b = fit(C)
         Sv = 1 / (1 + np.exp(-(Xvs @ W + b)))
-        # the most skills found at the target precision, on the validation employers
-        for c in np.arange(0.30, 0.99, 0.01):
+        # the most skills found AT the target precision, on the validation employers. A setting that never reaches
+        # the target is not chosen (second run, Nov 29: C=1.0 was chosen for finding more at 74% right; wrong).
+        hit = None
+        for c in np.arange(0.30, 0.995, 0.005):
             pred = [{skills[j] for j in np.where(Sv[r] >= c)[0]} for r in range(len(valid))]
             m = prf(pred, [g & set(skills) for g in gold_v])
             if m["said"] >= 30 and m["precision"] >= a.target:
+                hit = m
                 break
-        print(f"C={C}: at the target, validation {m} (cut {c:.2f}) ({time.time() - t0:.0f} s)", flush=True)
-        if best is None or m["right"] > best[0]["right"]:
-            best = (m, C, W, b)
+        print(f"C={C}: validation at the target {hit} (cut {c:.3f}) ({time.time() - t0:.0f} s)", flush=True)
+        if hit and (best is None or hit["right"] > best[0]["right"]):
+            best = (hit, C, W, b)
+    if best is None:
+        raise SystemExit("no setting reaches the target precision on the validation employers")
     _, C, W, b = best
     print(f"chosen C={C}", flush=True)
     Xt, Xc = Z(Xt), Z(Xc)
@@ -134,12 +139,12 @@ def main():
     def cut_for(target):
         Sv = sig(Xv)
         gold = [set(d["skills"]) & sk for d in valid]
-        for c in np.arange(0.30, 0.99, 0.01):
+        for c in np.arange(0.30, 0.995, 0.005):
             pred = [{skills[j] for j in np.where(Sv[r] >= c)[0]} for r in range(len(valid))]
             m = prf(pred, gold)
             if m["said"] >= 30 and m["precision"] >= target:
-                return float(round(c, 2)), m
-        return 0.99, None
+                return float(round(c, 3)), m
+        return 0.995, None
 
     cut, vbest = cut_for(a.target)
     scut, sbest = cut_for(a.silver_target)
