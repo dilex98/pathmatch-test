@@ -1,15 +1,18 @@
 {
  "built": "2026-11-29",
- "minutes": 19.4,
+ "minutes": 22.3,
  "sentences": {
   "train": 16370,
   "validation": 1283,
   "test": 2347
  },
- "training_documents": 41871,
- "skills_learned": 452,
+ "training_documents": 47871,
+ "silver": null,
+ "silver_weight": null,
+ "negatives": "hard_negatives/lines.jsonl",
+ "skills_learned": 451,
  "skills_in_labels": 1293,
- "clues": 44066,
+ "clues": 43745,
  "kept_per_skill": 300,
  "C": 4.0,
  "balanced": true,
@@ -19,81 +22,81 @@
  "validation_curve": [
   {
    "cut": 0.3,
-   "precision": 0.478,
-   "recall": 0.701,
-   "said": 2005
+   "precision": 0.481,
+   "recall": 0.689,
+   "said": 1951
   },
   {
    "cut": 0.35,
-   "precision": 0.503,
-   "recall": 0.672,
-   "said": 1825
+   "precision": 0.513,
+   "recall": 0.664,
+   "said": 1765
   },
   {
    "cut": 0.4,
-   "precision": 0.527,
-   "recall": 0.646,
-   "said": 1673
+   "precision": 0.534,
+   "recall": 0.629,
+   "said": 1605
   },
   {
    "cut": 0.45,
-   "precision": 0.548,
-   "recall": 0.617,
-   "said": 1538
+   "precision": 0.557,
+   "recall": 0.606,
+   "said": 1480
   },
   {
    "cut": 0.5,
-   "precision": 0.575,
-   "recall": 0.597,
-   "said": 1420
+   "precision": 0.578,
+   "recall": 0.581,
+   "said": 1370
   },
   {
    "cut": 0.55,
-   "precision": 0.592,
-   "recall": 0.566,
-   "said": 1306
+   "precision": 0.595,
+   "recall": 0.558,
+   "said": 1277
   },
   {
    "cut": 0.6,
-   "precision": 0.612,
-   "recall": 0.539,
-   "said": 1202
+   "precision": 0.614,
+   "recall": 0.527,
+   "said": 1170
   },
   {
    "cut": 0.65,
-   "precision": 0.629,
-   "recall": 0.51,
-   "said": 1106
+   "precision": 0.634,
+   "recall": 0.5,
+   "said": 1074
   },
   {
    "cut": 0.7,
-   "precision": 0.648,
-   "recall": 0.482,
-   "said": 1016
+   "precision": 0.65,
+   "recall": 0.477,
+   "said": 999
   },
   {
    "cut": 0.75,
-   "precision": 0.67,
-   "recall": 0.454,
-   "said": 926
+   "precision": 0.674,
+   "recall": 0.449,
+   "said": 906
   },
   {
    "cut": 0.8,
-   "precision": 0.692,
-   "recall": 0.408,
-   "said": 806
+   "precision": 0.696,
+   "recall": 0.401,
+   "said": 785
   },
   {
    "cut": 0.85,
-   "precision": 0.726,
-   "recall": 0.373,
-   "said": 701
+   "precision": 0.723,
+   "recall": 0.366,
+   "said": 689
   },
   {
    "cut": 0.9,
-   "precision": 0.759,
-   "recall": 0.32,
-   "said": 576
+   "precision": 0.755,
+   "recall": 0.313,
+   "said": 564
   },
   {
    "cut": 0.95,
@@ -105,18 +108,18 @@
  "test_posting_sentences": {
   "lines": 2347,
   "model": {
-   "right": 747,
-   "said": 1028,
+   "right": 733,
+   "said": 999,
    "true": 2915,
-   "precision": 0.727,
-   "recall": 0.256
+   "precision": 0.734,
+   "recall": 0.251
   },
   "model_on_skills_it_knows": {
-   "right": 747,
-   "said": 1028,
-   "true": 2529,
-   "precision": 0.727,
-   "recall": 0.295
+   "right": 733,
+   "said": 999,
+   "true": 2514,
+   "precision": 0.734,
+   "recall": 0.292
   },
   "dictionary": {
    "right": 1219,
@@ -126,37 +129,37 @@
    "recall": 0.418
   },
   "dictionary_plus_model": {
-   "right": 1482,
-   "said": 3803,
+   "right": 1477,
+   "said": 3789,
    "true": 2915,
    "precision": 0.39,
-   "recall": 0.508
+   "recall": 0.507
   },
   "skills_the_dictionary_misses": {
    "true": 1696,
-   "found_by_model": 263,
-   "model_said_new": 430,
-   "of_which_right": 263,
-   "share_found": 0.155,
-   "precision_of_new": 0.612
+   "found_by_model": 258,
+   "model_said_new": 416,
+   "of_which_right": 258,
+   "share_found": 0.152,
+   "precision_of_new": 0.62
   }
  },
  "test_cv_style_lines": {
   "lines": 2148,
   "model": {
-   "right": 940,
-   "said": 1310,
+   "right": 930,
+   "said": 1284,
    "true": 2913,
-   "precision": 0.718,
-   "recall": 0.323
+   "precision": 0.724,
+   "recall": 0.319
   },
   "model_on_skills_it_knows": {
-   "right": 940,
-   "said": 1310,
-   "true": 2527,
-   "precision": 0.718,
-   "recall": 0.372
+   "right": 930,
+   "said": 1284,
+   "true": 2512,
+   "precision": 0.724,
+   "recall": 0.37
   }
  },
- "file_kb": 3430
+ "file_kb": 3400
 }

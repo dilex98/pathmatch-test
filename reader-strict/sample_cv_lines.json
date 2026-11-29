@@ -45,6 +45,7 @@
  {
   "line": "Maintained safety and quality standards",
   "found": [
+   "Health and safety",
    "Quality management"
   ]
  },
@@ -67,6 +68,12 @@
   ]
  },
  {
+  "line": "Built internal AI agent teams.",
+  "found": [
+   "AI agents"
+  ]
+ },
+ {
   "line": "Maintenu un environnement de travail sain et assuré la conformité aux lois et règlements du travail.",
   "found": [
    "Compliance"
@@ -85,9 +92,9 @@
   ]
  },
  {
-  "line": "Mentored and guided junior SDETs on testing methodology, debugging practices, and automation development.",
+  "line": "Tracked key metrics and implemented improvements to availability and reliability",
   "found": [
-   "Testing and validation"
+   "KPIs"
   ]
  },
  {
@@ -106,6 +113,12 @@
   "line": "Utilized ERP software, reporting platforms, and budgeting solutions.",
   "found": [
    "Budgeting"
+  ]
+ },
+ {
+  "line": "Accumulated over seven years of experience in strategic or enterprise sales.",
+  "found": [
+   "Sales"
   ]
  },
  {
@@ -133,15 +146,15 @@
   ]
  },
  {
-  "line": "Analyzed revenue quality, customer concentration, churn, and growth drivers",
-  "found": [
-   "Growth strategy"
-  ]
- },
- {
   "line": "Supported change management initiatives, implemented new processes, drove adoption of privacy controls, and embedded sustainable privacy practices.",
   "found": [
    "Change management"
+  ]
+ },
+ {
+  "line": "Reported applicable KPIs back to manager.",
+  "found": [
+   "KPIs"
   ]
  },
  {
@@ -165,14 +178,7 @@
  {
   "line": "Demonstrated proficiency in Microsoft Office applications, including Excel and PowerPoint.",
   "found": [
-   "Excel",
    "Microsoft Office"
-  ]
- },
- {
-  "line": "Demonstrated relationship management and networking skills.",
-  "found": [
-   "Networking"
   ]
  },
  {
@@ -206,6 +212,18 @@
   ]
  },
  {
+  "line": "Ensured safety meetings occurred with completed agendas and minutes.",
+  "found": [
+   "Meeting coordination"
+  ]
+ },
+ {
+  "line": "Coordinated equipment returns with calibration suppliers, monitored supplier performance, and tracked KPIs.",
+  "found": [
+   "KPIs"
+  ]
+ },
+ {
   "line": "Built and evolved automated build, test, and deployment infrastructure with CI/CD systems.",
   "found": [
    "Infrastructure"
@@ -218,16 +236,15 @@
   ]
  },
  {
-  "line": "Worked with AI infrastructure, model deployment, LLMs, and multimodal workloads.",
+  "line": "Collaborated with clinical and marketing teams to align sales strategies with company goals.",
   "found": [
-   "Infrastructure",
-   "Machine learning and AI"
+   "Sales"
   ]
  },
  {
-  "line": "Resolved technical disagreements based on data, standards, and regulatory requirements while respecting technical objectives.",
+  "line": "Worked with AI infrastructure, model deployment, LLMs, and multimodal workloads.",
   "found": [
-   "Compliance"
+   "Machine learning and AI"
   ]
  },
  {
@@ -251,8 +268,7 @@
  {
   "line": "Managed financial controls and accounting operations.",
   "found": [
-   "Accounting",
-   "Financial controls"
+   "Accounting"
   ]
  },
  {
@@ -283,6 +299,12 @@
   "line": "Ensured adherence to compliance requirements and maintained supporting documentation.",
   "found": [
    "Compliance"
+  ]
+ },
+ {
+  "line": "Assisted with ad-hoc reports and special projects.",
+  "found": [
+   "Project reporting"
   ]
  },
  {
@@ -328,40 +350,15 @@
   ]
  },
  {
+  "line": "Supported both front-end (React.js, Vue.js, HTML, CSS/SCSS) and back-end development (ASP.NET Core, C#).",
+  "found": [
+   "React"
+  ]
+ },
+ {
   "line": "Developed territory and strategic business plans.",
   "found": [
    "Business strategy"
-  ]
- },
- {
-  "line": "Joined the internal audit team as a senior IT internal auditor.",
-  "found": [
-   "Auditing"
-  ]
- },
- {
-  "line": "Completed maintenance and repair reports.",
-  "found": [
-   "Maintenance and reliability",
-   "Repairing"
-  ]
- },
- {
-  "line": "Drove process improvement and technology initiatives.",
-  "found": [
-   "Process improvement"
-  ]
- },
- {
-  "line": "Applied experience with AI/ML, HPC, and performance-sensitive distributed infrastructure.",
-  "found": [
-   "Infrastructure"
-  ]
- },
- {
-  "line": "Handled all internal and external customer escalations and ensured customer service levels were maintained.",
-  "found": [
-   "Retail customer service"
   ]
  }
 ]

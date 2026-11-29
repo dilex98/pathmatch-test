@@ -78,7 +78,8 @@
   "line": "Managed marketing, sales, and product initiatives.",
   "found": [
    "Marketing",
-   "Sales"
+   "Sales",
+   "Sales management"
   ]
  },
  {
@@ -156,6 +157,12 @@
   "line": "Mentored and guided junior SDETs on testing methodology, debugging practices, and automation development.",
   "found": [
    "Automation",
+   "Testing and validation"
+  ]
+ },
+ {
+  "line": "Managed inference-core integration strategy, inference-path readiness approval, integrated cross-stack validation, and first-pass rollout triage.",
+  "found": [
    "Testing and validation"
   ]
  },
@@ -290,12 +297,6 @@
   "line": "Developed and delivered security software changes for cloud and endpoint systems.",
   "found": [
    "Endpoint security"
-  ]
- },
- {
-  "line": "Accumulated over 5 years of experience in software development.",
-  "found": [
-   "Software development"
   ]
  },
  {

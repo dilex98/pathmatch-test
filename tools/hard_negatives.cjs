@@ -1,6 +1,6 @@
 /* hard_negatives.cjs - D: lines that show NO skill, in the shapes that fooled the reader on real CVs (Nov 29).
  *
- * "February 2023-March 2026" was read as Market research ("mar" looks like "marketing"), "March 2026-Present" as
+ * "February 2021-March 2024" was read as Market research ("mar" looks like "marketing"), "March 2024-Present" as
  * Executive presentations, "ÉCHANGE UNIVERSITAIRE" as Change management. The site now skips such lines (aiHeader),
  * and the reader is also taught that they hold no skill, so a line that slips through finds nothing either.
  * Made from public data only: employer names and places of the frozen postings, dates, and CV headings. Job titles
@@ -47,6 +47,9 @@ const shapes = [
   () => pick(heads).toUpperCase(),
   () => pick(heads).toUpperCase() + " EN " + pick(["ALLEMAGNE", "FRANCE", "ESPAGNE", "ITALIE"]) + ", " + pick(places).toUpperCase(),
   () => yr() + pick(DASH) + yr(),
+  /* a student exchange heading: "échange" holds "change" (CV 1: read as Change management) */
+  () => pick(["ÉCHANGE UNIVERSITAIRE", "Échange universitaire", "ÉCHANGE ÉTUDIANT", "Séjour d'échange", "STUDENT EXCHANGE", "Exchange semester", "Semestre d'échange"]) +
+    pick([" EN ", " in ", ", ", " – "]) + pick(["ALLEMAGNE", "Allemagne", "Germany", "FRANCE", "Espagne", "Japan", "Belgique"]) + (rnd() < 0.6 ? ", " + pick(places) : ""),
 ];
 const seen = new Set(), lines = [];
 for (let tries = 0; lines.length < 6000 && tries < 200000; tries++) {

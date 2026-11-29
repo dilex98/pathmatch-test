@@ -5,7 +5,8 @@
  *   P10 benefits, how to apply, what is NOT needed and what will be given are never read as skills asked for
  *       ("discounts on insurance", "No recruiters or agencies", "Full training will be provided", "no problem");
  *   P11 skills that fired on slogans or mean something else in the dictionary are never read from a posting;
- *   P12 the AI never echoes the dictionary in a posting ("problem-solving" next to "Problem solving");
+ *   P12 the AI never echoes the dictionary in a posting ("problem-solving" next to "Problem solving"), nor names the
+ *       same idea twice ("Work organization" next to "Organizational skills");
  *   P13 the example that started B: the PPG-style shipping sentences.
  */
 const fs = require("fs"), path = require("path");
@@ -39,7 +40,7 @@ ok(`the AI does add skills to some of them (${withAi})`, withAi > 10, withAi);
 
 console.log("P9. Only in what the posting asks for");
 const P9 = "Logistics Coordinator\nAbout us\nWe build the trading infrastructure of tomorrow and our people drive change every day.\n" +
-  "Responsibilities\nCoordinate with suppliers to ship and track shipments across our network of carriers.\n";
+  "Responsibilities\nCoordinate with suppliers to ship orders and track every shipment across our carriers.\n";
 const f9 = eng.find(P9), secs = eng.sections(P9), tl = "Logistics Coordinator".length;
 const about = Object.keys(f9).filter((n) => f9[n].ai && eng.tagOf(f9[n], secs) === "About");
 const kw9 = eng.profile("Logistics Coordinator", P9.slice(tl + 1), 40).kw;
@@ -49,7 +50,9 @@ console.log("P10. Benefits, applying, negations, things given");
 for (const s of ["Employee discounts on insurance for home and auto.", "No recruiters or agencies, please, we review every application.",
   "Full training will be provided to the successful candidate.", "No sales experience, no problem, we will teach you everything.",
   "Generates investment ideas but does not manage portfolios.", "Must be willing to work a varied schedule, including evenings and weekends.",
-  "Opportunities for professional development and career growth.", "Life, legal, and supplementary insurance for you and your family."])
+  "Opportunities for professional development and career growth.", "Life, legal, and supplementary insurance for you and your family.",
+  "Schedule: 40 hours per week, Monday to Friday, day shift only.", "Opportunités de développement de carrière pour toute l'équipe.",
+  "Ventes et coordination interne avec les équipes du siège social :"])
   ok(`nothing read in “${s}”`, aiOf("Responsibilities\n" + s).length === 0, aiOf("Responsibilities\n" + s));
 
 console.log("P11. Never read from a posting");
@@ -61,6 +64,13 @@ for (const s of never) ok(`no Networking / Customer success / Persuasion in “$
 console.log("P12. No echo");
 const e12 = aiOf("Requirements\nStrong analytical, organizational, and problem-solving skills are needed here.");
 ok("no Problem-solving methodologies where the dictionary read Problem solving", !e12.includes("Problem-solving methodologies"), e12);
+const e12b = aiOf("Requirements\nExceptional organizational skills and strong attention to detail are essential.");
+ok("no Work organization where the dictionary read Organizational skills (same idea, another name)", !e12b.includes("Work organization"), e12b);
+const flat = (x) => M.fold(x).replace(/[^a-z0-9+#]+/g, " ").trim();
+ok("a more specific skill is not an echo (\u201cWorkflow automation\u201d is more than \u201cAutomation\u201d)", (() => {
+  const f = eng.find("Responsibilities\nAutomated operational workflows and tasks for the shipping team every week.");
+  return !f["Automation"] || !!f["Workflow automation"] || !strict.read("Automated operational workflows and tasks for the shipping team every week.").some((x) => x.n === "Workflow automation");
+})());
 
 console.log("P13. The example that started B");
 const ppg = "Responsibilities\nMaintain accurate records related to shipments, inventory, compliance, and logistics performance.\n" +

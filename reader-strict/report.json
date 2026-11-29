@@ -1,128 +1,131 @@
 {
  "built": "2026-11-29",
- "minutes": 9.1,
+ "minutes": 19.4,
  "sentences": {
   "train": 16370,
   "validation": 1283,
   "test": 2347
  },
- "training_documents": 41871,
- "skills_learned": 292,
+ "training_documents": 67249,
+ "silver": "labels-silver/silver.jsonl",
+ "silver_weight": 0.5,
+ "negatives": "hard_negatives/lines.jsonl",
+ "skills_learned": 291,
  "skills_in_labels": 1293,
- "clues": 36242,
+ "clues": 37646,
  "kept_per_skill": 300,
  "C": 16.0,
  "balanced": false,
  "min_examples": 15,
- "cut": 0.725,
+ "cut": 0.525,
  "validation": {
-  "right": 175,
-  "said": 205,
-  "true": 1245,
-  "precision": 0.854,
-  "recall": 0.141
+  "right": 209,
+  "said": 246,
+  "true": 1241,
+  "precision": 0.85,
+  "recall": 0.168
  },
  "validation_curve": [
   {
    "cut": 0.3,
-   "precision": 0.772,
-   "recall": 0.332,
-   "said": 535
+   "precision": 0.798,
+   "recall": 0.271,
+   "said": 421
   },
   {
    "cut": 0.35,
-   "precision": 0.783,
-   "recall": 0.308,
-   "said": 489
+   "precision": 0.8,
+   "recall": 0.245,
+   "said": 380
   },
   {
    "cut": 0.4,
-   "precision": 0.79,
-   "recall": 0.278,
-   "said": 438
+   "precision": 0.82,
+   "recall": 0.223,
+   "said": 338
   },
   {
    "cut": 0.45,
-   "precision": 0.806,
-   "recall": 0.251,
-   "said": 387
+   "precision": 0.841,
+   "recall": 0.205,
+   "said": 302
   },
   {
    "cut": 0.5,
-   "precision": 0.807,
-   "recall": 0.232,
-   "said": 358
+   "precision": 0.849,
+   "recall": 0.177,
+   "said": 259
   },
   {
    "cut": 0.55,
-   "precision": 0.817,
-   "recall": 0.208,
-   "said": 317
+   "precision": 0.851,
+   "recall": 0.165,
+   "said": 241
   },
   {
    "cut": 0.6,
-   "precision": 0.82,
-   "recall": 0.19,
-   "said": 289
+   "precision": 0.869,
+   "recall": 0.149,
+   "said": 213
   },
   {
    "cut": 0.65,
-   "precision": 0.823,
-   "recall": 0.168,
-   "said": 254
+   "precision": 0.859,
+   "recall": 0.133,
+   "said": 192
   },
   {
    "cut": 0.7,
-   "precision": 0.844,
-   "recall": 0.152,
-   "said": 224
-  },
-  {
-   "cut": 0.75,
    "precision": 0.855,
-   "recall": 0.133,
-   "said": 193
-  },
-  {
-   "cut": 0.8,
-   "precision": 0.867,
-   "recall": 0.12,
+   "recall": 0.119,
    "said": 173
   },
   {
+   "cut": 0.75,
+   "precision": 0.875,
+   "recall": 0.107,
+   "said": 152
+  },
+  {
+   "cut": 0.8,
+   "precision": 0.901,
+   "recall": 0.095,
+   "said": 131
+  },
+  {
    "cut": 0.85,
-   "precision": 0.887,
-   "recall": 0.101,
-   "said": 142
+   "precision": 0.904,
+   "recall": 0.076,
+   "said": 104
   },
   {
    "cut": 0.9,
-   "precision": 0.919,
-   "recall": 0.082,
-   "said": 111
+   "precision": 0.9,
+   "recall": 0.058,
+   "said": 80
   },
   {
    "cut": 0.95,
-   "precision": 0.933,
-   "recall": 0.056,
-   "said": 75
+   "precision": 0.943,
+   "recall": 0.04,
+   "said": 53
   }
  ],
  "test_posting_sentences": {
   "lines": 2347,
   "model": {
-   "right": 318,
-   "said": 378,
+   "right": 353,
+   "said": 420,
    "true": 2915,
-   "precision": 0.841,
-   "recall": 0.109
+   "precision": 0.84,
+   "recall": 0.121
   },
   "model_on_skills_it_knows": {
-   "right": 318,
-   "said": 378,
-   "true": 2327,
-   "precision": 0.841,
-   "recall": 0.137
+   "right": 353,
+   "said": 420,
+   "true": 2312,
+   "precision": 0.84,
+   "recall": 0.153
   },
   "dictionary": {
    "right": 1219,
@@ -132,37 +135,37 @@
    "recall": 0.418
   },
   "dictionary_plus_model": {
-   "right": 1306,
-   "said": 3482,
+   "right": 1317,
+   "said": 3499,
    "true": 2915,
-   "precision": 0.375,
-   "recall": 0.448
+   "precision": 0.376,
+   "recall": 0.452
   },
   "skills_the_dictionary_misses": {
    "true": 1696,
-   "found_by_model": 87,
-   "model_said_new": 109,
-   "of_which_right": 87,
-   "share_found": 0.051,
-   "precision_of_new": 0.798
+   "found_by_model": 98,
+   "model_said_new": 126,
+   "of_which_right": 98,
+   "share_found": 0.058,
+   "precision_of_new": 0.778
   }
  },
  "test_cv_style_lines": {
   "lines": 2148,
   "model": {
-   "right": 405,
-   "said": 492,
+   "right": 449,
+   "said": 535,
    "true": 2913,
-   "precision": 0.823,
-   "recall": 0.139
+   "precision": 0.839,
+   "recall": 0.154
   },
   "model_on_skills_it_knows": {
-   "right": 405,
-   "said": 492,
-   "true": 2325,
-   "precision": 0.823,
-   "recall": 0.174
+   "right": 449,
+   "said": 535,
+   "true": 2310,
+   "precision": 0.839,
+   "recall": 0.194
   }
  },
- "file_kb": 2412
+ "file_kb": 2457
 }

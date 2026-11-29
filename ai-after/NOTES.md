@@ -1,60 +1,86 @@
 # AI skill reader (test copy)
 
 Built on `gaps-after/` (I-24, on the frozen site of Nov 20, 2026; jobs of Nov 18). Compare with that folder: the only
-change is the AI reader. Built by `python3 tools/add_ai_reader.py ai-after`.
+changes are the AI reader and the fixes below. Built by `python3 tools/add_ai_reader.py ai-after`, then
+`node tools/ai_postings.cjs ai-after`.
 
 ## What it does, simply
 
-The dictionary finds a skill only when the CV uses the skill's own words. The AI reads each work line and recognises the
-skill when it is said in other words:
+The dictionary finds a skill only when the text uses the skill's own words. Our own small AI reads each sentence and
+recognises the skill when it is said in other words ("troubleshot scanner issues" -> Troubleshooting). It runs in the
+browser: nothing is sent anywhere, so the privacy policy does not change.
 
-| CV line | Dictionary | AI |
-|---|---|---|
-| "Analyzed, troubleshot, and debugged scanner issues…" | nothing | **Troubleshooting** |
-| "Automated operational workflows and tasks…" | nothing | **Workflow automation** |
-| "Worked cross-functionally with maintenance and quality…" | nothing | **Cross-functional work** |
+- **On the CV.** Sure finds (strict reader) count like written skills and show the sentence they came from
+  ("AI-found in: ..."). Less sure finds (bold reader) are only asked about: "Does your CV show these? Please confirm".
+  A tick counts, marked "you confirmed", and belongs to that CV only.
+- **On the postings.** The same strict reader reads each posting's requirements and tasks, so both sides use the same
+  skill names. A posting skill the AI read says "read by our AI" in the table, with its sentence.
 
-- **Sure finds (strict reader)** count like written skills. Every posting that uses one marks it
-  "AI-found in: <the CV line>", so the person sees the proof.
-- **Less sure finds (bold reader)** are only asked about: "Does your CV show these? Please confirm". They count once ticked,
-  marked "you confirmed", and are saved with the person's Profile extras (on their device only).
-- It reads the summary, work, projects, skills and volunteering lines only. Never the name and contact lines, education,
-  certificates, languages, hobbies, awards or references.
-- It never repeats a skill the dictionary already found, and only names skills the matcher reads back exactly.
-- **It runs in the browser.** Nothing is sent anywhere; the privacy policy does not change.
+## Version 2 (Nov 29): what the sample CVs showed, and what was fixed
 
-## The AI
+Dilex ran Sample CV 4 on version 1 and sent 34 screenshots; the four sample CVs were then run in a real browser, as
+PDFs, on every version (the CVs stay off this repo). Each problem below has automatic checks that fail on version 1.
 
-Our own model, not a chatbot: one small yes/no scorer per skill (logistic regression on word and word-piece clues,
-`tools/train_reader.py`), run in JavaScript by `tools/reader.js`, which reads lines exactly like the Python trainer
-(`tests/reader.test.js`: largest score gap 1e-15).
+| # | Problem (where it was seen) | Fix | Checks |
+|---|---|---|---|
+| P1 | Ticks from other CVs and test copies counted on CV 4 ("Manufacturing experience", "Health and safety", "Python") | a tick keeps its CV's fingerprint; others are dropped when a CV is read | `ai_regress` P1 |
+| P2 | Lines that are not sentences were read: a "**Present**" in a date line -> Executive presentations; a heading in capitals holding "ÉCHANGE" -> Change management; the second half of a sentence the PDF broke made CV 3 jump from 38 to 47 | broken sentences are joined; date, title, employer and capital-heading lines are skipped | `ai_regress` P2 |
+| P3 | The AI echoed the dictionary ("Problem-solving methodologies" next to "problem solving") | a find holding a skill of 2+ words read in the same sentence is dropped | P3, `posting_ai` P12 |
+| P4 | Good finds thrown away ("Phone handling", "Process optimization"): their own names are not search words | written with a search word that reads back as that skill; any extra skill only if the CV or the sentence shows it | P4 |
+| P5 | An e-mail address read as a skill (recruiting@... -> Recruitment) | addresses and links blanked before any search | P5 |
+| P6 | Half sentences as Gaps ("safely operate powered", "Coordinate domestic", "documented according") | phrases ending on a non-ending word, starting with an adverb, or a verb plus one word are dropped (2.4% of stored phrases, nearly all filler) | P6 |
+| P7 | The table counted company-part skills ("Integrity", "Diversity and inclusion") the score leaves out | the table counts what the score counts | P7 |
+| B | The AI's CV finds could never match a posting: postings were read by the dictionary only | the AI reads postings too (requirements, tasks, preferred) | `posting_ai` P8-P13 |
+| B | First version on postings: about 55% right on 40 samples (benefits, slogans, "contact the recruiter") | benefits / applying / "not needed" / "will be provided" sentences skipped; Networking, Customer success, Persuasion never read from a posting; about 82% right on 40 new samples | `posting_ai` P10, P11 |
+| C | The AI learned words, not meaning; few wordings per skill | a meaning model (multilingual-e5-small, too big for a phone) labelled 19,378 more posting sentences on GitHub's machines; the strict reader learned from them | `labels-silver/report.json` |
+| D | Date and heading lines fooled the reader itself | 6,000 no-skill lines (dates, employers, places, headings, student exchanges) taught as "no skill"; 20,000 more sentences being labelled for free | `negatives` |
+| - | "Networking" means computer networks in the dictionary, but Gemini used it for professional networking | never named by the AI | `posting_ai` P11 |
 
-Taught by Gemini, at $0: 20,000 public job-posting sentences, each labelled by up to 3 Gemini runs; a skill counts when 2 of 3
-agree (`tools/label_sentences.py`, `labels*/`). No CV text was ever sent to Gemini.
+## The readers
 
-Retrained Nov 29 without the two vague skills that the check by hand marked wrong most ("Monitoring", "Evaluation").
+| | Strict v1 | Strict v2 (counts) | Bold v1 | Bold v2 (please confirm) |
+|---|---|---|---|---|
+| Taught by | 20,000 sentences, 2 of 3 Gemini votes | + 19,378 meaning-model sentences (half weight) + 6,000 no-skill lines | 20,000 sentences | + 6,000 no-skill lines |
+| Held-out employers, CV-style lines | 82% right, 13.9% of skills found | **84% right, 15.4% found** | 72% right, 32.3% found | 72% right, 31.9% found |
+| Held-out employers, posting sentences | 84% right, 10.9% found | 84% right, **12.1% found** | 73%, 25.6% | 73%, 25.1% |
+| Skills the dictionary misses, found | 87 | **98** | 263 | 258 |
+| The 200 lines Dilex checked by hand | 101 right, 1 wrong (sure finds) | **108 right, 2 wrong** | 148 right, 6 wrong (confirm) | 140 right, 5 wrong |
+| Date / heading lines (`negatives`, 10 each) | 3 wrong finds | **none** | 4 wrong finds | **none** |
 
-| | Strict (counts) | Bold (please confirm) |
-|---|---|---|
-| Skills it knows | 292 | 452 |
-| Right, by Gemini's labels (posting sentences / CV lines) | 84% / 82% | 73% / 72% |
-| **Right, checked by hand** (`answer_key/RESULTS.md`, 262 finds) | **98%** | **94%** |
-| File | 2.4 MB | 3.4 MB |
+The meaning model itself, tested the same way: 87% right, 12% found on posting sentences; 85% right, 13% on CV lines.
+Better than our reader by a little, not by a lot, and ~118 MB, so it teaches but never ships. On the bold reader the
+meaning model's sentences cost recall (121 of the 148 hand-checked "please confirm" finds kept, against 148), so the bold
+reader is taught with the no-skill lines only.
 
-Why "by hand" is higher: Gemini's labels miss real skills, so a correct find it did not list is scored as a mistake.
+## The four sample CVs, in a browser, uploaded as PDFs (fresh browser memory; the CVs are not in this repo)
+
+| CV | Top-20 average: no AI (gaps-after) | version 1 | version 2 | What the AI does in version 2 |
+|---|---|---|---|---|
+| CV1 | 50.2 | 50.2 | 50.4 | asks about 2 plausible skills (version 1: 10, mostly wrong, from headings and broken lines) |
+| CV2 | 46.3 | 46.3 | 46.6 | 3 sure finds, all right (Records management, Technical writing, Infrastructure); 2 questions |
+| CV3 | 37.8 | **47.0** (false) | 37.8 | nothing (version 1 counted a machinery skill from half a sentence) |
+| CV4 | 47.1 | 49.3 | 49.4 | Logistics coordination, Project reporting; asks Project communication, Meets deadlines, Records management, Phone handling |
+
+In Dilex's own browser, version 1 also counted the leftover ticks (P1), so CV 4 scored higher there than in this table.
+CV 4's first posting (PPG, Shipping / Logistics Coordinator): 63 without the AI, 64 now; "safely operate powered" and
+"transportation environment" are no longer Gaps; the AI reads "Distribution" and "Records management" in it, which CV 4
+shows only as a "please confirm" item.
+
+Hand checks of the AI on postings, 40 random finds each: 22 right (first version), 33, 34 and 33 right after the rules.
 
 ## What to know
 
-- It adds skills only where the dictionary misses them. A CV that already uses the dictionary's words gets few or no AI
-  finds; that is right, not a fault.
-- It is shy: it finds about 1 in 7 of the skills a line holds that it knows. What it says, it is nearly always right about.
-- The two readers add about 6 MB to the first visit (less once compressed), loaded after the dictionary, so the page is
-  usable before they arrive; the CV is read again when they do. Reading a CV takes milliseconds.
+- The AI is still shy: it finds about 1 skill in 7 that a sentence holds. What it says, it is nearly always right about.
+  On the four sample CVs it adds 0 to 3 sure skills each; a CV written in the dictionary's own words gets few, which is
+  right.
+- On postings it is about 83% right (by hand, 3 samples of 40). The mistakes left are word senses ("Gas Analyzers" ->
+  Data analysis, "surveillance during dialysis" -> Patrol and surveillance): more teaching sentences fix those, and 20,000
+  more are being labelled for free (about 1 to 2 weeks), then the readers are retrained.
+- The two readers add about 6 MB to the first visit (less compressed), loaded after the page is usable.
 - Education, certificates and courses turning into skills is the next part; it is not in here.
 
-## Tests
+## Tests (all pass on this folder; the new ones fail on version 1)
 
-`node tests/ai.test.js` (real browser, desktop and phone; made-up CV): 35 checks, all pass. Includes: finds with their
-lines, nothing read from contact/education/languages/hobbies, finds count, tick → counts → "you confirmed" → untick → gone,
-no CV text leaves the page, no sideways scrolling on a phone.
-The earlier suites still pass on this folder: creds 35, gaps 40, read 31, score 34, stage 31, unknown 11, words 87.
+`ai_regress` (browser, P1-P7 and the posting table), `posting_ai` (stored keywords = page; posting rules), `negatives`,
+`ai` (browser, desktop and phone, made-up CV), `reader` (Python = JavaScript), and the earlier suites: creds, gaps, read,
+score, stage, unknown, words.

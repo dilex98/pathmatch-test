@@ -1193,8 +1193,8 @@ const AI_SKIP=new Set(["education","formation","academic background","formation 
   "reference","extracurricular activities","activites parascolaires","awards & recognition","awards and recognition"]);
 /* A PDF breaks a sentence over several lines, and a CV is full of lines that are not sentences: job titles,
    employers, places, dates, headings. The reader was taught on whole sentences, so it reads whole sentences only:
-   a wrapped line is joined back to the one before it, and the others are left out. (CV 4: "March 2026-Present"
-   was read as "Executive presentations"; CV 3: "machinery and equipment." alone as a skill.) */
+   a wrapped line is joined back to the one before it, and the others are left out. (A sample CV: a "Present" in a date line
+   was read as "Executive presentations"; another: the second half of a broken sentence alone as a skill.) */
 const AI_CONNECT=/(?:[,\-–(&/]|\b(?:and|or|of|the|to|for|with|in|on|at|by|as|a|an|et|ou|de|des|du|la|le|les|au|aux|pour|avec|en|sur|dans|par|une|un|ainsi|afin))$/i;
 const AI_SMALL=new Set(["and","or","of","the","to","for","with","in","on","at","by","a","an","et","ou","de","des","du","la","le","les","au","aux","en","d","l","&","-","–","—","|","/"]);
 const AI_MONTH=/\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|janv|f[eé]v|avr|mai|juin|juil|ao[uû]t|d[eé]c)[a-zéû]*\.?(?=\s|$|[\s\d,.\-–])/gi;
@@ -1203,7 +1203,7 @@ function aiHeader(line){
   const words=line.split(/\s+/).filter(w=>/[A-Za-zÀ-ÿ]/.test(w));
   if(!words.length)return true;
   const ends=/[.!?;]$/.test(line);
-  /* a date makes a short line a header ("Production Coordinator  March 2026-Present", "02/2023 - Present, Noida") */
+  /* a date makes a short line a header ("Maintenance Planner  March 2024-Present", "02/2022 - Present, Pune") */
   const dated=/\b(?:19|20)\d\d\b|\b\d{1,2}\/(?:19|20)?\d\d\b/.test(line)||AI_NOW.test(line);
   const rest=line.replace(AI_MONTH," ").replace(new RegExp(AI_NOW.source,"gi")," ").replace(/[\d\/\-–—.,|()]+/g," ");
   const restWords=rest.split(/\s+/).filter(w=>/[A-Za-zÀ-ÿ]/.test(w));
@@ -1211,7 +1211,7 @@ function aiHeader(line){
   /* a heading in capitals ("ÉCHANGE UNIVERSITAIRE EN ALLEMAGNE") */
   const letters=line.replace(/[^A-Za-zÀ-ÿ]/g,"");
   if(letters.length>=4&&letters===letters.toUpperCase())return true;
-  /* a title, an employer or a place: every word starts with a capital ("Supply Chain Coordinator", "Wajax Limited, Montreal, QC") */
+  /* a title, an employer or a place: every word starts with a capital ("Supply Chain Coordinator", "Northfield Plastics Inc., Laval, QC") */
   const big=words.filter(w=>!AI_SMALL.has(w.toLowerCase().replace(/[^a-zà-ÿ&\-–—|/]/g,"")));
   if(!ends&&big.length&&big.length<=8&&big.every(w=>/^[^A-Za-zÀ-ÿ]*[A-ZÀ-Þ0-9]/.test(w)))return true;
   return false;
@@ -1268,7 +1268,13 @@ const aiFold=s=>Reader.fold(s).replace(/ +/g," ").trim();
 function aiEcho(n,line){
   const fn=" "+aiFold(n)+" ";
   /* only a name of two words or more: "Logistics coordination" is more than "Logistics" */
-  return Object.keys(DICT.findCv("SKILLS\n"+line)).some(k=>k!==n&&aiFold(k).includes(" ")&&fn.includes(" "+aiFold(k)+" "));
+  const here=Object.keys(DICT.findCv("SKILLS\n"+line)).filter(k=>k!==n);
+  if(here.some(k=>aiFold(k).includes(" ")&&fn.includes(" "+aiFold(k)+" ")))return true;
+  /* nor the same idea under another name: every word stem of its name is in a skill the dictionary read in the same
+     sentence ("Work organization" next to "Organizational skills"); "Workflow automation" next to "Automation" stays */
+  const stems=x=>aiFold(x).split(" ").filter(w=>w.length>=6).map(w=>w.slice(0,6));
+  const mine=stems(n);
+  return mine.length>0&&here.some(k=>{const ks=stems(k);return mine.every(s=>ks.includes(s));});
 }
 function aiBlock(base){
   const none={text:base,at:-1,found:{},ask:{}};

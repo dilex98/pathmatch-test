@@ -22,14 +22,14 @@ sam@example.com
 EXPERIENCE
 Maintenance Planner    March 2024-Present
 Northfield Plastics Inc., Laval, QC
-• Conducted routine inspections, preventive maintenance, and
-repairs of machinery and equipment.
-• Coordinate with suppliers to ship and track shipments.
-• Make outbound calls to customers and answer their questions on the phone.
+• Carried out scheduled inspections, preventive maintenance, and
+repairs of pumps, motors and conveyors.
+• Coordinated with suppliers to ship orders and track every shipment.
+• Placed outbound calls to clients and logged every request.
 • Core competencies: teamwork, attention to detail, problem solving
 Field Technician    02/2021 - 02/2024,    Gatineau, QC
-• Monitor project progress and communicate status updates to managers and internal stakeholders.
-• Review customer records for accuracy and completion.
+• Prepared weekly progress reports and communicated project updates to management.
+• Checked client files for accuracy and missing details.
 
 ÉCHANGE UNIVERSITAIRE EN ALLEMAGNE
 Exchange semester, mechanical engineering courses
@@ -97,8 +97,8 @@ const ok = (what, cond, got) => { if (cond) { pass++; console.log("  ok   " + wh
     ok("a date line is not read (“March 2024-Present”, “02/2021 - 02/2024”)", !has(/Present|02\/2021/), L);
     ok("an employer or place line is not read", !has(/Northfield|Gatineau/), L);
     ok("a heading in capitals is not read (ÉCHANGE UNIVERSITAIRE)", !has(/UNIVERSITAIRE/), L);
-    ok("a sentence the PDF broke over two lines is read whole", L.includes("Conducted routine inspections, preventive maintenance, and repairs of machinery and equipment."), L);
-    ok("its second half is never read alone", !L.some((l) => /^repairs of machinery/.test(l)));
+    ok("a sentence the PDF broke over two lines is read whole", L.includes("Carried out scheduled inspections, preventive maintenance, and repairs of pumps, motors and conveyors."), L);
+    ok("its second half is never read alone", !L.some((l) => /^repairs of pumps/.test(l)));
     const found = await page.evaluate(() => Object.entries(CV.ai).concat(Object.entries(CV.aiAsk)).map(([n, f]) => n + " <- " + f.line));
     ok("no AI find comes from a line that is not a sentence", found.every((x) => !/Present|UNIVERSITAIRE|Northfield|Gatineau|02\/2021/.test(x)), found);
     ok("no “Executive presentations” or “Change management” from a date or a heading", !found.some((x) => /^(Executive presentations|Change management|Market research) </.test(x)), found);
@@ -116,10 +116,10 @@ const ok = (what, cond, got) => { if (cond) { pass++; console.log("  ok   " + wh
     ok("for every skill the AI knows, what it writes reads back as that skill (plus only the skills it declares)", every.length === 0, every.slice(0, 5));
     const sneaky = await page.evaluate(() => { const have = new Set(Object.keys(DICT.findCv(CV.base))); return Object.entries(CV.ai).concat(Object.entries(CV.aiAsk)).filter(([n, f]) => !aiWrite(n).also.every((x) => have.has(x) || aiShows(x, f.line))).map(([n]) => n); });
     ok("an AI find never adds a second skill that neither the CV nor its sentence shows", sneaky.length === 0, sneaky);
-    const lc = await page.evaluate(() => [aiOk("Logistics coordination", new Set(), "Coordinate with suppliers to ship and track shipments."), aiOk("Logistics coordination", new Set(), "Shipped orders to suppliers every week.")]);
+    const lc = await page.evaluate(() => [aiOk("Logistics coordination", new Set(), "Coordinated with suppliers to ship orders and track every shipment."), aiOk("Logistics coordination", new Set(), "Shipped orders to suppliers every week.")]);
     ok("“Logistics coordination” is allowed where the sentence says “Coordinate”, not where it does not", lc[0] === true && lc[1] === false, lc);
     const phone = await page.evaluate(() => Object.keys(CV.ai).concat(Object.keys(CV.aiAsk)));
-    ok("“Phone handling” is offered for the outbound-calls sentence", phone.includes("Phone handling"), phone);
+    ok("“Phone handling” is offered for the phone-calls sentence", phone.includes("Phone handling"), phone);
 
     console.log("P5. An e-mail address or a link is not a skill");
     const em = await page.evaluate(() => [Object.keys(DICT.find("Please email recruiting@company.com or visit www.company.com/careers to apply.")), Object.keys(DICT.findCv("EXPERIENCE\nContact: recruiting.team@company.ca"))]);
@@ -140,7 +140,7 @@ const ok = (what, cond, got) => { if (cond) { pass++; console.log("  ok   " + wh
     ok("a skill read in the company part is listed, not counted", tbl.length > 0 && tbl.every((r) => r[1] === false), tbl);
     const ai = await page.evaluate(() => {
       const j = { title: "Logistics Coordinator", company: "Test2", id: "", kw: null, sources: [],
-        desc: "About us\nOur people drive change and keep projects on track for every customer.\nResponsibilities\nCoordinate with suppliers to ship and track shipments across all carriers.\nMonitor project progress and communicate status updates to managers and internal stakeholders." };
+        desc: "About us\nOur people drive change and keep projects on track for every customer.\nResponsibilities\nCoordinate with suppliers to ship orders and track every shipment across all carriers.\nPrepare progress reports and communicate project updates to management." };
       const m = mapData(j), kw = DICT.profile(j.title, j.desc, 40).kw.map((c) => c.slice(3));
       const rows = m.rows.filter((r) => r.e.ai);
       return { rows: rows.map((r) => [r.n, r.tag, r.counted]), kw };

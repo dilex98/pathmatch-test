@@ -1,6 +1,6 @@
 """meaning_teacher.py - C: a model that understands meaning teaches our small reader more ways to say each skill.
 
-Why (sample CVs, Nov 29): our reader learned WORDS, not meaning. "Calculate inventory levels based on demand" gave
+Why (sample CVs, Nov 29): our reader learned WORDS, not meaning. a sentence about setting stock levels from demand gave
 Demand forecasting 0.15; the PPG posting's "shipment status updates" gave nothing. It saw each skill in a few dozen
 sentences only, so it knows few of the ways people say it.
 

@@ -188,7 +188,7 @@
        "no recruiters or agencies", "un logement le temps de vous installer"): the reader was never taught on these */
     /* a sentence that says what is NOT needed, or what will be given ("does not manage portfolios", "no sales
        experience, no problem", "full training will be provided") asks for no skill */
-    const AI_NOT = /\b(?:does not|do not|is not|are not|not required|not necessary|no (?:prior |previous )?(?:experience|problem)|will be provided|is provided|are provided|willing to work|availability|disponibilite|reporting (?:directly )?to|reports (?:directly )?to|opportunit(?:y|ies) for|career growth|sera fournie?|n est pas|ne sont pas|aucune experience)\b/;
+    const AI_NOT = /\b(?:does not|do not|is not|are not|not required|not necessary|no (?:prior |previous )?(?:experience|problem)|will be provided|is provided|are provided|willing to work|availability|disponibilite|reporting (?:directly )?to|reports (?:directly )?to|opportunit(?:y|ies) for|opportunites de|career growth|hours per week|heures par semaine|per week|par semaine|sera fournie?|n est pas|ne sont pas|aucune experience)\b/;
     /* skills whose name means something else in the dictionary, or that fire on slogans ("Your influence makes a
        difference", "The secret to our success?"), found in a 40-posting sample on Nov 29: never read from a posting */
     const AI_POST_NEVER = new Set(["Networking", "Customer success", "Persuasion and influence"]);
@@ -199,7 +199,7 @@
       while ((m = AI_SENT.exec(raw))) {
         const lead = m[0].length - m[0].replace(/^\s+/, "").length;
         const s = m[0].trim();
-        if (s.split(/\s+/).length < 5) continue;
+        if (s.split(/\s+/).length < 5 || /:\s*$/.test(s)) continue;   /* a heading ("Ventes et coordination interne :") */
         const clean = s.replace(WEB_ADDR, " ");
         if (AI_OFFER.test(fold(clean)) || AI_NOT.test(fold(clean))) continue;
         for (const n of READER(clean)) {
@@ -207,6 +207,12 @@
           /* never an echo of the dictionary: a name that holds a skill of two words or more read in the same line */
           const flat = (x) => fold(x).replace(/[^a-z0-9+#]+/g, " ").trim(), fn = " " + flat(n) + " ";
           if (lineNames.some((k) => flat(k).includes(" ") && fn.includes(" " + flat(k) + " "))) continue;
+          /* nor the same idea under another name: every word stem of the AI's name is already in a dictionary skill read in
+             the same line ("Work organization" next to "Organizational skills"); "Workflow automation" next to "Automation"
+             adds an idea and stays */
+          const stems = (x) => flat(x).split(" ").filter((w) => w.length >= 6).map((w) => w.slice(0, 6));
+          const mine = stems(n);
+          if (mine.length && lineNames.some((k) => { const ks = stems(k); return mine.every((s) => ks.includes(s)); })) continue;
           const a = lineStart + m.index + lead, b = a + s.length;
           out[n] = { first: a, count: 1, spans: [[a, b]], line: fold(raw), ai: true,
             evidence: s.length > 160 ? s.slice(0, 157) + "…" : s };
