@@ -178,6 +178,8 @@
 
     /* Every skill written in `text`. Returns { name: {first, count, evidence, line, spans[, section]} } in dictionary order.
        Positions are positions in `text` itself. With `cv`, each skill also remembers the CV heading it sits under. */
+    /* e-mail addresses and links, blanked (same length, so every position stays right) before skills are looked for */
+    const WEB_ADDR = /[^\s@]+@[^\s@]+\.[a-z]{2,}|https?:\/\/\S+|\bwww\.\S+/gi;
     function find(text, cv) {
       const out = {};
       let offset = 0;
@@ -192,7 +194,7 @@
           if (offLeft > 0) { if (h) offLeft--; offset = lineStart + raw.length + 1; continue; }
         }
         const fm = foldMap(raw);
-        let line = fm.s;
+        let line = fm.s.replace(WEB_ADDR, (x) => " ".repeat(x.length));
         /* I-04: on a CV, hide the parts that name an employer or a school before looking for skills */
         if (cv) for (const [a, b] of orgSpans(raw, line)) line = line.slice(0, a) + " ".repeat(b - a) + line.slice(b);
         const spans = {};
@@ -305,7 +307,7 @@
       for (const raw of String(text).split("\n")) {
         const lineStart = offset;
         offset += raw.length + 1;
-        const fm = foldMap(raw), line = fm.s;
+        const fm = foldMap(raw), line = fm.s.replace(WEB_ADDR, (x) => " ".repeat(x.length));
         for (const run of runsInLine(line, keptSpans(line))) {
           const words = run.map(x => nw(x.t));
           if (!usable(words)) continue;
@@ -641,12 +643,28 @@
       "detenir posseder consentement exigence exigences atout atouts profil candidat candidats " +
       "candidate candidature entreprise employeur offre mandat aptitudes remuneration avantages " +
       "description sommaire responsabilite responsabilites qualification qualifications").split(/\s+/).filter(Boolean));
+    /* posting_noise.py: half a sentence is not a skill ("documented according", "transportation environment") */
+    const FRAGMENT_LAST = new Set(("according accordingly powered rush rated domestic environment environments " +
+      "including include includes involving such regarding per within across throughout toward towards upon " +
+      "selon notamment incluant concernant").split(/\s+/));
+    /* "production environment", "test environment": a place where software runs, a real thing to know */
+    const TECH_ENV = new Set("production test testing development dev staging lab laboratory cloud cleanroom clean-room controlled virtual sandbox".split(" "));
+    const LY_OK = new Set("supply assembly family early italy anomaly butterfly rally ally poly monopoly".split(" "));
+    /* verbs only, never a word that is also a noun ("design reviews", "process control", "manage projects" stay) */
+    const ACTION_VERB = new Set(("coordinate generate investigate ensure prioritize prioritise allocate provide perform conduct " +
+      "assist operate create deliver organize organise identify implement analyze analyse evaluate assess " +
+      "communicate collaborate participate contribute execute establish respond resolve verify validate").split(/\s+/));
     function usefulKw(code) {
       const n = String(code).slice(3);
       if (String(code)[1] === "s") return true;                 /* a skill from the dictionary */
       const w = fold(n).split(/[^a-z0-9+#]+/).filter(Boolean);
       if (!w.length) return false;
       if (FIRST_BAD.has(w[0]) || LAST_BAD.has(w[w.length - 1])) return false;
+      if (FRAGMENT_LAST.has(w[w.length - 1]) && !(w.length > 1 && TECH_ENV.has(w[w.length - 2]))) return false;
+      /* an adverb first ("safely operate", "occasionally lift"): the rest is half a sentence */
+      if (w[0].length > 4 && /ly$/.test(w[0]) && !LY_OK.has(w[0])) return false;
+      /* a verb and one more word ("coordinate domestic", "coordinate rush"): what is being done is missing */
+      if (w.length === 2 && ACTION_VERB.has(w[0])) return false;
       if (w.length === 1 && LABEL_WORD.has(w[0])) return false;
       /* the degree a posting asks for is scored in the education part; as a "skill" it is a phrase
          nobody can have ("post-secondary education program", "completion of a college program") */
