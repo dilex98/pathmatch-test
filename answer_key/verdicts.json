@@ -7,7 +7,8 @@
   "4": "2026-11-28 (no wrong ones given: recorded as all right)",
   "5": "2026-11-28 (no wrong ones given: recorded as all right)",
   "6": "2026-11-28",
-  "7": "2026-11-28"
+  "7": "2026-11-28",
+  "8": "2026-11-29"
  },
  "tags": {
   "1a": "right",
@@ -239,7 +240,39 @@
   "173a": "right",
   "174a": "right",
   "174b": "right",
-  "175a": "right"
+  "175a": "right",
+  "176a": "right",
+  "177a": "right",
+  "178a": "wrong",
+  "179a": "right",
+  "180a": "right",
+  "180b": "right",
+  "181a": "right",
+  "181b": "right",
+  "182a": "right",
+  "182b": "right",
+  "183a": "right",
+  "184a": "right",
+  "185a": "right",
+  "185b": "right",
+  "186a": "right",
+  "187a": "right",
+  "187b": "wrong",
+  "188a": "right",
+  "189a": "right",
+  "190a": "right",
+  "190b": "right",
+  "191a": "right",
+  "192a": "right",
+  "193a": "right",
+  "194a": "right",
+  "194b": "right",
+  "195a": "right",
+  "196a": "right",
+  "197a": "right",
+  "198a": "right",
+  "199a": "right",
+  "200a": "right"
  },
  "missed": {
   "33": [
@@ -397,6 +430,40 @@
   ],
   "171": [
    "continuous improvement"
+  ],
+  "176": [
+   "continuous improvement"
+  ],
+  "181": [
+   "pricing"
+  ],
+  "184": [
+   "warehouse/manual work"
+  ],
+  "185": [
+   "IT infrastructure"
+  ],
+  "187": [
+   "fixing network issues"
+  ],
+  "193": [
+   "customer management"
+  ],
+  "194": [
+   "customer experience management"
+  ],
+  "196": [
+   "Snowflake",
+   "dbt",
+   "Airflow",
+   "Python",
+   "AWS",
+   "TypeScript",
+   "SQL",
+   "Express"
+  ],
+  "197": [
+   "ERP systems"
   ]
  }
 }
