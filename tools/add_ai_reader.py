@@ -91,6 +91,9 @@ function xWho(h,n){
     sys.path.insert(0, str(ROOT / "tools"))
     import posting_noise
     posting_noise.apply(site)
+    # B: the AI reads the postings too (tools/posting_ai.py); then run tools/ai_postings.cjs on the folder
+    import posting_ai
+    posting_ai.apply(site)
     print("AI reader added to", site)
 
 

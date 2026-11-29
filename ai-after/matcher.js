@@ -180,6 +180,39 @@
        Positions are positions in `text` itself. With `cv`, each skill also remembers the CV heading it sits under. */
     /* e-mail addresses and links, blanked (same length, so every position stays right) before skills are looked for */
     const WEB_ADDR = /[^\s@]+@[^\s@]+\.[a-z]{2,}|https?:\/\/\S+|\bwww\.\S+/gi;
+    /* posting_ai.py: the AI skill reader, for postings only (setReader). fn(sentence) -> [skill names] */
+    let READER = null;
+    function setReader(fn) { READER = typeof fn === "function" ? fn : null; }
+    const AI_SENT = /[^.!?;•]+[.!?;]*/g;
+    /* what the employer offers, or how to apply, is not a skill the job asks for ("discounts on insurance",
+       "no recruiters or agencies", "un logement le temps de vous installer"): the reader was never taught on these */
+    /* a sentence that says what is NOT needed, or what will be given ("does not manage portfolios", "no sales
+       experience, no problem", "full training will be provided") asks for no skill */
+    const AI_NOT = /\b(?:does not|do not|is not|are not|not required|not necessary|no (?:prior |previous )?(?:experience|problem)|will be provided|is provided|are provided|willing to work|availability|disponibilite|reporting (?:directly )?to|reports (?:directly )?to|opportunit(?:y|ies) for|career growth|sera fournie?|n est pas|ne sont pas|aucune experience)\b/;
+    /* skills whose name means something else in the dictionary, or that fire on slogans ("Your influence makes a
+       difference", "The secret to our success?"), found in a 40-posting sample on Nov 29: never read from a posting */
+    const AI_POST_NEVER = new Set(["Networking", "Customer success", "Persuasion and influence"]);
+    const AI_OFFER = /\b(?:insurance|benefits?|compensation|salary|salaire|wages?|pay(?:ed)?|vacation|pto|paid time|pension|rrsp|rpp|dental|discounts?|perks|bonus(?:es)?|housing|logement|assurances?|avantages?|remuneration|conges?|vacances|recruit(?:er|ers|ing|ment)|agenc(?:y|ies)|equal opportunity|accommodations?|accommodement|apply|postuler|candidature|we offer|nous offrons|join us|joignez|why join|what we offer)\b/i;
+    function readSentences(raw, lineStart, out, lineNames) {
+      AI_SENT.lastIndex = 0;
+      let m;
+      while ((m = AI_SENT.exec(raw))) {
+        const lead = m[0].length - m[0].replace(/^\s+/, "").length;
+        const s = m[0].trim();
+        if (s.split(/\s+/).length < 5) continue;
+        const clean = s.replace(WEB_ADDR, " ");
+        if (AI_OFFER.test(fold(clean)) || AI_NOT.test(fold(clean))) continue;
+        for (const n of READER(clean)) {
+          if (out[n] || lineNames.includes(n) || AI_POST_NEVER.has(n)) continue;
+          /* never an echo of the dictionary: a name that holds a skill of two words or more read in the same line */
+          const flat = (x) => fold(x).replace(/[^a-z0-9+#]+/g, " ").trim(), fn = " " + flat(n) + " ";
+          if (lineNames.some((k) => flat(k).includes(" ") && fn.includes(" " + flat(k) + " "))) continue;
+          const a = lineStart + m.index + lead, b = a + s.length;
+          out[n] = { first: a, count: 1, spans: [[a, b]], line: fold(raw), ai: true,
+            evidence: s.length > 160 ? s.slice(0, 157) + "…" : s };
+        }
+      }
+    }
     function find(text, cv) {
       const out = {};
       let offset = 0;
@@ -228,6 +261,7 @@
           entry.count += own.length;
           entry.spans.push(...real);
         }
+        if (READER && !cv) readSentences(raw, lineStart, out, Object.keys(spans));
       }
       return out;
     }
@@ -684,6 +718,8 @@
       for (const n in job) {
         const e = job[n];
         const t = TAGCODE[e.first < tl ? "Title" : tagOf(e, secs)];
+        /* posting_ai.py: an AI find counts only in the parts a posting asks for (requirements, tasks, preferred) */
+        if (e.ai && t !== "R" && t !== "K" && t !== "P") continue;
         kt++;
         rows.push({ code: t + "s|" + n, t, k: 0, w: n.split(/\s+/).length, c: e.count, f: e.first });
       }
@@ -764,7 +800,7 @@
       });
     }
 
-    return { profile, cleanTitle, profileStatus, usefulKw, termWords, find, findCv, report, flags, sections, tagOf, terms, indexCv, matchTerms, termsOn, stopWords: [...stop].sort(), weakWords: [...weak].sort(), meta: dict.meta || {}, size: skills.length, soft: dict.soft || [] };
+    return { setReader, profile, cleanTitle, profileStatus, usefulKw, termWords, find, findCv, report, flags, sections, tagOf, terms, indexCv, matchTerms, termsOn, stopWords: [...stop].sort(), weakWords: [...weak].sort(), meta: dict.meta || {}, size: skills.length, soft: dict.soft || [] };
   }
 
   /* The text as safe HTML, with <mark class="..."> around each mark {a, b, cls, title}. Where marks overlap, the one

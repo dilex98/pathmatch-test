@@ -124,7 +124,7 @@ def main():
     ap.add_argument("--balanced", action="store_true", help="give a skill's few yes-examples as much weight as its many no's")
     # The human check (answer_key/RESULTS.md) found these too vague to be useful skills: "Monitoring" for
     # "monitored cluster health", "Evaluation" for "evaluated businesses". The readers never name them.
-    ap.add_argument("--exclude", nargs="*", default=["Monitoring", "Evaluation"], help="skills the reader never names")
+    ap.add_argument("--exclude", nargs="*", default=["Monitoring", "Evaluation", "Networking"], help="skills the reader never names")
     ap.add_argument("--min-weight", type=float, default=0.05, help="clue weights smaller than this are dropped (smaller file)")
     ap.add_argument("--silver", default="", help="silver labels from tools/meaning_teacher.py (training employers only)")
     ap.add_argument("--silver-weight", type=float, default=0.5, help="how much a silver sentence counts next to a Gemini one")

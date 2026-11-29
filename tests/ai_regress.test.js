@@ -138,6 +138,15 @@ const ok = (what, cond, got) => { if (cond) { pass++; console.log("  ok   " + wh
       return m.rows.filter((r) => r.kind === "skill" && r.tag === "About").map((r) => [r.n, r.counted]);
     });
     ok("a skill read in the company part is listed, not counted", tbl.length > 0 && tbl.every((r) => r[1] === false), tbl);
+    const ai = await page.evaluate(() => {
+      const j = { title: "Logistics Coordinator", company: "Test2", id: "", kw: null, sources: [],
+        desc: "About us\nOur people drive change and keep projects on track for every customer.\nResponsibilities\nCoordinate with suppliers to ship and track shipments across all carriers.\nMonitor project progress and communicate status updates to managers and internal stakeholders." };
+      const m = mapData(j), kw = DICT.profile(j.title, j.desc, 40).kw.map((c) => c.slice(3));
+      const rows = m.rows.filter((r) => r.e.ai);
+      return { rows: rows.map((r) => [r.n, r.tag, r.counted]), kw };
+    }).catch((e) => ({ err: String(e) }));
+    ok("the table lists the AI's posting finds only from what the posting asks for, and counts them", !ai.err && ai.rows.length > 0 && ai.rows.every((r) => ["Required", "Task", "Preferred"].includes(r[1]) && r[2]), ai);
+    ok("every AI find the table counts is also a keyword the score counts", !ai.err && ai.rows.every((r) => ai.kw.includes(r[0])), ai);
 
     ok("no error on the page", errors.length === 0, errors);
     await ctx.close();

@@ -1240,6 +1240,9 @@ function aiLines(base){
 /* A skill's own name is not always one of the words the dictionary finds it by ("Phone handling" is found by
    "answering phones"). The AI's find is written with a word the dictionary reads back as that skill and only that
    skill, never with a guessed neighbour; if there is none, the find is dropped. */
+/* "Networking" means computer networks in the dictionary, but Gemini labelled "professional networking" with it, so
+   the reader learned the other meaning ("Developed networks in the business community"). It is never named. */
+const AI_NEVER=new Set(["Networking"]);
 let AI_ALIAS=new Map();
 const AI_WRITE=new Map();
 /* -> {t: the text to write, also: other skills that text reads as}. Exactly that skill is best; a text that also
@@ -1274,8 +1277,8 @@ function aiBlock(base){
   const have=new Set(Object.keys(DICT.findCv(base)));
   const found={},ask={};
   for(const line of aiLines(base)){
-    for(const s of AI.strict.read(line))if(!have.has(s.n)&&!found[s.n]&&aiOk(s.n,have,line)&&!aiEcho(s.n,line))found[s.n]={line,clues:s.clues,p:s.p,w:aiWrite(s.n).t};
-    if(AI.bold)for(const s of AI.bold.read(line))if(!have.has(s.n)&&!found[s.n]&&!ask[s.n]&&aiOk(s.n,have,line)&&!aiEcho(s.n,line))ask[s.n]={line,clues:s.clues,p:s.p,w:aiWrite(s.n).t};
+    for(const s of AI.strict.read(line))if(!AI_NEVER.has(s.n)&&!have.has(s.n)&&!found[s.n]&&aiOk(s.n,have,line)&&!aiEcho(s.n,line))found[s.n]={line,clues:s.clues,p:s.p,w:aiWrite(s.n).t};
+    if(AI.bold)for(const s of AI.bold.read(line))if(!AI_NEVER.has(s.n)&&!have.has(s.n)&&!found[s.n]&&!ask[s.n]&&aiOk(s.n,have,line)&&!aiEcho(s.n,line))ask[s.n]={line,clues:s.clues,p:s.p,w:aiWrite(s.n).t};
   }
   for(const n in found)delete ask[n];
   const names=Object.keys(found);
@@ -1363,7 +1366,7 @@ function mapData(j){
   const job=DICT.find(text),r=DICT.report(text,cvf,job),secs=DICT.sections(text),fl=DICT.flags(text);
   const links={};r.links.forEach(l=>{(links[l.job]=links[l.job]||[]).push(l);});
   const tl=j.title.length;
-  const rows=Object.keys(job).map(n=>{
+  const rows=Object.keys(job).filter(n=>!job[n].ai||(job[n].first>=tl&&["Required","Task","Preferred"].includes(DICT.tagOf(job[n],secs)))).map(n=>{
     const e=job[n];
     return {n,e,kind:"skill",counted:!/\b(degrees|diplomas)\b/i.test(n)/* I-24: a degree entry is scored under Education */&&(e.first<tl||DICT.tagOf(e,secs)!=="About")/* posting_noise.py: the score leaves the company part out */,st:cvf[n]?"M":links[n]?"R":"G",tag:e.first<tl?"Title":DICT.tagOf(e,secs),links:links[n]||[]};
   });
@@ -1588,7 +1591,7 @@ function mapPanel(j){
   const flHtml=m.fl.length?m.fl.map(f=>`<div class="pair">${esc(f.name)}</div>`).join(""):'<span class="note">None found in the text.</span>';
   const kindOf=x=>x.kind==="skill"?"Skill":"Phrase";
   const rows=m.rows.filter(x=>x.counted).map(x=>{
-    const inPost=snip(m.text,x.e.spans[0])+(x.e.count>1?` <i class="note">×${x.e.count}</i>`:"");
+    const inPost=snip(m.text,x.e.spans[0])+(x.e.count>1?` <i class="note">×${x.e.count}</i>`:"")+(x.e.ai?` <i class="note">· read by our AI</i>`:"");
     let onCv,res;
     if(x.st==="M"){
       if(x.kind==="skill"){const c=cv[x.n];onCv=snip(CV.raw,c.spans[0])+(xBy(c)||xAI(c)?` <i class="note">· ${esc(xWho(c,x.n))}</i>`:c.section&&c.section!=="HEADER"?` <i class="note">· ${esc(c.section)}</i>`:"");}
@@ -3233,7 +3236,7 @@ async function loadDict(){
     const dj=await r.json();CV_HEADINGS=dj.cv_headings||[];GENERAL=new Set((dj.general||[]).concat(dj.soft||[],((dj.general_learned||{}).skills||[]).map(x=>x.n)));   /* general_learned: tools/learn_general.mjs, from the postings */DICT=Matcher.engine(dj);AI_ALIAS=new Map((dj.skills||[]).map(s=>[s.n,s.a||[]]));
     /* I-15: the credentials map, if it is published beside the dictionary */
     try{const [rs,rb]=await Promise.all([fetch("reader_strict.json"),fetch("reader_bold.json")]);
-      if(rs.ok&&typeof Reader!=="undefined"){AI.strict=Reader.load(await rs.json());if(rb.ok)AI.bold=Reader.load(await rb.json());if(CV)applyExtras();}}catch(e){AI={strict:null,bold:null};}
+      if(rs.ok&&typeof Reader!=="undefined"){AI.strict=Reader.load(await rs.json());DICT.setReader(s=>AI.strict.read(s).map(x=>x.n));JOBS.forEach(j=>{delete j._map;});if(rb.ok)AI.bold=Reader.load(await rb.json());if(CV)applyExtras();}}catch(e){AI={strict:null,bold:null};}
     try{const rc=await fetch("credentials.json");if(rc.ok){CREDS=await rc.json();
       /* the map can arrive after a CV has already been read: forget what was worked out without it */
       if(CV){CV._creds=null;CV._full=null;CV._pyf=null;CV._lw=null;paintStage();renderCvRead();renderDetails();run();}

@@ -61,6 +61,9 @@ function aiLines(base){
 /* A skill's own name is not always one of the words the dictionary finds it by ("Phone handling" is found by
    "answering phones"). The AI's find is written with a word the dictionary reads back as that skill and only that
    skill, never with a guessed neighbour; if there is none, the find is dropped. */
+/* "Networking" means computer networks in the dictionary, but Gemini labelled "professional networking" with it, so
+   the reader learned the other meaning ("Developed networks in the business community"). It is never named. */
+const AI_NEVER=new Set(["Networking"]);
 let AI_ALIAS=new Map();
 const AI_WRITE=new Map();
 /* -> {t: the text to write, also: other skills that text reads as}. Exactly that skill is best; a text that also
@@ -95,8 +98,8 @@ function aiBlock(base){
   const have=new Set(Object.keys(DICT.findCv(base)));
   const found={},ask={};
   for(const line of aiLines(base)){
-    for(const s of AI.strict.read(line))if(!have.has(s.n)&&!found[s.n]&&aiOk(s.n,have,line)&&!aiEcho(s.n,line))found[s.n]={line,clues:s.clues,p:s.p,w:aiWrite(s.n).t};
-    if(AI.bold)for(const s of AI.bold.read(line))if(!have.has(s.n)&&!found[s.n]&&!ask[s.n]&&aiOk(s.n,have,line)&&!aiEcho(s.n,line))ask[s.n]={line,clues:s.clues,p:s.p,w:aiWrite(s.n).t};
+    for(const s of AI.strict.read(line))if(!AI_NEVER.has(s.n)&&!have.has(s.n)&&!found[s.n]&&aiOk(s.n,have,line)&&!aiEcho(s.n,line))found[s.n]={line,clues:s.clues,p:s.p,w:aiWrite(s.n).t};
+    if(AI.bold)for(const s of AI.bold.read(line))if(!AI_NEVER.has(s.n)&&!have.has(s.n)&&!found[s.n]&&!ask[s.n]&&aiOk(s.n,have,line)&&!aiEcho(s.n,line))ask[s.n]={line,clues:s.clues,p:s.p,w:aiWrite(s.n).t};
   }
   for(const n in found)delete ask[n];
   const names=Object.keys(found);
