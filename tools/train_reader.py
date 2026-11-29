@@ -122,6 +122,10 @@ def main():
     ap.add_argument("--target", type=float, default=0.85, help="precision the cut-off aims for on the validation 10%")
     ap.add_argument("--C", type=float, default=4.0, help="how closely each skill's model follows its examples")
     ap.add_argument("--balanced", action="store_true", help="give a skill's few yes-examples as much weight as its many no's")
+    # The human check (answer_key/RESULTS.md) found these too vague to be useful skills: "Monitoring" for
+    # "monitored cluster health", "Evaluation" for "evaluated businesses". The readers never name them.
+    ap.add_argument("--exclude", nargs="*", default=["Monitoring", "Evaluation"], help="skills the reader never names")
+    ap.add_argument("--min-weight", type=float, default=0.05, help="clue weights smaller than this are dropped (smaller file)")
     a = ap.parse_args()
     root, out = Path(a.root), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -141,7 +145,7 @@ def main():
         for t in [d["text"]] + d["cvs"]:
             docs.append(t); labels.append(set(d["skills"]))
     pos = Counter(s for d in train for s in d["skills"])
-    skills = sorted(s for s, n in pos.items() if n >= a.min_examples)
+    skills = sorted(s for s, n in pos.items() if n >= a.min_examples and s not in set(a.exclude))
     print(f"skills with {a.min_examples}+ training sentences: {len(skills)} of {len(pos)}")
 
     df = Counter()
@@ -162,6 +166,7 @@ def main():
             m.fit(X, y)
             w = m.coef_.ravel()
             top = np.argsort(-np.abs(w))[: a.keep]
+            top = top[np.abs(w[top]) >= a.min_weight]
             W[top, k] = w[top]
             bias[k] = m.intercept_[0]
             if (k + 1) % 100 == 0:
@@ -237,9 +242,9 @@ def main():
         "built": time.strftime("%Y-%m-%d"),
         "dictionary": hashlib.sha1((Path(a.site) / "skills.json").read_bytes()).hexdigest()[:12],
         "cut": cut,
-        "clues": {p: round(float(idf[i]), 4) for i, p in enumerate(vocab_list)},
+        "clues": {p: round(float(idf[i]), 3) for i, p in enumerate(vocab_list)},
         "skills": [{"n": s, "b": round(float(bias[k]), 4),
-                    "w": {vocab_list[i]: round(float(W[i, k]), 4) for i in np.nonzero(W[:, k])[0]}}
+                    "w": {vocab_list[i]: round(float(W[i, k]), 3) for i in np.nonzero(W[:, k])[0]}}
                    for k, s in enumerate(skills)],
     }
     path = out / "skill_reader.json"

@@ -63,14 +63,7 @@
  {
   "line": "Managed risk based monitoring concepts and processes",
   "found": [
-   "Monitoring",
    "Risk management"
-  ]
- },
- {
-  "line": "Built internal AI agent teams.",
-  "found": [
-   "AI agents"
   ]
  },
  {
@@ -177,13 +170,6 @@
   ]
  },
  {
-  "line": "Ensured reliability, monitoring, and evaluation of AI outputs.",
-  "found": [
-   "Evaluation",
-   "Monitoring"
-  ]
- },
- {
   "line": "Demonstrated relationship management and networking skills.",
   "found": [
    "Networking"
@@ -220,12 +206,6 @@
   ]
  },
  {
-  "line": "Coordinated equipment returns with calibration suppliers, monitored supplier performance, and tracked KPIs.",
-  "found": [
-   "Monitoring"
-  ]
- },
- {
   "line": "Built and evolved automated build, test, and deployment infrastructure with CI/CD systems.",
   "found": [
    "Infrastructure"
@@ -242,6 +222,12 @@
   "found": [
    "Infrastructure",
    "Machine learning and AI"
+  ]
+ },
+ {
+  "line": "Resolved technical disagreements based on data, standards, and regulatory requirements while respecting technical objectives.",
+  "found": [
+   "Compliance"
   ]
  },
  {
@@ -364,6 +350,18 @@
   "line": "Drove process improvement and technology initiatives.",
   "found": [
    "Process improvement"
+  ]
+ },
+ {
+  "line": "Applied experience with AI/ML, HPC, and performance-sensitive distributed infrastructure.",
+  "found": [
+   "Infrastructure"
+  ]
+ },
+ {
+  "line": "Handled all internal and external customer escalations and ensured customer service levels were maintained.",
+  "found": [
+   "Retail customer service"
   ]
  }
 ]
