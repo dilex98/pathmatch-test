@@ -2,7 +2,8 @@
  "_": "Human verdicts on answer_key/draft.json: tag -> right/wrong; missed skills per line.",
  "batches": {
   "1": "2026-11-28",
-  "2": "2026-11-28 (no wrong ones given: recorded as all right, to confirm)"
+  "2": "2026-11-28 (no wrong ones given: recorded as all right, to confirm)",
+  "3": "2026-11-28 (no wrong ones given: recorded as all right)"
  },
  "tags": {
   "1a": "right",
@@ -72,7 +73,39 @@
   "48b": "right",
   "49a": "right",
   "50a": "right",
-  "50b": "right"
+  "50b": "right",
+  "51a": "right",
+  "52a": "right",
+  "52b": "right",
+  "52c": "right",
+  "52d": "right",
+  "53a": "right",
+  "54a": "right",
+  "54b": "right",
+  "55a": "right",
+  "56a": "right",
+  "56b": "right",
+  "57a": "right",
+  "58a": "right",
+  "59a": "right",
+  "60a": "right",
+  "61a": "right",
+  "62a": "right",
+  "63a": "right",
+  "64a": "right",
+  "65a": "right",
+  "66a": "right",
+  "67a": "right",
+  "68a": "right",
+  "69a": "right",
+  "69b": "right",
+  "70a": "right",
+  "71a": "right",
+  "72a": "right",
+  "73a": "right",
+  "74a": "right",
+  "75a": "right",
+  "75b": "right"
  },
  "missed": {
   "33": [
@@ -97,6 +130,32 @@
   ],
   "49": [
    "communication skills"
+  ],
+  "56": [
+   "French"
+  ],
+  "57": [
+   "problem solving",
+   "customer problem resolution"
+  ],
+  "58": [
+   "autonomy"
+  ],
+  "60": [
+   "cross-functional work",
+   "project management"
+  ],
+  "61": [
+   "MATLAB"
+  ],
+  "62": [
+   "project management"
+  ],
+  "68": [
+   "attention to detail"
+  ],
+  "70": [
+   "decision making"
   ]
  }
 }
