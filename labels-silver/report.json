@@ -1,178 +1,190 @@
 {
  "model": "intfloat/multilingual-e5-small",
  "skills": 452,
- "C": 1.0,
- "cut": 0.99,
- "validation": null,
- "silver_cut": 0.99,
- "silver_validation": null,
+ "C": 0.02,
+ "cut": 0.885,
+ "validation": {
+  "right": 183,
+  "said": 214,
+  "true": 1366,
+  "precision": 0.855,
+  "recall": 0.134
+ },
+ "silver_cut": 0.94,
+ "silver_validation": {
+  "right": 126,
+  "said": 137,
+  "true": 1366,
+  "precision": 0.92,
+  "recall": 0.092
+ },
  "test_posting_sentences": {
   "lines": 2347,
   "model": {
-   "right": 357,
-   "said": 466,
+   "right": 354,
+   "said": 408,
    "true": 2915,
-   "precision": 0.766,
-   "recall": 0.122
+   "precision": 0.868,
+   "recall": 0.121
   },
   "model_on_skills_it_knows": {
-   "right": 357,
-   "said": 466,
+   "right": 354,
+   "said": 408,
    "true": 2529,
-   "precision": 0.766,
-   "recall": 0.141
+   "precision": 0.868,
+   "recall": 0.14
   },
   "skills_the_dictionary_misses": {
    "true": 1696,
-   "found_by_model": 124,
-   "model_said_new": 205,
-   "share_found": 0.073,
-   "precision_of_new": 0.605
+   "found_by_model": 119,
+   "model_said_new": 146,
+   "share_found": 0.07,
+   "precision_of_new": 0.815
   }
  },
  "test_cv_style_lines": {
   "lines": 2148,
   "model": {
-   "right": 424,
-   "said": 537,
+   "right": 375,
+   "said": 439,
    "true": 2913,
-   "precision": 0.79,
-   "recall": 0.146
+   "precision": 0.854,
+   "recall": 0.129
   },
   "model_on_skills_it_knows": {
-   "right": 424,
-   "said": 537,
+   "right": 375,
+   "said": 439,
    "true": 2527,
-   "precision": 0.79,
-   "recall": 0.168
+   "precision": 0.854,
+   "recall": 0.148
   }
  },
  "silver": {
   "pool_read": 200000,
-  "sentences_with_a_skill": 37403,
-  "skills_given": 41077,
+  "sentences_with_a_skill": 19378,
+  "skills_given": 20311,
   "top": [
    [
-    "Automation",
-    1023
-   ],
-   [
-    "Budgeting",
-    985
-   ],
-   [
     "Compliance",
-    958
-   ],
-   [
-    "DevOps and cloud",
-    915
-   ],
-   [
-    "Problem-solving methodologies",
-    897
-   ],
-   [
-    "Auditing",
-    817
-   ],
-   [
-    "Continuous improvement",
-    763
-   ],
-   [
-    "Machine learning and AI",
-    726
-   ],
-   [
-    "Cybersecurity",
-    700
-   ],
-   [
-    "Risk management",
-    699
-   ],
-   [
-    "Accounting",
-    698
-   ],
-   [
-    "Infrastructure",
-    695
-   ],
-   [
-    "Procurement",
-    652
-   ],
-   [
-    "Testing and validation",
-    631
-   ],
-   [
-    "Marketing",
-    597
-   ],
-   [
-    "Process improvement",
-    593
-   ],
-   [
-    "Python",
-    579
-   ],
-   [
-    "Health and safety",
-    576
+    1080
    ],
    [
     "Sales",
-    554
+    813
    ],
    [
-    "Troubleshooting",
-    552
+    "Testing and validation",
+    629
    ],
    [
-    "Work organization",
-    526
+    "Continuous improvement",
+    616
    ],
    [
-    "Change management",
+    "DevOps and cloud",
+    586
+   ],
+   [
+    "Project management",
+    579
+   ],
+   [
+    "Budgeting",
+    572
+   ],
+   [
+    "Auditing",
     504
    ],
    [
-    "KPIs",
-    500
+    "Machine learning and AI",
+    493
    ],
    [
-    "Architecture",
-    483
+    "Problem-solving methodologies",
+    489
    ],
    [
-    "Recruitment",
-    479
+    "Automation",
+    473
    ],
    [
-    "Retail customer service",
-    446
+    "Python",
+    458
    ],
    [
-    "Training and development",
-    430
+    "Marketing",
+    423
    ],
    [
-    "Healthcare and clinical",
-    427
+    "Risk management",
+    420
    ],
    [
-    "Project reporting",
-    409
+    "Software development",
+    363
+   ],
+   [
+    "Process improvement",
+    348
+   ],
+   [
+    "Data analysis",
+    346
    ],
    [
     "Cross-functional work",
-    407
+    344
+   ],
+   [
+    "Work organization",
+    338
+   ],
+   [
+    "Troubleshooting",
+    331
+   ],
+   [
+    "Cybersecurity",
+    322
+   ],
+   [
+    "Team management",
+    312
+   ],
+   [
+    "Procurement",
+    312
+   ],
+   [
+    "Infrastructure",
+    297
+   ],
+   [
+    "Microsoft Office",
+    293
+   ],
+   [
+    "Health and safety",
+    280
+   ],
+   [
+    "Accounting",
+    266
+   ],
+   [
+    "KPIs",
+    257
+   ],
+   [
+    "Change management",
+    248
+   ],
+   [
+    "CRM tools",
+    232
    ]
   ],
-  "minutes": 44.7
+  "minutes": 8.9
  }
 }
