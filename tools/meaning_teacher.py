@@ -41,7 +41,8 @@ def main():
     ap.add_argument("--min-examples", type=int, default=8)
     ap.add_argument("--target", type=float, default=0.85, help="precision for the upper-bound test (as the site's reader)")
     ap.add_argument("--silver-target", type=float, default=0.92, help="precision for silver labels (stricter)")
-    ap.add_argument("--C", type=float, default=4.0)
+    ap.add_argument("--C", nargs="*", type=float, default=[0.05, 0.2, 1.0], help="tried on the validation employers")
+    ap.add_argument("--cache", default="e5_cache.npz")
     ap.add_argument("--exclude", nargs="*", default=["Monitoring", "Evaluation"])
     a = ap.parse_args()
     t0 = time.time()
@@ -61,9 +62,25 @@ def main():
     print(f"labelled sentences {len(data)} (train {len(train)}, valid {len(valid)}, test {len(test)}); skills {len(skills)}", flush=True)
 
     model = SentenceTransformer(a.model, device="cpu")
-    # e5 needs a prefix; both sides of this task are statements, so every text is a "query"
-    enc = lambda texts: model.encode(["query: " + t for t in texts], batch_size=128, normalize_embeddings=True,
-                                     show_progress_bar=False, convert_to_numpy=True).astype(np.float32)
+    # e5 needs a prefix; both sides of this task are statements, so every text is a "query".
+    # The readings are kept in a cache file between runs (reading 200,000 sentences is most of the time).
+    cache_path = Path(a.cache)
+    cache = {}
+    if cache_path.exists():
+        z = np.load(cache_path, allow_pickle=False)
+        cache = dict(zip(z["keys"].tolist(), z["vecs"]))
+        print(f"{len(cache)} readings from the cache", flush=True)
+    key = lambda t: hashlib.sha1(t.encode("utf-8")).hexdigest()[:16]
+
+    def enc(texts):
+        todo = [t for t in dict.fromkeys(texts) if key(t) not in cache]
+        for i in range(0, len(todo), 2048):
+            part = todo[i:i + 2048]
+            V = model.encode(["query: " + t for t in part], batch_size=128, normalize_embeddings=True,
+                             show_progress_bar=False, convert_to_numpy=True).astype(np.float16)
+            for t, v in zip(part, V):
+                cache[key(t)] = v
+        return np.stack([cache[key(t)] for t in texts]).astype(np.float32)
 
     docs, labels = [], []
     for d in train:
@@ -77,15 +94,40 @@ def main():
     Xc = enc([d["cvs"][0] for d in cvt])
     print(f"embedded validation and test ({time.time() - t0:.0f} s)", flush=True)
 
-    W = np.zeros((X.shape[1], len(skills)), dtype=np.float32)
-    b = np.zeros(len(skills), dtype=np.float32)
-    for k, s in enumerate(skills):
-        y = np.array([s in L for L in labels], dtype=int)
-        m = LogisticRegression(C=a.C, max_iter=500)
-        m.fit(X, y)
-        W[:, k] = m.coef_.ravel(); b[k] = m.intercept_[0]
-        if (k + 1) % 100 == 0:
-            print(f"  trained {k + 1}/{len(skills)} ({time.time() - t0:.0f} s)", flush=True)
+    # The readings are unit-length vectors of small numbers; each is rescaled to mean 0 and spread 1 first (the first
+    # run did not, and its models were never confident enough to pass the cut: 3% of skills found).
+    mu, sd = X.mean(axis=0), X.std(axis=0) + 1e-6
+    Z = lambda A: (A - mu) / sd
+    Xs, Xvs = Z(X), Z(Xv)
+    gold_v = [set(d["skills"]) for d in valid]
+
+    def fit(C):
+        W = np.zeros((X.shape[1], len(skills)), dtype=np.float32)
+        b = np.zeros(len(skills), dtype=np.float32)
+        for k, s in enumerate(skills):
+            y = np.array([s in L for L in labels], dtype=int)
+            m = LogisticRegression(C=C, max_iter=1000)
+            m.fit(Xs, y)
+            W[:, k] = m.coef_.ravel(); b[k] = m.intercept_[0]
+        return W, b
+
+    best = None
+    for C in a.C:
+        W, b = fit(C)
+        Sv = 1 / (1 + np.exp(-(Xvs @ W + b)))
+        # the most skills found at the target precision, on the validation employers
+        for c in np.arange(0.30, 0.99, 0.01):
+            pred = [{skills[j] for j in np.where(Sv[r] >= c)[0]} for r in range(len(valid))]
+            m = prf(pred, [g & set(skills) for g in gold_v])
+            if m["said"] >= 30 and m["precision"] >= a.target:
+                break
+        print(f"C={C}: at the target, validation {m} (cut {c:.2f}) ({time.time() - t0:.0f} s)", flush=True)
+        if best is None or m["right"] > best[0]["right"]:
+            best = (m, C, W, b)
+    _, C, W, b = best
+    print(f"chosen C={C}", flush=True)
+    Xt, Xc = Z(Xt), Z(Xc)
+    Xv = Xvs
     sig = lambda Z: 1 / (1 + np.exp(-(Z @ W + b)))
     sk = set(skills)
 
@@ -101,6 +143,8 @@ def main():
 
     cut, vbest = cut_for(a.target)
     scut, sbest = cut_for(a.silver_target)
+    if sbest is None:
+        scut, sbest = cut, vbest
     print(f"cut {cut} (valid {vbest}); silver cut {scut} (valid {sbest})", flush=True)
 
     def evaluate(rows, Xr, texts_dict):
@@ -119,7 +163,7 @@ def main():
                                                    "precision_of_new": round(right / said, 3) if said else 0}
         return res
 
-    report = {"model": a.model, "skills": len(skills), "cut": cut, "validation": vbest,
+    report = {"model": a.model, "skills": len(skills), "C": C, "cut": cut, "validation": vbest,
               "silver_cut": scut, "silver_validation": sbest,
               "test_posting_sentences": evaluate(test, Xt, True),
               "test_cv_style_lines": evaluate(cvt, Xc, False)}
@@ -141,17 +185,19 @@ def main():
     with (out / "silver.jsonl").open("w", encoding="utf-8") as fo:
         for i in range(0, len(pool), 4096):
             chunk = pool[i:i + 4096]
-            S = sig(enc([p["text"] for p in chunk]))
+            S = sig(Z(enc([p["text"] for p in chunk])))
             for r, p in enumerate(chunk):
                 got = {skills[j]: round(float(S[r, j]), 3) for j in np.where(S[r] >= scut)[0]}
+                if not got:
+                    continue
                 fo.write(json.dumps({"id": p["id"], "text": p["text"], "lang": p.get("lang", "en"), "emp": p.get("emp", ""),
                                      "dict": p.get("dict", []), "skills": sorted(got), "p": got}, ensure_ascii=False) + "\n")
-                n_out += 1; n_sk += len(got); per.update(got)
+                n_out += 1; n_sk += len(got); per.update({k: 1 for k in got})
             print(f"  silver {min(i + 4096, len(pool))}/{len(pool)} ({time.time() - t0:.0f} s)", flush=True)
-    report["silver"] = {"sentences": n_out, "with_a_skill": None, "skills_given": n_sk,
-                        "top": per.most_common(30), "minutes": round((time.time() - t0) / 60, 1)}
-    with (out / "silver.jsonl").open(encoding="utf-8") as f:
-        report["silver"]["with_a_skill"] = sum(1 for l in f if json.loads(l)["skills"])
+    report["silver"] = {"pool_read": len(pool), "sentences_with_a_skill": n_out, "skills_given": n_sk,
+                        "top": [[k, round(v)] for k, v in per.most_common(30)], "minutes": round((time.time() - t0) / 60, 1)}
+    keys = list(cache)
+    np.savez(cache_path, keys=np.array(keys), vecs=np.stack([cache[k] for k in keys]))
     (out / "report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
     print(f"done in {(time.time() - t0) / 60:.1f} min; {n_out} silver sentences, {n_sk} skills given", flush=True)
 
