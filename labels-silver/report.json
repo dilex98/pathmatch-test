@@ -1,0 +1,127 @@
+{
+ "model": "intfloat/multilingual-e5-small",
+ "skills": 452,
+ "cut": 0.85,
+ "validation": {
+  "right": 36,
+  "said": 41,
+  "true": 1366,
+  "precision": 0.878,
+  "recall": 0.026
+ },
+ "silver_cut": 0.99,
+ "silver_validation": null,
+ "test_posting_sentences": {
+  "lines": 2347,
+  "model": {
+   "right": 90,
+   "said": 100,
+   "true": 2915,
+   "precision": 0.9,
+   "recall": 0.031
+  },
+  "model_on_skills_it_knows": {
+   "right": 90,
+   "said": 100,
+   "true": 2529,
+   "precision": 0.9,
+   "recall": 0.036
+  },
+  "skills_the_dictionary_misses": {
+   "true": 1696,
+   "found_by_model": 21,
+   "model_said_new": 22,
+   "share_found": 0.012,
+   "precision_of_new": 0.955
+  }
+ },
+ "test_cv_style_lines": {
+  "lines": 2148,
+  "model": {
+   "right": 100,
+   "said": 115,
+   "true": 2913,
+   "precision": 0.87,
+   "recall": 0.034
+  },
+  "model_on_skills_it_knows": {
+   "right": 100,
+   "said": 115,
+   "true": 2527,
+   "precision": 0.87,
+   "recall": 0.04
+  }
+ },
+ "silver": {
+  "sentences": 200000,
+  "with_a_skill": 167,
+  "skills_given": 167,
+  "top": [
+   [
+    "Compliance",
+    88.54099999999997
+   ],
+   [
+    "DevOps and cloud",
+    29.814
+   ],
+   [
+    "Project management",
+    11.907999999999998
+   ],
+   [
+    "Sales",
+    7.943
+   ],
+   [
+    "Process improvement",
+    5.95
+   ],
+   [
+    "Testing and validation",
+    4.973
+   ],
+   [
+    "Project reporting",
+    2.982
+   ],
+   [
+    "Machine learning and AI",
+    1.9849999999999999
+   ],
+   [
+    "KPIs",
+    1.984
+   ],
+   [
+    "Meeting coordination",
+    1.984
+   ],
+   [
+    "Data analysis",
+    1.982
+   ],
+   [
+    "Budgeting",
+    1.982
+   ],
+   [
+    "Software development",
+    0.993
+   ],
+   [
+    "Marketing",
+    0.992
+   ],
+   [
+    "Infrastructure",
+    0.992
+   ],
+   [
+    "Continuous improvement",
+    0.99
+   ]
+  ],
+  "minutes": 50.5
+ }
+}
