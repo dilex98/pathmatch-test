@@ -6,7 +6,8 @@
   "3": "2026-11-28 (no wrong ones given: recorded as all right)",
   "4": "2026-11-28 (no wrong ones given: recorded as all right)",
   "5": "2026-11-28 (no wrong ones given: recorded as all right)",
-  "6": "2026-11-28"
+  "6": "2026-11-28",
+  "7": "2026-11-28"
  },
  "tags": {
   "1a": "right",
@@ -206,7 +207,39 @@
   "147a": "right",
   "148a": "right",
   "149a": "right",
-  "150a": "wrong"
+  "150a": "wrong",
+  "151a": "right",
+  "151b": "right",
+  "152a": "right",
+  "153a": "right",
+  "154a": "right",
+  "155a": "right",
+  "156a": "right",
+  "157a": "right",
+  "158a": "right",
+  "159a": "right",
+  "160a": "right",
+  "161a": "right",
+  "162a": "right",
+  "163a": "right",
+  "163b": "right",
+  "164a": "right",
+  "165a": "right",
+  "165b": "wrong",
+  "166a": "right",
+  "167a": "right",
+  "167b": "right",
+  "168a": "right",
+  "169a": "right",
+  "169b": "right",
+  "170a": "right",
+  "170b": "right",
+  "171a": "right",
+  "172a": "right",
+  "173a": "right",
+  "174a": "right",
+  "174b": "right",
+  "175a": "right"
  },
  "missed": {
   "33": [
@@ -346,6 +379,24 @@
    "pattern recognition",
    "root-cause and impact analysis",
    "fact-checking and data literacy"
+  ],
+  "160": [
+   "resource allocation",
+   "building internal relationships"
+  ],
+  "172": [
+   "revenue analysis",
+   "customer analysis"
+  ],
+  "167": [
+   "client support"
+  ],
+  "169": [
+   "revenue tracking",
+   "certification tracking"
+  ],
+  "171": [
+   "continuous improvement"
   ]
  }
 }
