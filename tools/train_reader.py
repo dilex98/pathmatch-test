@@ -126,6 +126,9 @@ def main():
     # "monitored cluster health", "Evaluation" for "evaluated businesses". The readers never name them.
     ap.add_argument("--exclude", nargs="*", default=["Monitoring", "Evaluation"], help="skills the reader never names")
     ap.add_argument("--min-weight", type=float, default=0.05, help="clue weights smaller than this are dropped (smaller file)")
+    ap.add_argument("--silver", default="", help="silver labels from tools/meaning_teacher.py (training employers only)")
+    ap.add_argument("--silver-weight", type=float, default=0.5, help="how much a silver sentence counts next to a Gemini one")
+    ap.add_argument("--negatives", default="", help="lines that show no skill (tools/hard_negatives.cjs): dates, employers, headings")
     a = ap.parse_args()
     root, out = Path(a.root), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -140,11 +143,28 @@ def main():
     print(f"sentences: {len(data)} (train {len(train)}, validation {len(valid)}, test {len(test)})")
 
     # training documents: the sentence and its CV-style rewrites, with the same skills
-    docs, labels = [], []
+    docs, labels, weights = [], [], []
     for d in train:
         for t in [d["text"]] + d["cvs"]:
-            docs.append(t); labels.append(set(d["skills"]))
+            docs.append(t); labels.append(set(d["skills"])); weights.append(1.0)
     pos = Counter(s for d in train for s in d["skills"])
+    # C: silver labels, from the meaning teacher; only sentences of training employers are used (checked again here)
+    n_silver = 0
+    if a.silver:
+        seen = {d["id"] for d in data}
+        for line in open(a.silver, encoding="utf-8"):
+            x = json.loads(line)
+            if x["id"] in seen or side(x.get("emp") or x["id"]) != "train":
+                continue
+            docs.append(x["text"]); labels.append(set(x["skills"])); weights.append(a.silver_weight); n_silver += 1
+    # D: lines that show no skill, in the shapes that fooled the reader on real CVs
+    n_neg = 0
+    if a.negatives:
+        for line in open(a.negatives, encoding="utf-8"):
+            x = json.loads(line)
+            docs.append(x["text"]); labels.append(set()); weights.append(1.0); n_neg += 1
+    if n_silver or n_neg:
+        print(f"added {n_silver} silver sentences (weight {a.silver_weight}) and {n_neg} no-skill lines")
     skills = sorted(s for s, n in pos.items() if n >= a.min_examples and s not in set(a.exclude))
     print(f"skills with {a.min_examples}+ training sentences: {len(skills)} of {len(pos)}")
 
@@ -163,7 +183,7 @@ def main():
             y = np.array([s in L for L in labels], dtype=int)
             m = LogisticRegression(C=a.C, solver="liblinear", max_iter=300,
                                    class_weight="balanced" if a.balanced else None)
-            m.fit(X, y)
+            m.fit(X, y, sample_weight=np.array(weights))
             w = m.coef_.ravel()
             top = np.argsort(-np.abs(w))[: a.keep]
             top = top[np.abs(w[top]) >= a.min_weight]
@@ -252,7 +272,8 @@ def main():
 
     report = {"built": reader["built"], "minutes": round((time.time() - t0) / 60, 1),
               "sentences": {"train": len(train), "validation": len(valid), "test": len(test)},
-              "training_documents": N, "skills_learned": len(skills), "skills_in_labels": len(pos),
+              "training_documents": N, "silver": a.silver or None, "silver_weight": a.silver_weight if a.silver else None,
+              "negatives": a.negatives or None, "skills_learned": len(skills), "skills_in_labels": len(pos),
               "clues": len(vocab), "kept_per_skill": a.keep, "C": a.C, "balanced": a.balanced, "min_examples": a.min_examples,
               "cut": cut, "validation": best, "validation_curve": curve,
               "test_posting_sentences": test_sent, "test_cv_style_lines": test_cv,

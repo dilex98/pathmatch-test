@@ -10,7 +10,7 @@ name: Label posting sentences (teacher step)
 
 on:
   # Every day just after Google's free allowance resets (midnight Pacific = 08:00 UTC in winter):
-  # the three votes on the 20,000 sentences carry on until they are done, then the runs find nothing to do.
+  # the three votes on the 40,000 sentences carry on until they are done, then the runs find nothing to do.
   # Three tries a day: GitHub sometimes starts scheduled runs hours late (Nov 23: 12 hours), and Google is
   # sometimes busy. A try that finds the allowance used up, or nothing left to do, ends within minutes.
   schedule:
@@ -80,7 +80,7 @@ jobs:
         if: steps.pool.outputs.cache-hit != 'true'
         run: node tools/build_pool.cjs gaps-after pool.jsonl
 
-      # The 20,000-sentence set, in three votes. Each vote keeps to its own model (no fallback), so the votes
+      # The 40,000-sentence set, in three votes (20,000 more added on Nov 29, step D of the AI reader fixes). Each vote keeps to its own model (no fallback), so the votes
       # are independent; a skill counts for training when 2 of the 3 agree. Vote 3 only reads the sentences
       # where votes 1 and 2 disagree. Each stops cleanly at its model's daily allowance and resumes next day.
       - name: "Vote 1: Gemini 3.5 Flash Lite"
@@ -89,7 +89,7 @@ jobs:
           GEMINI_LABEL_KEY: ${{ secrets.GEMINI_LABEL_KEY }}
         run: >
           python3 tools/label_sentences.py --pool pool.jsonl --site gaps-after --pairs infer-after/skill_pairs.json
-          --out labels --total 20000 --limit 10000 --model gemini-3.5-flash-lite --only-model --max-minutes 90
+          --out labels --total 40000 --limit 10000 --model gemini-3.5-flash-lite --only-model --max-minutes 90
       - name: "Save after vote 1"
         if: always() && (github.event_name == 'schedule' || github.event.inputs.votes == 'true')
         run: bash tools/save_labels.sh
@@ -100,7 +100,7 @@ jobs:
           GEMINI_LABEL_KEY: ${{ secrets.GEMINI_LABEL_KEY }}
         run: >
           python3 tools/label_sentences.py --pool pool.jsonl --site gaps-after --pairs infer-after/skill_pairs.json
-          --out labels-second --total 20000 --limit 10000 --model gemini-3.1-flash-lite --only-model --max-minutes 90
+          --out labels-second --total 40000 --limit 10000 --model gemini-3.1-flash-lite --only-model --max-minutes 90
       - name: "Save after vote 2"
         if: always() && (github.event_name == 'schedule' || github.event.inputs.votes == 'true')
         run: bash tools/save_labels.sh
@@ -111,7 +111,7 @@ jobs:
           GEMINI_LABEL_KEY: ${{ secrets.GEMINI_LABEL_KEY }}
         run: >
           python3 tools/label_sentences.py --pool pool.jsonl --site gaps-after --pairs infer-after/skill_pairs.json
-          --out labels-third --total 20000 --limit 10000 --model gemini-3.5-flash-lite --only-model --batch 25 --max-minutes 90
+          --out labels-third --total 40000 --limit 10000 --model gemini-3.5-flash-lite --only-model --batch 25 --max-minutes 90
           --only-disagree labels/labels.jsonl labels-second/labels.jsonl
 
       - name: "Save after vote 3"
