@@ -1,127 +1,178 @@
 {
  "model": "intfloat/multilingual-e5-small",
  "skills": 452,
- "cut": 0.85,
- "validation": {
-  "right": 36,
-  "said": 41,
-  "true": 1366,
-  "precision": 0.878,
-  "recall": 0.026
- },
+ "C": 1.0,
+ "cut": 0.99,
+ "validation": null,
  "silver_cut": 0.99,
  "silver_validation": null,
  "test_posting_sentences": {
   "lines": 2347,
   "model": {
-   "right": 90,
-   "said": 100,
+   "right": 357,
+   "said": 466,
    "true": 2915,
-   "precision": 0.9,
-   "recall": 0.031
+   "precision": 0.766,
+   "recall": 0.122
   },
   "model_on_skills_it_knows": {
-   "right": 90,
-   "said": 100,
+   "right": 357,
+   "said": 466,
    "true": 2529,
-   "precision": 0.9,
-   "recall": 0.036
+   "precision": 0.766,
+   "recall": 0.141
   },
   "skills_the_dictionary_misses": {
    "true": 1696,
-   "found_by_model": 21,
-   "model_said_new": 22,
-   "share_found": 0.012,
-   "precision_of_new": 0.955
+   "found_by_model": 124,
+   "model_said_new": 205,
+   "share_found": 0.073,
+   "precision_of_new": 0.605
   }
  },
  "test_cv_style_lines": {
   "lines": 2148,
   "model": {
-   "right": 100,
-   "said": 115,
+   "right": 424,
+   "said": 537,
    "true": 2913,
-   "precision": 0.87,
-   "recall": 0.034
+   "precision": 0.79,
+   "recall": 0.146
   },
   "model_on_skills_it_knows": {
-   "right": 100,
-   "said": 115,
+   "right": 424,
+   "said": 537,
    "true": 2527,
-   "precision": 0.87,
-   "recall": 0.04
+   "precision": 0.79,
+   "recall": 0.168
   }
  },
  "silver": {
-  "sentences": 200000,
-  "with_a_skill": 167,
-  "skills_given": 167,
+  "pool_read": 200000,
+  "sentences_with_a_skill": 37403,
+  "skills_given": 41077,
   "top": [
    [
-    "Compliance",
-    88.54099999999997
-   ],
-   [
-    "DevOps and cloud",
-    29.814
-   ],
-   [
-    "Project management",
-    11.907999999999998
-   ],
-   [
-    "Sales",
-    7.943
-   ],
-   [
-    "Process improvement",
-    5.95
-   ],
-   [
-    "Testing and validation",
-    4.973
-   ],
-   [
-    "Project reporting",
-    2.982
-   ],
-   [
-    "Machine learning and AI",
-    1.9849999999999999
-   ],
-   [
-    "KPIs",
-    1.984
-   ],
-   [
-    "Meeting coordination",
-    1.984
-   ],
-   [
-    "Data analysis",
-    1.982
+    "Automation",
+    1023
    ],
    [
     "Budgeting",
-    1.982
+    985
    ],
    [
-    "Software development",
-    0.993
+    "Compliance",
+    958
    ],
    [
-    "Marketing",
-    0.992
+    "DevOps and cloud",
+    915
    ],
    [
-    "Infrastructure",
-    0.992
+    "Problem-solving methodologies",
+    897
+   ],
+   [
+    "Auditing",
+    817
    ],
    [
     "Continuous improvement",
-    0.99
+    763
+   ],
+   [
+    "Machine learning and AI",
+    726
+   ],
+   [
+    "Cybersecurity",
+    700
+   ],
+   [
+    "Risk management",
+    699
+   ],
+   [
+    "Accounting",
+    698
+   ],
+   [
+    "Infrastructure",
+    695
+   ],
+   [
+    "Procurement",
+    652
+   ],
+   [
+    "Testing and validation",
+    631
+   ],
+   [
+    "Marketing",
+    597
+   ],
+   [
+    "Process improvement",
+    593
+   ],
+   [
+    "Python",
+    579
+   ],
+   [
+    "Health and safety",
+    576
+   ],
+   [
+    "Sales",
+    554
+   ],
+   [
+    "Troubleshooting",
+    552
+   ],
+   [
+    "Work organization",
+    526
+   ],
+   [
+    "Change management",
+    504
+   ],
+   [
+    "KPIs",
+    500
+   ],
+   [
+    "Architecture",
+    483
+   ],
+   [
+    "Recruitment",
+    479
+   ],
+   [
+    "Retail customer service",
+    446
+   ],
+   [
+    "Training and development",
+    430
+   ],
+   [
+    "Healthcare and clinical",
+    427
+   ],
+   [
+    "Project reporting",
+    409
+   ],
+   [
+    "Cross-functional work",
+    407
    ]
   ],
-  "minutes": 50.5
+  "minutes": 44.7
  }
 }
