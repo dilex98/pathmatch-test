@@ -5,7 +5,8 @@
   "2": "2026-11-28 (no wrong ones given: recorded as all right, to confirm)",
   "3": "2026-11-28 (no wrong ones given: recorded as all right)",
   "4": "2026-11-28 (no wrong ones given: recorded as all right)",
-  "5": "2026-11-28 (no wrong ones given: recorded as all right)"
+  "5": "2026-11-28 (no wrong ones given: recorded as all right)",
+  "6": "2026-11-28"
  },
  "tags": {
   "1a": "right",
@@ -175,7 +176,37 @@
   "123b": "right",
   "123c": "right",
   "124a": "right",
-  "125a": "right"
+  "125a": "right",
+  "126a": "right",
+  "127a": "right",
+  "128a": "right",
+  "129a": "right",
+  "130a": "right",
+  "131a": "right",
+  "132a": "right",
+  "132b": "right",
+  "133a": "right",
+  "134a": "right",
+  "135a": "right",
+  "135b": "right",
+  "136a": "right",
+  "136b": "right",
+  "137a": "right",
+  "137b": "right",
+  "138a": "right",
+  "139a": "right",
+  "140a": "right",
+  "141a": "right",
+  "142a": "right",
+  "143a": "right",
+  "144a": "wrong",
+  "145a": "right",
+  "145b": "right",
+  "146a": "right",
+  "147a": "right",
+  "148a": "right",
+  "149a": "right",
+  "150a": "wrong"
  },
  "missed": {
   "33": [
@@ -266,6 +297,55 @@
   ],
   "125": [
    "problem solving"
+  ],
+  "130": [
+   "mentorship"
+  ],
+  "131": [
+   "continuous improvement"
+  ],
+  "134": [
+   "communication skills",
+   "problem solving"
+  ],
+  "141": [
+   "system design and architecture",
+   "code review and quality standards",
+   "version control and Git workflows",
+   "release management",
+   "CI/CD pipelines"
+  ],
+  "142": [
+   "contract compliance",
+   "risk assessment",
+   "crisis management",
+   "project scheduling",
+   "prioritization"
+  ],
+  "144": [
+   "vendor management"
+  ],
+  "147": [
+   "data modeling and mapping",
+   "integration patterns",
+   "system design",
+   "troubleshooting and root cause analysis",
+   "cross-functional communication",
+   "technical due diligence"
+  ],
+  "149": [
+   "API integration and webhooks",
+   "no-code/low-code automation",
+   "custom AI configuration",
+   "data and context connection (RAG)",
+   "process mapping",
+   "data formatting and parsing"
+  ],
+  "150": [
+   "critical thinking",
+   "pattern recognition",
+   "root-cause and impact analysis",
+   "fact-checking and data literacy"
   ]
  }
 }
