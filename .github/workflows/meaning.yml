@@ -1,0 +1,57 @@
+name: Meaning teacher (C)
+
+# C of the AI reader fixes (Nov 29). multilingual-e5-small, a public model that knows when two sentences mean the
+# same thing, learns the skills from the Gemini labels and labels more public posting sentences ("silver" labels).
+# Too big for a phone, so it only runs here, on GitHub's free machines. No CV is read; nothing is sent anywhere.
+# See tools/meaning_teacher.py. Starts when that file or this one changes, or by hand.
+
+on:
+  push:
+    paths:
+      - "tools/meaning_teacher.py"
+      - ".github/workflows/meaning.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: meaning
+  cancel-in-progress: false
+
+jobs:
+  teach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (CPU only)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install sentence-transformers==3.3.1 scikit-learn==1.5.2
+      - name: Sentence pool (cached)
+        id: pool
+        uses: actions/cache@v4
+        with:
+          path: pool.jsonl
+          key: pool-${{ hashFiles('gaps-after/jobs.json', 'gaps-after/skills.json', 'tools/build_pool.cjs') }}
+      - name: Build the sentence pool
+        if: steps.pool.outputs.cache-hit != 'true'
+        run: node tools/build_pool.cjs gaps-after pool.jsonl
+      - name: Teach
+        run: python3 tools/meaning_teacher.py --pool pool.jsonl --out labels-silver
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add labels-silver || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Meaning teacher: silver labels and report (C)"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 10; done
