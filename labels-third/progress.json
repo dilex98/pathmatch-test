@@ -1,21 +1,21 @@
 {
- "sentences": 9501,
- "requests": 383,
- "tokens_in": 2006941,
- "tokens_out": 1063055,
- "skills_kept": 16754,
- "skills_dropped": 69,
+ "sentences": 9626,
+ "requests": 388,
+ "tokens_in": 2033455,
+ "tokens_out": 1077482,
+ "skills_kept": 16977,
+ "skills_dropped": 70,
  "credentials": 126,
  "education": 98,
- "with_cv": 9192,
- "empty": 559,
+ "with_cv": 9313,
+ "empty": 565,
  "dropped_why": {
-  "quote not in the sentence": 55,
+  "quote not in the sentence": 56,
   "not a dictionary skill": 15
  },
  "last_run": {
-  "date": "2026-11-30 02:01",
+  "date": "2026-11-30 14:41",
   "stopped": "daily allowance used up: the next run carries on",
-  "minutes": 0.3
+  "minutes": 1.2
  }
 }
