@@ -1,13 +1,13 @@
 {
- "sentences": 18656,
- "requests": 750,
- "tokens_in": 3940657,
- "tokens_out": 2094891,
- "skills_kept": 32879,
+ "sentences": 18660,
+ "requests": 751,
+ "tokens_in": 3941979,
+ "tokens_out": 2095482,
+ "skills_kept": 32890,
  "skills_dropped": 127,
  "credentials": 246,
  "education": 183,
- "with_cv": 18002,
+ "with_cv": 18006,
  "empty": 1087,
  "dropped_why": {
   "quote not in the sentence": 105,
@@ -15,8 +15,8 @@
   "no name or no quote": 1
  },
  "last_run": {
-  "date": "2026-12-01 11:37",
+  "date": "2026-12-01 19:26",
   "stopped": "done",
-  "minutes": 65.8
+  "minutes": 0.1
  }
 }
