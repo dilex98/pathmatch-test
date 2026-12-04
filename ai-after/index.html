@@ -1595,13 +1595,15 @@ function skillsRow(j){
   if(!rows.length)return `<div class="skills"><span class="note">No keywords were found in the ${where}.${need}</span></div>`;
   /* I-16: the same count as the score and as the detail view */
   const nc=Scoring.counts(rows),M=nc.matched,C=nc.close,G=nc.gap,ASK=nc.asked,MAX=16;
-  const chips=rows.slice(0,MAX).map(x=>{
+  /* heading_fix.py: only what the score counts (a title word earns nothing and is not shown as a Gap) */
+  const counted=rows.filter(x=>Scoring.weight(x)>0||x.cred);
+  const chips=counted.slice(0,MAX).map(x=>{
     const t=x.st==="M"?"Match: on your CV.":x.st==="R"?"Close: not the same words. Counts half, never a match.":"Gap: not written on your CV.";
     return `<span class="${x.st}${x.kind==="t"?" t":""}" title="${esc((TAGNAME[x.tag]?TAGNAME[x.tag]+": ":"")+t)}">${esc(x.n)}</span>`;
   }).join("");
-  const more=rows.length-MAX;
+  const more=counted.length-MAX;
   const rr=RES.find(x=>x.j===j),cover=Math.round(((rr&&rr.s)?rr.s.cov:(M+0.5*C)/Math.max(1,ASK))*100);
-  const cbar=["M","R","G"].map(st=>rows.filter(x=>x.st===st).map(x=>`<i class="${st}"></i>`).join("")).join("");
+  const cbar=["M","R","G"].map(st=>counted.filter(x=>x.st===st).map(x=>`<i class="${st}"></i>`).join("")).join("");
   const covHtml=`<div class="cov" role="img" aria-label="Keyword coverage ${cover} percent: ${M} Match, ${C} Close at half credit, ${G} Gap, out of ${ASK}"><span class="cbar" aria-hidden="true">${cbar}</span><span><b>${cover}%</b> coverage</span></div>`;
   return `<div class="skills"><div class="sk-h"><b>${M} Match · ${C} Close · ${G} Gap</b> of the ${ASK} keywords this ${where} asks for${j.pasted?" · from the text you pasted":isOcc(j)?" · from the official description of the occupation":j.partial?" · short snippet only: open the card to paste the full text":hasText(j)?"":" · title only: open the card to paste the full text"}</div>${covHtml}
     <div class="kw sk">${chips}${more>0?`<span class="more">+${more} more, open the card</span>`:""}</div></div>`;

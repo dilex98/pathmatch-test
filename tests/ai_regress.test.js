@@ -9,6 +9,7 @@
  *   P5  an e-mail address was read as a skill ("recruiting@..." -> Recruitment)
  *   P6  half sentences in a posting were Gaps ("safely operate powered", "Coordinate domestic")
  *   P7  the posting table counted skills from the company part that the score leaves out ("Integrity")
+ *   P8  the card showed the job title as a red Gap, though title words earn nothing; "ll bring" from "What you'll bring"
  */
 const path = require("path");
 const { spawn } = require("child_process");
@@ -147,6 +148,17 @@ const ok = (what, cond, got) => { if (cond) { pass++; console.log("  ok   " + wh
     }).catch((e) => ({ err: String(e) }));
     ok("the table lists the AI's posting finds only from what the posting asks for, and counts them", !ai.err && ai.rows.length > 0 && ai.rows.every((r) => ["Required", "Task", "Preferred"].includes(r[1]) && r[2]), ai);
     ok("every AI find the table counts is also a keyword the score counts", !ai.err && ai.rows.every((r) => ai.kw.includes(r[0])), ai);
+
+    console.log("P8. The card shows the keywords the score counts (no title word as a Gap)");
+    const chips = await page.evaluate(() => {
+      const j = { title: "Ecosystem Operations Specialist", company: "Test4", id: "", kw: null, sources: [], pasted: true,
+        desc: "What you\u2019ll bring\nRelevant experience in partner operations, sales operations and order management.\nStrong Excel skills." };
+      const html = skillsRow(j), rows = rowsOf(j) || [];
+      const shown = [...html.matchAll(/<span class="(?:M|R|G)[^"]*"[^>]*>([^<]*)<\/span>/g)].map((m) => m[1]);
+      return { shown, zero: rows.filter((x) => !(Scoring.weight(x) > 0 || x.cred)).map((x) => x.n) };
+    });
+    ok("no chip for a keyword the score does not count (the job title)", chips.shown.length > 0 && !chips.shown.some((n) => chips.zero.includes(n)), chips);
+    ok("no \u201cll bring\u201d chip", !chips.shown.some((n) => /^ll /i.test(n)), chips);
 
     ok("no error on the page", errors.length === 0, errors);
     await ctx.close();

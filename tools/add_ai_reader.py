@@ -100,6 +100,9 @@ function xWho(h,n){
     # the applicant's own answers on the keyword table, and the recalculate prompt (tools/claims_patch.py)
     import claims_patch
     claims_patch.apply(site)
+    # "ll bring": contractions, "What you'll bring" headings, title words on the card (tools/heading_fix.py)
+    import heading_fix
+    heading_fix.apply(site)
     print("AI reader added to", site)
 
 

@@ -97,6 +97,16 @@ from your CV"), or "not asked for by your top 10 jobs". The box is drawn again o
 On CV 4 this shows why the AI moved its score little: its top 10 ask for Logistics, Reporting and Communication, which
 its own words already earn. Tests: `claims` C0 (51 checks).
 
+**Dec 4: "ll bring" (GitLab "Ecosystem Operations Specialist").** The phrase cutter split "you'll" at the apostrophe; "you"
+is a filler word but the leftover "ll" was glued to the next word ("ll bring", "re excited", "ll love", "ve built"...).
+And the heading "What you'll bring" was unknown (only "What you bring"), so it was read as a sentence and the requirements
+under it kept the tag "Task"; "What You Will Bring" was even read as Task. Fixed in `tools/heading_fix.py`: a contraction's
+end is never part of a phrase (and old stored ones are filtered); what you'll bring / need / have, who you are, what we're
+looking for -> Required; "what you will" -> Task only for do / be doing / work on. The card no longer shows the job title
+(weight 0) as a red Gap: its chips and colour bar show the keywords the score counts. Re-read 16,693 postings. Sample CVs,
+top-20 average: CV1 50.4 -> 50.4, CV2 46.6 -> 45.7, CV3 37.8 -> 37.8, CV4 49.4 -> 49.0 (no inflation, no page error).
+Tests: `headings` (18; 8 fail on the earlier version), `ai_regress` P8.
+
 ## What to know
 
 - The AI is still shy: it finds about 1 skill in 7 that a sentence holds. What it says, it is nearly always right about.

@@ -104,8 +104,8 @@
   /* words that make a short line a heading, and what kind of skills sit under it */
   const HEAD = {
     PREFERRED: /nice to have|preferred|an asset|atout|assets\b|un plus|souhait/,
-    TASK: /responsibilit|responsabilit|what you.ll do|your role|votre role|\btasks\b|mandat|\btaches\b|your challenges|vos defis|accountabilit|contributions|vos fonctions|ce que vous ferez|what you will|\bduties\b|quotidien|day.to.day|a quoi ressemblera|what you.ll be doing|what will you|a quoi vous attendre|what to expect|description du poste|job description|a propos du poste|about the (role|position|job)/,
-    REQUIRED: /qualification|requirement|\brequis\b|exigence|your profile|votre profil|your skills|key skills|required skills|competences requises|how to thrive|what you bring|ce que vous apportez|profil recherche|profil du candidat|ce que nous recherchons|ideal candidate|must have|you have|vous avez|il vous faut|pour reussir|what you need|to succeed|looking for|nous recherchons|ce que nous cherchons|vous possedez|bring to the role|about you|a propos de vous/
+    TASK: /responsibilit|responsabilit|what you.ll do|your role|votre role|\btasks\b|mandat|\btaches\b|your challenges|vos defis|accountabilit|contributions|vos fonctions|ce que vous ferez|what you will (?:do|be doing|work on)|\bduties\b|quotidien|day.to.day|a quoi ressemblera|what you.ll be doing|what will you|a quoi vous attendre|what to expect|description du poste|job description|a propos du poste|about the (role|position|job)/,
+    REQUIRED: /qualification|requirement|\brequis\b|exigence|your profile|votre profil|your skills|key skills|required skills|competences requises|how to thrive|what you bring|what you.ll bring|what you will bring|what you.ll need|what you will need|what you.ll have|you.ll have|you will have|who you are|what we.re looking for|what we are looking for|ce que vous apportez|profil recherche|profil du candidat|ce que nous recherchons|ideal candidate|must have|you have|vous avez|il vous faut|pour reussir|what you need|to succeed|looking for|nous recherchons|ce que nous cherchons|vous possedez|bring to the role|about you|a propos de vous/
   };
   /* company, benefits and application text: its phrases are listed but not counted */
   HEAD.ABOUT = /about us|about the company|about our|who we are|our (story|values|culture|mission|company|people)|why join|why work|why you.ll|what we offer|we offer|benefits|perks|compensation|equal opportunity|diversity|inclusion|accommodat|how to apply|application process|a propos de nous|a propos de l.entreprise|qui sommes|notre (entreprise|culture|mission|histoire)|^a propos de |^about |travailler chez|work(ing)? (at|for) |life at|rejoignez|join (us|our)|avantages|ce que nous offrons|nous offrons|remuneration|egalite|diversite|comment postuler/;
@@ -314,6 +314,7 @@
       return out;
     }
 
+    const CONTRACTION = /^(?:ll|re|ve|s|t|d|m)$/;
     function runsInLine(line, covered) {
       const runs = [];
       let cur = [], prevEnd = 0;
@@ -324,7 +325,8 @@
         const t = m[0], a = m.index, b = a + t.length;
         if (cur.length && !JOIN.test(line.slice(prevEnd, a))) flush();
         const numeric = NUMERIC.test(t);
-        if (t.length < 2 || stop.has(t) || covered.some(([x, y]) => x <= a && b <= y) ||
+        const tail = a > 0 && line[a - 1] === "'" && CONTRACTION.test(t);   /* you'll -> "ll" (heading_fix.py) */
+        if (tail || t.length < 2 || stop.has(t) || covered.some(([x, y]) => x <= a && b <= y) ||
             (numeric && (!cur.length || t.length > 4 || YEAR.test(t)))) { flush(); continue; }
         cur.push({ t, a, b });
         prevEnd = b;
@@ -700,6 +702,7 @@
       const w = fold(n).split(/[^a-z0-9+#]+/).filter(Boolean);
       if (!w.length) return false;
       if (FIRST_BAD.has(w[0]) || LAST_BAD.has(w[w.length - 1])) return false;
+      if (/^(?:ll|re|ve|s|t|d|m)$/.test(w[0]) || /^(?:ll|re|ve)$/.test(w[w.length - 1])) return false;   /* heading_fix.py */
       if (FRAGMENT_LAST.has(w[w.length - 1]) && !(w.length > 1 && TECH_ENV.has(w[w.length - 2]))) return false;
       /* an adverb first ("safely operate", "occasionally lift"): the rest is half a sentence */
       if (w[0].length > 4 && /ly$/.test(w[0]) && !LY_OK.has(w[0])) return false;
