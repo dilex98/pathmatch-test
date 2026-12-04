@@ -58,6 +58,35 @@ function aiLines(base,minWords){
   push();
   return out.filter(l=>!/@|https?:\/\/|www\.|\d{3}[-. ]\d{3}[-. ]\d{4}/.test(l)&&l.split(/\s+/).length>=(minWords||4)&&!aiHeader(l));
 }
+/* School projects (Dilex, Dec 4: "turn education, certificates and courses into skills"). The education part of a
+   CV is not read as work, but a project line there ("Academic project: built a warehouse layout simulation in Arena")
+   says what the person did. Those lines are read by the bold reader only, so what it finds there is asked about
+   ("please confirm") and never counted on its own. Course TITLES are left to the dictionary, which already reads
+   them: the reader was taught on sentences, and on a bare title it guesses ("Marketing Research" read as "Research
+   and development", "Organization Theory" as "Work organization"; tried on 32 titles, Dec 4). */
+const AI_PROJECT=/^(?:academic |school |course |class |university |capstone |final[- ]year |team |group )?(?:projects?|capstone|thesis|projets? (?:acad[eé]miques?|scolaires?|de fin d['’][eé]tudes)|projets?|m[eé]moire)\s*(?:\([^)]*\))?\s*[:\-–]\s*(.+)$/i;
+function aiProjectLines(base){
+  const fold=s=>Reader.fold(s).replace(/ +/g," ").trim();
+  const heads=new Set((CV_HEADINGS||[]).map(fold));
+  const BUL=/^[\s•\-*·▪●◦–—>➢✓✔]+/;
+  const out=[];let sec=null,cur=null;
+  const push=()=>{const m=cur&&AI_PROJECT.exec(cur);
+    if(m)for(const c of m[1].split(/\s*;\s*/)){const d=c.trim();if(d.split(/\s+/).length>=4)out.push(d);}
+    cur=null;};
+  for(const raw of String(base).split("\n")){
+    const line=raw.replace(BUL,"").replace(/\s+/g," ").trim();
+    if(!line){push();continue;}
+    const f=fold(line.replace(/[:\s]+$/,""));
+    if(heads.has(f)){push();sec=f;continue;}
+    if(sec===null||!AI_SKIP.has(sec)||/^(?:languages|langues|interests?|hobbies|loisirs|references?)/.test(sec))continue;
+    /* a project line the PDF broke: the next line goes on it, as in aiLines */
+    if(cur!==null&&!BUL.test(raw)&&!AI_PROJECT.test(line)&&(/^[a-zà-ÿ(&]/.test(line)||AI_CONNECT.test(cur))){cur+=" "+line;continue;}
+    push();
+    if(AI_PROJECT.test(line))cur=line;
+  }
+  push();
+  return [...new Set(out)].filter(l=>!/@|https?:\/\/|www\./.test(l));
+}
 /* A skill's own name is not always one of the words the dictionary finds it by ("Phone handling" is found by
    "answering phones"). The AI's find is written with a word the dictionary reads back as that skill and only that
    skill, never with a guessed neighbour; if there is none, the find is dropped. */
@@ -107,6 +136,9 @@ function aiBlock(base){
     for(const s of AI.strict.read(line))if(!AI_NEVER.has(s.n)&&!have.has(s.n)&&!found[s.n]&&aiOk(s.n,have,line)&&!aiEcho(s.n,line))found[s.n]={line,clues:s.clues,p:s.p,w:aiWrite(s.n).t};
     if(AI.bold)for(const s of AI.bold.read(line))if(!AI_NEVER.has(s.n)&&!have.has(s.n)&&!found[s.n]&&!ask[s.n]&&aiOk(s.n,have,line)&&!aiEcho(s.n,line))ask[s.n]={line,clues:s.clues,p:s.p,w:aiWrite(s.n).t};
   }
+  /* school-project lines: asked about only, and the box says it came from a project */
+  if(AI.bold)for(const line of aiProjectLines(base))
+    for(const s of AI.bold.read(line))if(!AI_NEVER.has(s.n)&&!have.has(s.n)&&!found[s.n]&&!ask[s.n]&&aiOk(s.n,have,line)&&!aiEcho(s.n,line))ask[s.n]={line,clues:s.clues,p:s.p,w:aiWrite(s.n).t,project:true};
   for(const n in found)delete ask[n];
   const names=Object.keys(found);
   const out=names.length?{text:base+"\n\nSKILLS\n"+names.map(n=>found[n].w).join("\n"),at:base.length+2,found,ask}:{text:base,at:-1,found,ask};
@@ -151,7 +183,7 @@ function aiPanel(){
   let h=`<h3 style="margin:14px 0 4px">Skills our AI found in your own words</h3>`;
   h+=found.length?`<p class="note">Read on your device by our own AI, trained on 20,000 job-posting sentences. These count like skills you wrote; each one shows the sentence it came from${top?", and how many of your top 10 jobs ask for it":""}.</p><ul style="margin:6px 0">${found.map(([n,f])=>`<li><b>${esc(n)}</b> <span class="note">\u00b7 in ${q(f.line)}</span>${aiAskedBy(n,top)}</li>`).join("")}</ul>`
     :`<p class="note">The AI found no skill in your sentences that the dictionary had not already found.</p>`;
-  if(ask.length)h+=`<h3 style="margin:12px 0 4px">Does your CV show these? Please confirm</h3><p class="note">The AI is less sure about these. They do not count unless you tick them.${top?" Ticking one raises the jobs that ask for it.":""}</p><ul class="inferlist" style="list-style:none;padding-left:0;margin:6px 0">${ask.map(([n,f])=>`<li><label style="font-weight:400"><input type="checkbox" data-ai="${esc(n)}"${mine.includes(n)?" checked":""}> <b>${esc(n)}</b> <span class="note">\u00b7 from ${q(f.line)}</span>${aiAskedBy(n,top)}</label></li>`).join("")}</ul>`;
+  if(ask.length)h+=`<h3 style="margin:12px 0 4px">Does your CV show these? Please confirm</h3><p class="note">The AI is less sure about these. They do not count unless you tick them.${top?" Ticking one raises the jobs that ask for it.":""}</p><ul class="inferlist" style="list-style:none;padding-left:0;margin:6px 0">${ask.map(([n,f])=>`<li><label style="font-weight:400"><input type="checkbox" data-ai="${esc(n)}"${mine.includes(n)?" checked":""}> <b>${esc(n)}</b> <span class="note">\u00b7 from ${f.project?"a school project you listed, ":""}${q(f.line)}</span>${aiAskedBy(n,top)}</label></li>`).join("")}</ul>`;
   if(!top&&(found.length||ask.length))h+=`<p class="note">Counting how many of your top 10 jobs ask for each skill\u2026</p>`;
   return `<div id="aipanel">${h}</div>`;
 }

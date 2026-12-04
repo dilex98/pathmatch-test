@@ -150,3 +150,18 @@ word order (Design systems / Energy systems design), laws and credentials (Banki
 `ai_regress` (browser, P1-P7 and the posting table), `posting_ai` (stored keywords = page; posting rules), `negatives`,
 `ai` (browser, desktop and phone, made-up CV), `reader` (Python = JavaScript), and the earlier suites: creds, gaps, read,
 score, stage, unknown, words.
+
+## Education, certificates and courses into skills (Dec 4, improvement #3)
+- **New map entries, as drafts** (tools/credential_drafts.json, put in by tools/credential_drafts.py):
+  - Degrees: human resource management, business technology management / information systems, marketing, international business, finance.
+  - Certificates: Microsoft PL-300 (Power BI Data Analyst) and Google Data Analytics.
+  - Each skill names the course or exam objective it comes from: the Concordia 2026-27 calendar for the majors (required courses only, not electives), Microsoft Learn's PL-300 study guide, and the Coursera program page.
+  - Degree skills count half (Close); a certificate's examined skills count as a Match.
+- **Drafts are unsigned.** Each carries `checked: false` and `draft: true`. The page uses them in this test copy only, and every skill they give says "draft, not yet reviewed".
+  - To make one count for real, a person reads it against its source, signs it (`checked`, `checked_on`, `checked_against`) and removes `draft`.
+  - Before anything moves to the live site, unsigned drafts must be signed or taken out.
+  - To review: should the existing "Accounting or commerce degree" entry keep "finance" in its field words, now that Finance has its own entry?
+- **Course titles**: the dictionary already reads them in the education part ("Database Management" gives Database management). The AI does not read course titles: tried on 32 titles, it guessed too often ("Marketing Research" read as Research and development).
+- **School projects**: a line such as "Academic project: …", "Capstone project: …" or "Projet de fin d'études : …" in the education part is read by the bold AI. What it finds is only asked about ("from a school project you listed"); it never counts without a tick.
+- **Tests**: tests/edu.test.js (19 checks). On the old version 7 of the first 8 fail and it then stops (no project reader). creds.test.js gains 5 draft checks. All other suites pass.
+- **Four sample CVs**, measured privately: CV 4 gains 1 skill; the others are unchanged. Their degrees were already in the map, and none lists a school project under education.

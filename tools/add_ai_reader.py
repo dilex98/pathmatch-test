@@ -106,6 +106,9 @@ function xWho(h,n){
     # a specific skill and its broad family are Close, both ways (tools/family_links.py)
     import family_links
     family_links.apply(site)
+    # education, certificates and courses: draft credential entries for the test copy (tools/credential_drafts.py)
+    import credential_drafts
+    credential_drafts.apply(site)
     print("AI reader added to", site)
 
 

@@ -37,9 +37,23 @@ ok("an entry is either signed or plainly waiting to be - never something in betw
    nothing reaches an applicant that a person has not read. This is what makes it safe to let the
    agent and the drafting tool write into this file at all. */
 ok("the page skips unsigned entries",
-   /!CREDS\.draft_mode\s*&&\s*!e\.checked\s*\)\s*continue/.test(
+   /!CREDS\.draft_mode\s*&&\s*!e\.checked\s*(?:&&\s*!e\.draft\s*)?\)\s*continue/.test(
      fs.readFileSync(path.join(base, "index.html"), "utf8")));
 ok("and the map is not in draft mode, so that skipping is live", C.draft_mode === false, String(C.draft_mode));
+/* Dec 4: a test copy may carry DRAFT entries (tools/credential_drafts.py). The page uses them there, so they can be
+   tried, but only if each is unsigned, marked draft, and its skills say "draft, not yet reviewed" on the page. */
+{
+  const drafts = C.entries.filter((e) => e.draft);
+  const html = fs.readFileSync(path.join(base, "index.html"), "utf8");
+  ok("a draft entry is never signed", drafts.every((e) => e.checked === false), drafts.filter((e) => e.checked !== false).map((e) => e.id).join(", "));
+  ok("an unsigned entry the page would use is always marked draft",
+     C.entries.filter((e) => e.checked === false && !e.draft).length === 0 || /!e\.checked\s*&&\s*!e\.draft/.test(html) || !/!e\.draft/.test(html));
+  if (drafts.length) ok("the page labels a draft's skills 'draft, not yet reviewed'", /draft, not yet reviewed/.test(html));
+  ok("every skill a draft gives is in the dictionary",
+     drafts.every((e) => e.covers.every((c) => dict.skills.some((s) => s.n === c.skill))));
+  ok("every draft skill names the course or exam objective it comes from",
+     drafts.every((e) => e.covers.every((c) => typeof c.from === "string" && c.from.length > 5)));
+}
 ok("every skill a credential covers exists in the dictionary",
    C.entries.every((e) => (e.covers || []).every((c) => dict.skills.some((s) => s.n === c.skill))));
 ok("every skill says which words of the syllabus it came from",
