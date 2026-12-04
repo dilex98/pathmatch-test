@@ -90,6 +90,13 @@ Dilex, on CV 4's first posting: some Gaps are things CV 4's person has done but 
 
 Tests: `claims` (browser, desktop and phone, made-up CV): 45 checks. Every earlier suite still passes (428 checks in all).
 
+**Dec 4: the AI box shows the jobs side too.** Each skill in "Skills our AI found in your own words" and "Please confirm"
+now says how many of the person's top 10 jobs ask for it ("asked for by 3 of your top 10 jobs"), or, when none asks for
+it by name, the broader skill they do ask for ("your top 10 jobs ask for the broader Logistics (7 of 10), already counted
+from your CV"), or "not asked for by your top 10 jobs". The box is drawn again once the jobs are scored, and after a tick.
+On CV 4 this shows why the AI moved its score little: its top 10 ask for Logistics, Reporting and Communication, which
+its own words already earn. Tests: `claims` C0 (51 checks).
+
 ## What to know
 
 - The AI is still shy: it finds about 1 skill in 7 that a sentence holds. What it says, it is nearly always right about.

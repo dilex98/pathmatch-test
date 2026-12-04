@@ -118,19 +118,45 @@ function aiBlock(base){
    "Manufacturing experience" and "Health and safety", ticked on other CVs, were counted on CV 4). */
 function cvHash(t){let h=2166136261;const s=String(t).replace(/\s+/g," ").trim();for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
 function dropOtherTicks(h){const n=XTRA.length;XTRA=XTRA.filter(x=>x.k!=="conf"||(h&&x.cv===h));if(XTRA.length!==n)saveExtras();}
-/* the box on "How we read your CV": what the AI found, and what it asks about */
+/* the box on "How we read your CV": what the AI found, and what it asks about. Each skill says how many of the
+   person's top 10 jobs ask for it, so the CV side and the job side are seen together (Dilex, Dec 4): a sure find that
+   no top job asks for changes nothing; a "please confirm" one asked for by 4 of them is worth ticking. */
+function aiTop10(){
+  if(!CV||SCORING||!RES.length||SCORED_FOR!==CV)return null;
+  return rankPool(50,2).all.slice(0,10).map(r=>r.j);
+}
+function aiAskedBy(n,top){
+  if(!top)return "";
+  const k=top.filter(j=>(rowsOf(j)||[]).some(x=>x.n===n)).length;
+  if(k)return ` <span class="aiask">\u00b7 asked for by <b>${k} of your top 10 jobs</b></span>`;
+  /* not by that name: do the jobs ask for a broader skill it belongs to? ("Logistics" for "Logistics coordination":
+     every word of the broader name is in the AI's skill name) */
+  const st=x=>aiFold(x).split(" ").filter(w=>w.length>=4).map(w=>w.slice(0,6));
+  const mine=st(n),by=new Map();
+  for(const j of top)for(const x of new Map((rowsOf(j)||[]).map(r=>[r.n,r])).values()){
+    const s=st(x.n);
+    if(x.n!==n&&s.length&&s.length<mine.length&&s.every(w=>mine.includes(w))){const b=by.get(x.n)||{k:0,m:0};b.k++;if(x.st==="M")b.m++;by.set(x.n,b);}
+  }
+  const best=[...by.entries()].sort((a,b)=>b[1].k-a[1].k)[0];
+  if(best){const [bn,b]=best;return ` <span class="note">\u00b7 your top 10 jobs ask for the broader <b>${esc(bn)}</b> (${b.k} of 10)${b.m===b.k?", already counted from your CV":""}</span>`;}
+  return ` <span class="note">\u00b7 not asked for by your top 10 jobs</span>`;
+}
 function aiPanel(){
   if(!CV||!AI.strict)return "";
-  const q=s=>"“"+esc(s.slice(0,110))+(s.length>110?"…":"")+"”";
+  const q=s=>"\u201c"+esc(s.slice(0,110))+(s.length>110?"\u2026":"")+"\u201d";
   const found=Object.entries(CV.ai||{});
   const mine=XTRA.filter(x=>x.k==="conf"&&x.cv===CV.h).map(x=>x.n||x.t);
   const ask=Object.entries(CV.aiAsk||{});
+  const top=aiTop10();
   let h=`<h3 style="margin:14px 0 4px">Skills our AI found in your own words</h3>`;
-  h+=found.length?`<p class="note">Read on your device by our own AI, trained on 20,000 job-posting sentences. These count like skills you wrote; each one shows the sentence it came from.</p><ul style="margin:6px 0">${found.map(([n,f])=>`<li><b>${esc(n)}</b> <span class="note">· in ${q(f.line)}</span></li>`).join("")}</ul>`
+  h+=found.length?`<p class="note">Read on your device by our own AI, trained on 20,000 job-posting sentences. These count like skills you wrote; each one shows the sentence it came from${top?", and how many of your top 10 jobs ask for it":""}.</p><ul style="margin:6px 0">${found.map(([n,f])=>`<li><b>${esc(n)}</b> <span class="note">\u00b7 in ${q(f.line)}</span>${aiAskedBy(n,top)}</li>`).join("")}</ul>`
     :`<p class="note">The AI found no skill in your sentences that the dictionary had not already found.</p>`;
-  if(ask.length)h+=`<h3 style="margin:12px 0 4px">Does your CV show these? Please confirm</h3><p class="note">The AI is less sure about these. They do not count unless you tick them.</p><ul class="inferlist" style="list-style:none;padding-left:0;margin:6px 0">${ask.map(([n,f])=>`<li><label style="font-weight:400"><input type="checkbox" data-ai="${esc(n)}"${mine.includes(n)?" checked":""}> <b>${esc(n)}</b> <span class="note">· from ${q(f.line)}</span></label></li>`).join("")}</ul>`;
-  return h;
+  if(ask.length)h+=`<h3 style="margin:12px 0 4px">Does your CV show these? Please confirm</h3><p class="note">The AI is less sure about these. They do not count unless you tick them.${top?" Ticking one raises the jobs that ask for it.":""}</p><ul class="inferlist" style="list-style:none;padding-left:0;margin:6px 0">${ask.map(([n,f])=>`<li><label style="font-weight:400"><input type="checkbox" data-ai="${esc(n)}"${mine.includes(n)?" checked":""}> <b>${esc(n)}</b> <span class="note">\u00b7 from ${q(f.line)}</span>${aiAskedBy(n,top)}</label></li>`).join("")}</ul>`;
+  if(!top&&(found.length||ask.length))h+=`<p class="note">Counting how many of your top 10 jobs ask for each skill\u2026</p>`;
+  return `<div id="aipanel">${h}</div>`;
 }
+/* drawn again once the jobs are scored (the box is drawn before) */
+function paintAiPanel(){const el=document.getElementById("aipanel");if(el)el.outerHTML=aiPanel();}
 document.addEventListener("change",e=>{
   const box=e.target&&e.target.closest&&e.target.closest("input[data-ai]");
   if(!box||!CV)return;

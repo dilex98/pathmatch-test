@@ -79,6 +79,9 @@ function xWho(h,n){
     rep('${cvCheck()}<p class="note" style="margin:8px 0 0">The stage decides which postings come first.',
         '${cvCheck()}${aiPanel()}<p class="note" style="margin:8px 0 0">The stage decides which postings come first.')
 
+    # the AI box says how many of the top 10 jobs ask for each skill: drawn again once the jobs are scored
+    rep('else{SCORING="";RES=out;SCORED_FOR=CV;render();}', 'else{SCORING="";RES=out;SCORED_FOR=CV;render();paintAiPanel();}')
+
     # load the two readers after the dictionary; read the CV again when they arrive
     rep('    try{const rc=await fetch("credentials.json");',
         '''    try{const [rs,rb]=await Promise.all([fetch("reader_strict.json"),fetch("reader_bold.json")]);

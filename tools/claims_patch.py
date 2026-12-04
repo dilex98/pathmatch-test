@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 CSS = """
+.aiask{color:var(--ok)}
 .claimbox{margin-top:6px;font-size:12.5px;color:var(--mute)}
 .claimbox button,.claimed button{font-size:12px;padding:2px 8px;margin:2px 2px 0 0}
 .claimed{margin-top:6px;font-size:12.5px;color:var(--ok)}

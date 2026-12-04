@@ -1,6 +1,7 @@
 /* claims.test.js - the applicant's own answers on a posting's keyword table, in a real browser (desktop and phone).
  * Run: node tests/claims.test.js [folder]      (default ai-after). The CV is made up.
  * Checks that:
+ *   C0 the AI box says, for each skill, how many of the top 10 jobs ask for it (the same top 10 the person sees);
  *   C1 a Gap offers "Some of it -> Close" and "Yes -> Match"; a Close offers "-> Match"; a Match offers nothing;
  *   C2 an answer changes nothing until the applicant recalculates, and the page asks: now, or review the rest first;
  *   C3 "review the rest first" keeps the answers waiting, in a smaller bar, until "Recalculate my top 10";
@@ -61,6 +62,18 @@ const ok = (what, cond, got) => { if (cond) { pass++; console.log("  ok   " + wh
         await page.waitForFunction(() => SCORING === "", null, { timeout: 300000, polling: 500 });
       };
       await read(CV);
+
+      console.log("C0. The AI box says how many of the top 10 jobs ask for each skill");
+      const box = await page.evaluate(() => {
+        const top = rankPool(50, 2).all.slice(0, 10).map((r) => r.j);
+        const items = [...document.querySelectorAll("#aipanel li")].map((li) => li.innerText);
+        const names = Object.keys(CV.ai).concat(Object.keys(CV.aiAsk));
+        const want = names.map((n) => [n, top.filter((j) => (rowsOf(j) || []).some((x) => x.n === n)).length]);
+        return { items, want, waiting: /Counting how many/.test(document.getElementById("aipanel") ? document.getElementById("aipanel").innerText : "") };
+      });
+      ok("every AI skill in the box says how many of the top 10 jobs ask for it", box.items.length > 0 && box.items.every((s) => /of your top 10 jobs|not asked for by your top 10 jobs|your top 10 jobs ask for the broader/.test(s)), box);
+      ok("the number is the top 10 the person sees", box.want.every(([n, k]) => box.items.some((s) => s.includes(n) && (k ? s.includes(k + " of your top 10 jobs") : /not asked for|ask for the broader/.test(s)))), box);
+      ok("no \u201ccounting\u2026\u201d left once the jobs are scored", !box.waiting, box);
 
       /* a posting from the top 10 with a full text, a Gap that is a real phrase or skill, and a Close if there is one */
       const pick = await page.evaluate(() => {
