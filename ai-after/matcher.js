@@ -513,6 +513,32 @@
     }
 
     /* Compare the skills of a job text with the skills found on a CV (the result of findCv()). */
+    /* ---- family_links.py: a specific skill and its broad family are Close (half), in both directions ---- */
+    const FAM_SKIP_BROAD = new Set(["management", "planning", "operation", "language", "other language", "monitoring", "evaluation",
+      "design system", "coordinating", "administration", "support", "service", "design", "analysi", "development", "system"]);
+    const FAM_SKIP_SPEC = /\b(?:law|legal|certification|certificate|licence|license|bodie|designation|degree|diploma)\b/;
+    let FAM = null;
+    function famNorm(n) {
+      return " " + fold(n).replace(/[^a-z0-9+#]+/g, " ").trim().split(" ")
+        .map((w) => (w.length > 4 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w)).join(" ") + " ";
+    }
+    function families() {
+      if (FAM) return FAM;
+      FAM = new Map();
+      const all = dict.skills.map((s) => [s.n, famNorm(s.n)]);
+      for (const [b, nb] of all) {
+        if (FAM_SKIP_BROAD.has(nb.trim()) || nb.trim().length < 3) continue;
+        for (const [s, ns] of all) {
+          if (s === b || ns.length <= nb.length || !ns.includes(nb) || FAM_SKIP_SPEC.test(ns)) continue;
+          /* b is the broad one, s the specific one: a posting asking for either may be met, half, by the other */
+          if (!FAM.has(b)) FAM.set(b, []);
+          if (!FAM.has(s)) FAM.set(s, []);
+          FAM.get(b).push([s, "spec"]);   /* the CV holds the specific one */
+          FAM.get(s).push([b, "broad"]);  /* the CV holds the broad one */
+        }
+      }
+      return FAM;
+    }
     function report(jobText, cvFound, jobFound) {
       const job = jobFound || find(jobText);
       const jobNames = Object.keys(job);
@@ -537,6 +563,20 @@
         ...inf.map(([m, c, j, n]) => ({ job: m, cv: c, kind: "oasis", label: "Likely", jaccard: j, shared: n,
           why: "both skills are rated high in " + n + " of the same OaSIS occupations" }))
       ];
+      /* family_links.py: the same family, half, where nothing else links the posting's skill */
+      {
+        const fam = families(), has = new Set(links.map((l) => l.job));
+        for (const m of missing) {
+          if (has.has(m)) continue;
+          for (const [c, dir] of fam.get(m) || []) {
+            if (!cvFound[c]) continue;
+            links.push({ job: m, cv: c, kind: "family", label: "same family",
+              why: dir === "spec" ? "your CV\u2019s \u201c" + c + "\u201d is a specific kind of \u201c" + m + "\u201d"
+                                  : "\u201c" + m + "\u201d is a specific kind of your CV\u2019s \u201c" + c + "\u201d" });
+            break;
+          }
+        }
+      }
       const linked = new Set(links.map(l => l.job));
       const total = jobNames.length;
       const pct = x => total ? Math.round(1000 * x / total) / 10 : 0;

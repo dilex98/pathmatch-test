@@ -124,6 +124,16 @@ Executive presentations): none of the 20 date/heading lines finds a skill. On CV
 receiving ("Receive and handle shipments") and Materials management ("Monitor parts and material availability"). Scores
 do not move until a tick. The meaning model on 40k: 86% right, 14.5% found (12,940 silver sentences).
 
+**Dec 4: a specific skill and its broad family are Close (half), both ways** (`tools/family_links.py`). A posting asking
+for "Advanced Excel" from a CV with "Excel", or for "Logistics" from a CV with "Logistics coordination", was a Gap; it is
+now Close, shown as post "Advanced Excel" ~ CV "Excel" (same family), with the reason. Half credit, never a Match. Family:
+the broad name, word for word and in order, inside the specific one. Left out after listing all 592 such pairs of the
+dictionary: vague broad names (Management, Planning, Operations...), other meanings (Languages / Compilers and languages),
+word order (Design systems / Energy systems design), laws and credentials (Banking and finance law). In
+`report()`, so score, card and table agree. Sample CVs, top-20 average: CV1 50.4 -> 50.4, CV2 45.7 -> 45.7, CV3 37.8 ->
+38.5 ("Quality Control Testing" ~ "Quality control"), CV4 49.0 -> 50.4 ("Database management" ~ "Databases",
+"Procurement for projects" ~ "Procurement"). Tests: `family` (13; 4 fail on the earlier version).
+
 ## What to know
 
 - The AI is still shy: it finds about 1 skill in 7 that a sentence holds. What it says, it is nearly always right about.

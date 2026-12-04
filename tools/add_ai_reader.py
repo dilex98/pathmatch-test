@@ -103,6 +103,9 @@ function xWho(h,n){
     # "ll bring": contractions, "What you'll bring" headings, title words on the card (tools/heading_fix.py)
     import heading_fix
     heading_fix.apply(site)
+    # a specific skill and its broad family are Close, both ways (tools/family_links.py)
+    import family_links
+    family_links.apply(site)
     print("AI reader added to", site)
 
 
