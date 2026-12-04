@@ -20,19 +20,12 @@
  {
   "line": "Served as a Customer Support Specialist.",
   "found": [
-   "Retail customer service"
-  ]
- },
- {
-  "line": "Identifié les personnes, les réseaux et les infrastructures soutenant les outils de triche et les stratagèmes frauduleux.",
-  "found": [
-   "Infrastructure"
+   "Customer success"
   ]
  },
  {
   "line": "Promoted a culture of accountability, transparency, collaboration, and continuous improvement.",
   "found": [
-   "Accountability",
    "Continuous improvement"
   ]
  },
@@ -57,12 +50,6 @@
   ]
  },
  {
-  "line": "Identified opportunities to streamline workflows and enhance operational effectiveness.",
-  "found": [
-   "Workflow automation"
-  ]
- },
- {
   "line": "Investigated concerns of residents and their families.",
   "found": [
    "Loss prevention and investigations"
@@ -78,8 +65,7 @@
   "line": "Managed marketing, sales, and product initiatives.",
   "found": [
    "Marketing",
-   "Sales",
-   "Sales management"
+   "Sales"
   ]
  },
  {
@@ -92,7 +78,6 @@
   "line": "Maintained safety and quality standards",
   "found": [
    "Health and safety",
-   "Quality control",
    "Quality management"
   ]
  },
@@ -103,9 +88,9 @@
   ]
  },
  {
-  "line": "Managed brand operations as Brand Manager for Abbott Diabetes Care.",
+  "line": "Assuré les responsabilités au sein de l'équipe des ventes.",
   "found": [
-   "Branding"
+   "Sales"
   ]
  },
  {
@@ -134,6 +119,24 @@
   ]
  },
  {
+  "line": "Established and sustained effective structure to support packaging operations for immediate attention on the line",
+  "found": [
+   "Packaging"
+  ]
+ },
+ {
+  "line": "Travaillé avec cœur.",
+  "found": [
+   "C and C++"
+  ]
+ },
+ {
+  "line": "Coordinated all logistics for in-person board sessions including room setup, AV/technology, catering, and travel.",
+  "found": [
+   "Logistics"
+  ]
+ },
+ {
   "line": "Supported network, power, and mechanical commissioning, including testing and validation of connectivity and configurations.",
   "found": [
    "Configuration management",
@@ -141,16 +144,24 @@
   ]
  },
  {
+  "line": "Assisted with preparing previous day's collections for the daily bank deposit by sorting, wrapping, and packaging rolls of coin.",
+  "found": [
+   "Packaging"
+  ]
+ },
+ {
   "line": "Géré plusieurs engagements en respectant le budget, l'échéancier et la portée.",
   "found": [
-   "Budgeting"
+   "Budgeting",
+   "Scheduling"
   ]
  },
  {
   "line": "Communiqué efficacement en français et en anglais, à l'oral comme à l'écrit.",
   "found": [
    "Bilingual (EN/FR)",
-   "English"
+   "English",
+   "French"
   ]
  },
  {
@@ -161,15 +172,8 @@
   ]
  },
  {
-  "line": "Managed inference-core integration strategy, inference-path readiness approval, integrated cross-stack validation, and first-pass rollout triage.",
-  "found": [
-   "Testing and validation"
-  ]
- },
- {
   "line": "Participated in an after-hours and on-call rotation for emergency support.",
   "found": [
-   "Emergency response",
    "Incident on-call operations"
   ]
  },
@@ -184,12 +188,6 @@
   "line": "Applied understanding of Linux/Unix systems, networking fundamentals, and automation scripting.",
   "found": [
    "Automation"
-  ]
- },
- {
-  "line": "Adjusted schedule, jumped into the queue during spikes, and supported evenings or weekends on occasion.",
-  "found": [
-   "Scheduling"
   ]
  },
  {
@@ -211,22 +209,24 @@
   ]
  },
  {
+  "line": "Acted as a bilingual pre-board screening officer.",
+  "found": [
+   "Bilingual (EN/FR)"
+  ]
+ },
+ {
   "line": "Provided excellent customer service and taught students.",
   "found": [
-   "Retail customer service"
+   "Retail customer service",
+   "Training and teaching"
   ]
  },
  {
   "line": "Utilized ERP software, reporting platforms, and budgeting solutions.",
   "found": [
    "Budgeting",
-   "ERP"
-  ]
- },
- {
-  "line": "Applied knowledge of electromagnetism and array antenna architecture.",
-  "found": [
-   "Architecture"
+   "ERP",
+   "Project reporting"
   ]
  },
  {
@@ -275,7 +275,6 @@
  {
   "line": "Communicated fluently in English and French.",
   "found": [
-   "Bilingual (EN/FR)",
    "English",
    "French"
   ]
@@ -300,6 +299,12 @@
   ]
  },
  {
+  "line": "Accumulated over 5 years of experience in software development.",
+  "found": [
+   "Software development"
+  ]
+ },
+ {
   "line": "Supported change management initiatives, implemented new processes, drove adoption of privacy controls, and embedded sustainable privacy practices.",
   "found": [
    "Change management"
@@ -318,21 +323,28 @@
   ]
  },
  {
-  "line": "Conducted proactive outbound sales calls and customer outreach to generate sales opportunities and drive revenue growth.",
-  "found": [
-   "Sales"
-  ]
- },
- {
   "line": "Participated in testing activities across the system and maintained lab setups.",
   "found": [
    "Testing and validation"
   ]
  },
  {
+  "line": "Managed defects using tracking tools and maintained technical documentation.",
+  "found": [
+   "IT documentation"
+  ]
+ },
+ {
   "line": "Coordinated responses to addenda and RFIs during the tender process in collaboration with procurement and project management.",
   "found": [
-   "Procurement"
+   "Procurement",
+   "Tendering"
+  ]
+ },
+ {
+  "line": "Made credit decisions and recommendations in accordance with credit-granting principles and bank policies.",
+  "found": [
+   "Credit analysis and lending"
   ]
  },
  {
@@ -363,18 +375,6 @@
   "line": "Supported the Clutch detailing and onboarding team as needed.",
   "found": [
    "Onboarding"
-  ]
- },
- {
-  "line": "Operated within structured Project Management Office and governance frameworks.",
-  "found": [
-   "Project management"
-  ]
- },
- {
-  "line": "Analysé les besoins des clients et évalué les efforts requis tout en alignant les demandes sur la stratégie produit.",
-  "found": [
-   "Customer needs analysis"
   ]
  }
 ]

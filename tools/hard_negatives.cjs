@@ -47,6 +47,10 @@ const shapes = [
   () => pick(heads).toUpperCase(),
   () => pick(heads).toUpperCase() + " EN " + pick(["ALLEMAGNE", "FRANCE", "ESPAGNE", "ITALIE"]) + ", " + pick(places).toUpperCase(),
   () => yr() + pick(DASH) + yr(),
+  /* a date word alone on its line ("Present" was read as Executive presentations by the 40,000-sentence bold reader) */
+  () => pick(NOW),
+  () => pick(NOW).toUpperCase(),
+  () => pick(["to", "-", "–", "until", "à"]) + " " + pick(NOW),
   /* a student exchange heading: "échange" holds "change" (CV 1: read as Change management) */
   () => pick(["ÉCHANGE UNIVERSITAIRE", "Échange universitaire", "ÉCHANGE ÉTUDIANT", "Séjour d'échange", "STUDENT EXCHANGE", "Exchange semester", "Semestre d'échange"]) +
     pick([" EN ", " in ", ", ", " – "]) + pick(["ALLEMAGNE", "Allemagne", "Germany", "FRANCE", "Espagne", "Japan", "Belgique"]) + (rnd() < 0.6 ? ", " + pick(places) : ""),
@@ -60,6 +64,9 @@ for (let tries = 0; lines.length < 6000 && tries < 200000; tries++) {
   if (Object.keys(eng.find(t)).length) continue;
   lines.push(JSON.stringify({ text: t, skills: [] }));
 }
+/* a date word alone, in every form, several times each: one example among 76,000 teaches nothing */
+for (const w of NOW) for (const f of [w, w.toUpperCase(), w + ".", "(" + w + ")", "- " + w, "– " + w])
+  for (let i = 0; i < 6; i++) lines.push(JSON.stringify({ text: f, skills: [] }));
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, lines.join("\n") + "\n");
 console.log(lines.length + " no-skill lines written to " + out + "; e.g.:\n  " + lines.slice(0, 8).map((l) => JSON.parse(l).text).join("\n  "));

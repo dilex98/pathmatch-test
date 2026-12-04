@@ -107,6 +107,23 @@ looking for -> Required; "what you will" -> Task only for do / be doing / work o
 top-20 average: CV1 50.4 -> 50.4, CV2 46.6 -> 45.7, CV3 37.8 -> 37.8, CV4 49.4 -> 49.0 (no inflation, no page error).
 Tests: `headings` (18; 8 fail on the earlier version), `ai_regress` P8.
 
+**Dec 4: retrained on 40,000 labelled sentences** (the free labelling finished Dec 1; 40,000 agreed, 50,026 skills). All
+readers scored on the same held-out employers of the new test set (`tools/eval_reader.py`, 4,614 sentences):
+
+| | Right | Found (sentences / CV lines) | Skills |
+|---|---|---|---|
+| Strict, kept (20k + meaning model) | 83.4% | 12.1% / 15.1% | 291 |
+| Strict, 40k + meaning model (not used) | 83.6% | 10.3% / 13.3%; at equal accuracy about the same as kept | 449 |
+| Bold, before | 73.1% | 24.2% / 30.8% | 451 |
+| **Bold, 40k (now)** | **72.0%** | **27.7% / 35.3%** | **687** |
+
+More data did not make the strict reader better (at equal accuracy it finds about the same, and it lost 32 of the
+hand-judged right finds), so it stays. The bold reader finds about 15% more for about 1 point of accuracy; 40 of its new
+"please confirm" finds judged by hand: 35 to 37 right. It is also taught lone date words ("Present" alone was read as
+Executive presentations): none of the 20 date/heading lines finds a skill. On CV 4 it now asks about Shipping and
+receiving ("Receive and handle shipments") and Materials management ("Monitor parts and material availability"). Scores
+do not move until a tick. The meaning model on 40k: 86% right, 14.5% found (12,940 silver sentences).
+
 ## What to know
 
 - The AI is still shy: it finds about 1 skill in 7 that a sentence holds. What it says, it is nearly always right about.
