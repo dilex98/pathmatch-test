@@ -1,0 +1,224 @@
+{
+ "built": "2026-12-05",
+ "model": "intfloat/multilingual-e5-small",
+ "skills": 1186,
+ "train_texts": 111486,
+ "prototypes": 4993,
+ "test": {
+  "sentences": 5207,
+  "cv_lines": 4792
+ },
+ "results": {
+  "knn@0.83": {
+   "cut": 0.7,
+   "sentences_exact": {
+    "right": 500,
+    "said": 603,
+    "true": 5739,
+    "precision": 0.829,
+    "recall": 0.087
+   },
+   "sentences_close": {
+    "precision": 0.839,
+    "recall": 0.089,
+    "said": 603
+   },
+   "cv_exact": {
+    "right": 538,
+    "said": 639,
+    "true": 5733,
+    "precision": 0.842,
+    "recall": 0.094
+   },
+   "cv_close": {
+    "precision": 0.851,
+    "recall": 0.096,
+    "said": 639
+   },
+   "beyond_dictionary": {
+    "right": 137,
+    "said": 193,
+    "true": 3324,
+    "precision": 0.71,
+    "recall": 0.041
+   },
+   "no_skill_lines_with_a_find": 0
+  },
+  "knn@0.7": {
+   "cut": 0.475,
+   "sentences_exact": {
+    "right": 1187,
+    "said": 1748,
+    "true": 5739,
+    "precision": 0.679,
+    "recall": 0.207
+   },
+   "sentences_close": {
+    "precision": 0.697,
+    "recall": 0.214,
+    "said": 1748
+   },
+   "cv_exact": {
+    "right": 1242,
+    "said": 1846,
+    "true": 5733,
+    "precision": 0.673,
+    "recall": 0.217
+   },
+   "cv_close": {
+    "precision": 0.696,
+    "recall": 0.225,
+    "said": 1846
+   },
+   "beyond_dictionary": {
+    "right": 408,
+    "said": 819,
+    "true": 3324,
+    "precision": 0.498,
+    "recall": 0.123
+   },
+   "no_skill_lines_with_a_find": 0
+  },
+  "proto@0.83": {
+   "cut": 0.5,
+   "sentences_exact": {
+    "right": 272,
+    "said": 340,
+    "true": 5739,
+    "precision": 0.8,
+    "recall": 0.047
+   },
+   "sentences_close": {
+    "precision": 0.815,
+    "recall": 0.048,
+    "said": 340
+   },
+   "cv_exact": {
+    "right": 312,
+    "said": 394,
+    "true": 5733,
+    "precision": 0.792,
+    "recall": 0.054
+   },
+   "cv_close": {
+    "precision": 0.815,
+    "recall": 0.057,
+    "said": 394
+   },
+   "beyond_dictionary": {
+    "right": 114,
+    "said": 158,
+    "true": 3324,
+    "precision": 0.722,
+    "recall": 0.034
+   },
+   "no_skill_lines_with_a_find": 0
+  },
+  "proto@0.7": {
+   "cut": 0.35,
+   "sentences_exact": {
+    "right": 458,
+    "said": 617,
+    "true": 5739,
+    "precision": 0.742,
+    "recall": 0.08
+   },
+   "sentences_close": {
+    "precision": 0.759,
+    "recall": 0.083,
+    "said": 617
+   },
+   "cv_exact": {
+    "right": 532,
+    "said": 717,
+    "true": 5733,
+    "precision": 0.742,
+    "recall": 0.093
+   },
+   "cv_close": {
+    "precision": 0.767,
+    "recall": 0.097,
+    "said": 717
+   },
+   "beyond_dictionary": {
+    "right": 191,
+    "said": 297,
+    "true": 3324,
+    "precision": 0.643,
+    "recall": 0.057
+   },
+   "no_skill_lines_with_a_find": 0
+  },
+  "strict (site)": {
+   "cut": 0.525,
+   "sentences_exact": {
+    "right": 692,
+    "said": 832,
+    "true": 5739,
+    "precision": 0.832,
+    "recall": 0.121
+   },
+   "sentences_close": {
+    "precision": 0.845,
+    "recall": 0.124,
+    "said": 832
+   },
+   "cv_exact": {
+    "right": 865,
+    "said": 1037,
+    "true": 5733,
+    "precision": 0.834,
+    "recall": 0.151
+   },
+   "cv_close": {
+    "precision": 0.847,
+    "recall": 0.155,
+    "said": 1037
+   },
+   "beyond_dictionary": {
+    "right": 194,
+    "said": 254,
+    "true": 3324,
+    "precision": 0.764,
+    "recall": 0.058
+   },
+   "no_skill_lines_with_a_find": 2
+  },
+  "bold (site)": {
+   "cut": 0.9,
+   "sentences_exact": {
+    "right": 1591,
+    "said": 2221,
+    "true": 5739,
+    "precision": 0.716,
+    "recall": 0.277
+   },
+   "sentences_close": {
+    "precision": 0.734,
+    "recall": 0.285,
+    "said": 2221
+   },
+   "cv_exact": {
+    "right": 2023,
+    "said": 2844,
+    "true": 5733,
+    "precision": 0.711,
+    "recall": 0.353
+   },
+   "cv_close": {
+    "precision": 0.729,
+    "recall": 0.362,
+    "said": 2844
+   },
+   "beyond_dictionary": {
+    "right": 571,
+    "said": 957,
+    "true": 3324,
+    "precision": 0.597,
+    "recall": 0.172
+   },
+   "no_skill_lines_with_a_find": 11
+  }
+ },
+ "minutes": 6.6
+}
