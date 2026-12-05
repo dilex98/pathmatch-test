@@ -1,0 +1,114 @@
+/* ---- meaning_patch.py: the meaning model joins the word readers (Dilex, Dec 5: "can both work together?" "build it") ----
+   The word readers know specific terms but are fooled by words with two senses and by junk lines; the meaning model
+   (multilingual-e5-small, fine-tuned on our Gemini labels, made small: meaning/model) reads the whole sentence. For each
+   skill in a CV sentence the page now asks both, with the rules picked and tested on held-out employers
+   (meaning/meanings.json; meaning-site/report.json in the repo):
+     counts on its own  if  strict word reader >= a  and meaning >= v    (second opinion: meaning may veto)
+                        or  bold word reader >= b   and meaning >= c    (both lean the same way)
+                        or  meaning >= d                                (meaning alone, nearly certain)
+     "please confirm"   the same form with the looser rule
+   The model downloads only when a CV is read, once (then the browser keeps it), and runs on this device: the CV never
+   leaves it. Until it is ready, or if it cannot run, the word readers work alone exactly as before. */
+const MEAN = { state: "off", cache: new Map(), conf: null, P: null, tok: null, model: null, err: "", pending: new Set() };
+const MEAN_DIR = "meaning/";
+function meanLoad() {
+  if (MEAN.ready) return MEAN.ready;
+  MEAN.state = "loading";
+  MEAN.t0 = performance.now();
+  MEAN.ready = (async () => {
+    try {
+      const base = new URL(MEAN_DIR, location.href).href;
+      const [conf, bin] = await Promise.all([fetch(base + "meanings.json").then((r) => r.json()),
+                                             fetch(base + "meanings.bin").then((r) => r.arrayBuffer())]);
+      const T = await import(base + "lib/transformers.web.min.js");
+      T.env.allowRemoteModels = false; T.env.allowLocalModels = true; T.env.localModelPath = base;
+      T.env.useBrowserCache = true;
+      T.env.backends.onnx.wasm.wasmPaths = base + "lib/";
+      T.env.backends.onnx.wasm.numThreads = 1;
+      MEAN.tok = await T.AutoTokenizer.from_pretrained("model");
+      MEAN.model = await T.AutoModel.from_pretrained("model", { dtype: "q8" });
+      const q = new Int8Array(bin); const P = new Float32Array(q.length);
+      for (let i = 0; i < q.length; i++) P[i] = q[i] / 127;
+      MEAN.P = P; MEAN.conf = conf; MEAN.state = "ready"; MEAN.loadMs = Math.round(performance.now() - MEAN.t0);
+      return true;
+    } catch (e) {
+      MEAN.state = "failed"; MEAN.err = String((e && e.message) || e);
+      console.warn("meaning model unavailable; the word readers work alone:", e);
+      return false;
+    }
+  })();
+  return MEAN.ready;
+}
+/* one reading (384 numbers, length 1) per line: mean of the model's output over the line's pieces, as in training */
+async function meanEmbed(lines) {
+  const out = [], c = MEAN.conf;
+  for (let i = 0; i < lines.length; i += 8) {
+    const part = lines.slice(i, i + 8).map((t) => c.prefix + t);
+    const inp = MEAN.tok(part, { padding: true, truncation: true, max_length: c.max_tokens });
+    const o = await MEAN.model(inp);
+    const H = o.last_hidden_state, [b, s, d] = H.dims, X = H.data, M = inp.attention_mask.data;
+    for (let r = 0; r < b; r++) {
+      const v = new Float32Array(d); let n = 0;
+      for (let t = 0; t < s; t++) if (Number(M[r * s + t])) { n++; const off = (r * s + t) * d; for (let k = 0; k < d; k++) v[k] += X[off + k]; }
+      let z = 0; for (let k = 0; k < d; k++) { v[k] /= n || 1; z += v[k] * v[k]; }
+      z = Math.sqrt(z) || 1; for (let k = 0; k < d; k++) v[k] /= z;
+      out.push(v);
+    }
+  }
+  return out;
+}
+/* the K nearest typical meanings vote, weighted by similarity^p: a skill's share of the votes (0..1) */
+function meanVote(v) {
+  const { k, p, dim, rows, skill } = MEAN.conf, P = MEAN.P;
+  const sims = new Float32Array(rows);
+  for (let r = 0; r < rows; r++) { let s = 0; const o = r * dim; for (let j = 0; j < dim; j++) s += v[j] * P[o + j]; sims[r] = s; }
+  const top = Array.from(sims.keys()).sort((x, y) => sims[y] - sims[x]).slice(0, k);
+  const sc = {}; let tot = 0;
+  for (const r of top) { const w = Math.pow(Math.max(sims[r], 0), p); tot += w; if (skill[r]) sc[skill[r]] = (sc[skill[r]] || 0) + w; }
+  for (const n in sc) sc[n] = tot ? sc[n] / tot : 0;
+  return sc;
+}
+/* read a CV's lines by meaning (once each), then read the CV again so the combined rules apply */
+async function meanScan(base) {
+  if (MEAN.pending.has(base)) return;
+  MEAN.pending.add(base);
+  const ok = await meanLoad();
+  if (!ok) { if (typeof paintAiPanel === "function") paintAiPanel(); return; }
+  const lines = [...new Set(aiLines(base))].filter((l) => !MEAN.cache.has(l));
+  const t0 = performance.now();
+  const V = await meanEmbed(lines);
+  lines.forEach((l, i) => MEAN.cache.set(l, meanVote(V[i])));
+  MEAN.lastMs = Math.round(performance.now() - t0); MEAN.lastLines = lines.length;
+  AI_CACHE.delete(base);
+  if (CV && CV.base === base && typeof applyExtras === "function") applyExtras();
+  else if (typeof paintAiPanel === "function") paintAiPanel();
+}
+/* every line read by meaning? then the combined rules apply to this CV */
+function meanReadyFor(lines) { return MEAN.state === "ready" && lines.every((l) => MEAN.cache.has(l)); }
+/* both engines on one line: [{n, p, clues, level: "count"|"confirm", meaning}] */
+function aiCombine(line) {
+  const m = MEAN.cache.get(line) || {}, R = MEAN.conf.count, C = MEAN.conf.confirm;
+  const S = new Map(AI.strict.scores(line).map((x) => [x.n, x]));
+  const B = AI.bold ? new Map(AI.bold.scores(line).map((x) => [x.n, x])) : new Map();
+  const cand = new Set();
+  for (const [n, x] of S) if (x.p >= 0.3) cand.add(n);
+  for (const [n, x] of B) if (x.p >= 0.3) cand.add(n);
+  for (const n in m) if (m[n] >= 0.1) cand.add(n);
+  const pass = (r, ps, pb, mm) => (ps >= r.strict_a && mm >= r.veto_v) || (pb >= r.bold_b && mm >= r.meaning_c) || mm >= r.meaning_alone_d;
+  const out = [];
+  for (const n of cand) {
+    const ps = (S.get(n) || {}).p || 0, pb = (B.get(n) || {}).p || 0, mm = m[n] || 0;
+    const level = pass(R, ps, pb, mm) ? "count" : pass(C, ps, pb, mm) ? "confirm" : null;
+    if (!level) continue;
+    const why = ((ps >= pb ? S.get(n) : B.get(n)) || { why: [] }).why || [];
+    const clues = why.slice().sort((a, b) => b[0] - a[0]).map((x) => x[1]).filter((x) => !x.startsWith("c:")).slice(0, 3).map((x) => x.slice(2).replace(/_/g, " "));
+    out.push({ n, p: Math.round(Math.max(ps, pb) * 1000) / 1000, clues, level, meaning: Math.round(mm * 100) / 100 });
+  }
+  return out.sort((a, b) => (a.level === b.level ? b.p - a.p : a.level === "count" ? -1 : 1));
+}
+function meanStatus() {
+  if (MEAN.state === "ready") return `<p class="note" id="meanstatus">✓ Read twice: by words and by meaning (our meaning model, on your device).</p>`;
+  if (MEAN.state === "loading") return `<p class="note" id="meanstatus">Our meaning model is loading (first time only, about 45 MB). Until then the word reader works alone.</p>`;
+  if (MEAN.state === "failed") return `<p class="note" id="meanstatus">The meaning model could not run in this browser; the word reader works alone.</p>`;
+  return "";
+}

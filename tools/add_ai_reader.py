@@ -115,6 +115,9 @@ function xWho(h,n){
     # skills that go with the person's job titles, learned from the postings (tools/implied.js)
     import implied_patch
     implied_patch.apply(site)
+    # the meaning model, working together with the word readers (tools/meaning_patch.py; needs meaning-site/)
+    import meaning_patch
+    meaning_patch.apply(site)
     print("AI reader added to", site)
 
 
