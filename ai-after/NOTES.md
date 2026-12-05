@@ -237,3 +237,17 @@ Same held-out employers, lines and yardsticks for all. Reports: meaning-engine/r
   - Beyond the dictionary at 83%, it finds 202 right of 282 (strict: 194 of 254).
 - **Cost:** the model is ~118 MB (maybe ~30 MB compressed), plus its memory of labelled meanings. Heavy for phones.
 - The fine-tuned model is kept as a GitHub workflow artifact for 30 days.
+
+## Word readers + meaning model TOGETHER: a clear win (Dec 5)
+tools/meaning_ensemble.py; report in meaning-ensemble/report.json. Rules were picked on the validation employers and scored once on the test employers, the same as before.
+- **Counting on its own (about 82% right):**
+  - Together (all labelled meanings): 24.8% of skills found on CV lines at 81.4% right. The strict reader alone finds 15.1% at 83.4%.
+  - Hand key: 148 right finds kept, against 108 for strict alone, with the SAME 2 wrong. 0 junk lines fired on (strict alone: 2).
+  - The rule: strict ≥ 0.7, unless the meaning model gives < 0.05 (second opinion); or bold ≥ 0.9 AND meaning ≥ 0.5 (agreement); or meaning ≥ 0.95.
+  - Phone-sized meaning (5,354 typical meanings): 20.6% at 82.3%; hand key 140 right / 2 wrong; 1 junk line.
+- **Please confirm (about 70% right):**
+  - Together: 44.4% found at 68.2% (bold alone: 35.3% at 71.1%). Phone-sized: 41.8% at 69.4%.
+  - Hand key: 226 right kept (bold: 224), same wrong, and 56 new finds to judge.
+- **Cost to bring it to the site:**
+  - The fine-tuned e5 model is ~118 MB in 8-bit as is. Keeping only the word pieces our English/French text uses should bring it to ~35 MB.
+  - Typical meanings take ~2 MB. It would run with transformers.js in the browser, loaded on demand.
