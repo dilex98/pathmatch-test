@@ -74,11 +74,18 @@ def vectorize(texts, vocab, idf):
 
 
 # ------------------------------------------------------------------ the agreed labels
-def agreed(root):
+# The targeted round (tools/build_targets.cjs, Dec 4): sentences picked for skills the reader had few examples of.
+# They were chosen on purpose, so they only ever TRAIN: the validation and test sentences stay the random 40,000,
+# and scores before and after stay comparable.
+VOTES_TARGETED = ["labels-t1/labels.jsonl", "labels-t2/labels.jsonl", "labels-t3/labels.jsonl"]
+
+
+def agreed(root, votes=None, targeted=False):
+    votes = votes or VOTES
     def load(p):
         p = root / p
         return {x["id"]: x for x in map(json.loads, p.open(encoding="utf-8"))} if p.exists() else {}
-    A, B, C = (load(v) for v in VOTES)
+    A, B, C = (load(v) for v in votes)
     data = []
     for i, a in A.items():
         if i not in B:
@@ -90,7 +97,7 @@ def agreed(root):
         keep = sorted(k for k, v in votes.items() if v >= 2)
         cvs = [x for x in {A[i].get("cv", ""), B[i].get("cv", "")} if x]
         data.append({"id": i, "text": a["text"], "cvs": sorted(cvs), "skills": keep, "dict": a.get("dict", []),
-                     "emp": a.get("emp", i), "lang": a.get("lang", "en")})
+                     "emp": a.get("emp", i), "lang": a.get("lang", "en"), "targeted": targeted})
     return data
 
 
@@ -128,6 +135,7 @@ def main():
     ap.add_argument("--min-weight", type=float, default=0.05, help="clue weights smaller than this are dropped (smaller file)")
     ap.add_argument("--silver", default="", help="silver labels from tools/meaning_teacher.py (training employers only)")
     ap.add_argument("--silver-weight", type=float, default=0.5, help="how much a silver sentence counts next to a Gemini one")
+    ap.add_argument("--targeted", action="store_true", help="also train on the targeted round (labels-t1/2/3), training only")
     ap.add_argument("--negatives", default="", help="lines that show no skill (tools/hard_negatives.cjs): dates, employers, headings")
     a = ap.parse_args()
     root, out = Path(a.root), Path(a.out)
@@ -137,6 +145,14 @@ def main():
     data = agreed(root)
     for d in data:
         d["side"] = side(d["emp"])
+    if a.targeted:
+        seen = {d["id"] for d in data}
+        # only sentences of training employers: one from a test employer could teach that employer's wording
+        extra = [d for d in agreed(root, VOTES_TARGETED, targeted=True) if d["id"] not in seen and side(d["emp"]) == "train"]
+        for d in extra:
+            d["side"] = "train"
+        data += extra
+        print(f"targeted round: {len(extra)} sentences with 2 agreeing votes, training only")
     train = [d for d in data if d["side"] == "train"]
     valid = [d for d in data if d["side"] == "valid"]
     test = [d for d in data if d["side"] == "test"]

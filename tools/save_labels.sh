@@ -4,14 +4,14 @@
 set -u
 git config user.name "github-actions[bot]"
 git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-for d in labels labels-second labels-third labels-flash; do
+for d in labels labels-second labels-third labels-flash labels-t1 labels-t2 labels-t3; do
   if [ -d "$d" ]; then git add "$d"; fi
 done
 if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
 MSG=$(python3 - <<'PY'
 import json, os
 out = []
-for d in ["labels", "labels-second", "labels-third"]:
+for d in ["labels", "labels-second", "labels-third", "labels-t1", "labels-t2", "labels-t3"]:
     p = d + "/progress.json"
     if os.path.exists(p):
         j = json.load(open(p))

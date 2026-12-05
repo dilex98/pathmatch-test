@@ -272,6 +272,8 @@ def main(argv=None):
     ap.add_argument("--only-model", action="store_true", help="never fall back to another model (keeps each vote independent)")
     ap.add_argument("--max-minutes", type=float, default=0, help="stop cleanly after this long (0 = no limit), so the run saves its labels")
     ap.add_argument("--total", type=int, default=0, help="label only the first N sentences of the fixed order (0 = all)")
+    ap.add_argument("--ids", help="a targeted round (tools/build_targets.cjs): label only these sentence ids, in that file's "
+                                   "order, and offer each one's hinted skills to Gemini along with its usual shortlist")
     ap.add_argument("--only-disagree", nargs=2, metavar=("A", "B"),
                     help="third vote: only sentences that labels files A and B both answered but disagree on")
     a = ap.parse_args(argv)
@@ -292,6 +294,15 @@ def main(argv=None):
     pool = [json.loads(l) for l in open(a.pool, encoding="utf-8") if l.strip()]
     # a fixed shuffle, so every run walks the pool in the same order and simply carries on
     pool.sort(key=lambda x: hashlib.sha1((str(a.seed) + x["id"]).encode()).hexdigest())
+    hints = {}
+    if a.ids:
+        tg = json.loads(Path(a.ids).read_text(encoding="utf-8"))
+        order = {i: k for k, i in enumerate(tg["ids"])}
+        hints = tg.get("hints", {})
+        pool = sorted((x for x in pool if x["id"] in order), key=lambda x: order[x["id"]])
+        missing = len(order) - len(pool)
+        if missing:
+            print(f"note: {missing} target ids are not in this pool (the pool was built from other postings)")
     todo = select_todo(pool, done, a.limit, a.total, a.only_disagree)
     print(f"pool {len(pool)} sentences; already labelled {len(done)}; this run: {len(todo)}")
     if not todo:
@@ -303,9 +314,14 @@ def main(argv=None):
     lookup = dictionary_lookup(dictionary)
     for x in todo:
         x["cands"] = short(x["text"], x.get("dict", []))
+        extra = [h for h in hints.get(x["id"], []) if h not in x["cands"]]
+        if extra:
+            x["cands"] = extra + x["cands"]
 
     if a.dry:
         print(build_prompt(todo[: min(3, len(todo))])[:4000])
+        for x in todo[:10]:
+            print("offered", x["id"], json.dumps(x["cands"][:5], ensure_ascii=False))
         print(f"\n(dry run: nothing sent; {len(todo)} sentences would go in {-(-len(todo) // a.batch)} requests)")
         return 0
 

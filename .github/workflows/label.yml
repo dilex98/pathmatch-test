@@ -118,6 +118,40 @@ jobs:
         if: always() && (github.event_name == 'schedule' || github.event.inputs.votes == 'true')
         run: bash tools/save_labels.sh
 
+      # Targeted round (Dec 4, improvement #2): 10,071 sentences picked by tools/build_targets.cjs for the 147 skills
+      # postings ask for often but the AI has few examples of. Same three independent votes, in their own folders.
+      - name: "Targeted vote 1: Gemini 3.5 Flash Lite"
+        if: always() && (github.event_name == 'schedule' || github.event.inputs.votes == 'true')
+        env:
+          GEMINI_LABEL_KEY: ${{ secrets.GEMINI_LABEL_KEY }}
+        run: >
+          python3 tools/label_sentences.py --pool pool.jsonl --site gaps-after --pairs infer-after/skill_pairs.json
+          --ids labels-targeted/targets.json --out labels-t1 --limit 10000 --model gemini-3.5-flash-lite --only-model --max-minutes 90
+      - name: "Save after targeted vote 1"
+        if: always() && (github.event_name == 'schedule' || github.event.inputs.votes == 'true')
+        run: bash tools/save_labels.sh
+      - name: "Targeted vote 2: Gemini 3.1 Flash Lite"
+        if: always() && (github.event_name == 'schedule' || github.event.inputs.votes == 'true')
+        env:
+          GEMINI_LABEL_KEY: ${{ secrets.GEMINI_LABEL_KEY }}
+        run: >
+          python3 tools/label_sentences.py --pool pool.jsonl --site gaps-after --pairs infer-after/skill_pairs.json
+          --ids labels-targeted/targets.json --out labels-t2 --limit 10000 --model gemini-3.1-flash-lite --only-model --max-minutes 90
+      - name: "Save after targeted vote 2"
+        if: always() && (github.event_name == 'schedule' || github.event.inputs.votes == 'true')
+        run: bash tools/save_labels.sh
+      - name: "Targeted vote 3: only where targeted votes 1 and 2 disagree"
+        if: always() && (github.event_name == 'schedule' || github.event.inputs.votes == 'true')
+        env:
+          GEMINI_LABEL_KEY: ${{ secrets.GEMINI_LABEL_KEY }}
+        run: >
+          python3 tools/label_sentences.py --pool pool.jsonl --site gaps-after --pairs infer-after/skill_pairs.json
+          --ids labels-targeted/targets.json --out labels-t3 --limit 10000 --model gemini-3.5-flash-lite --only-model --batch 25
+          --max-minutes 90 --only-disagree labels-t1/labels.jsonl labels-t2/labels.jsonl
+      - name: "Save after targeted vote 3"
+        if: always() && (github.event_name == 'schedule' || github.event.inputs.votes == 'true')
+        run: bash tools/save_labels.sh
+
       - name: Label with Gemini
         if: github.event_name == 'workflow_dispatch' && github.event.inputs.votes != 'true'
         env:
