@@ -109,6 +109,12 @@ function xWho(h,n){
     # education, certificates and courses: draft credential entries for the test copy (tools/credential_drafts.py)
     import credential_drafts
     credential_drafts.apply(site)
+    # words the dictionary reads in the wrong sense (tools/sense_guard.py), on CVs and postings
+    import sense_guard
+    sense_guard.apply(site)
+    # skills that go with the person's job titles, learned from the postings (tools/implied.js)
+    import implied_patch
+    implied_patch.apply(site)
     print("AI reader added to", site)
 
 

@@ -688,6 +688,7 @@ body.cmpon{padding-bottom:84px}
 <script src="scoring.js"></script>
 <script src="matcher.js"></script>
 <script src="reader.js"></script>
+<script src="implied.js"></script>
 <script src="cvread.js"></script>
 <script src="planner.js"></script>
 <script src="describe.js"></script>
@@ -1502,7 +1503,39 @@ function aiAskedBy(n,top){
   if(best){const [bn,b]=best;return ` <span class="note">\u00b7 your top 10 jobs ask for the broader <b>${esc(bn)}</b> (${b.k} of 10)${b.m===b.k?", already counted from your CV":""}</span>`;}
   return ` <span class="note">\u00b7 not asked for by your top 10 jobs</span>`;
 }
+/* Skills that go with the person's own job titles (improvement #3: inference, tools/implied.js). A CV that says
+   "Production Coordinator" is asked about what production coordinator postings ask for far more than postings in
+   general, counted once per employer. Asked only ("please confirm"), never counted without a tick, and each one says
+   how many employers' postings for that title ask for it. Soft and general skills (Collaboration, Communication:
+   asked by nearly every posting, so the score counts them little) are left out. */
+let IMPLIED_IX=null;
+const IMPLIED_MAX=4;   /* a title agrees with one employer's posting about a third of the time (Dec 4): ask about a few only */
+function aiImplied(){
+  if(!CV||CV._implied||typeof Implied==="undefined"||!DICT)return;
+  if(typeof JOBS==="undefined"||JOBS.length<1000)return;
+  if(!IMPLIED_IX)IMPLIED_IX=Implied.index(JOBS);
+  CV._implied=true;
+  let have;try{have=new Set(Object.keys(cvFound()||{}));}catch(e){have=new Set(Object.keys(DICT.findCv(CV.base)));}
+  const soft=new Set(DICT.soft||[]);
+  const titles=[...new Set(((CV.lv&&CV.lv.entries)||[]).filter(e=>e.kind==="work"||e.kind==="junior").map(e=>e.label))];
+  const cand=[];
+  for(const label of titles){
+    const s=Implied.suggest(IMPLIED_IX,label);
+    if(s)for(const x of s.skills)cand.push({n:x.n,share:x.share,label,title:s.title,companies:s.companies});
+  }
+  cand.sort((a,b)=>b.share-a.share);
+  let k=0;
+  for(const c of cand){
+    if(k>=IMPLIED_MAX)break;
+    if(have.has(c.n)||soft.has(c.n)||(typeof GENERAL!=="undefined"&&GENERAL.has(c.n))||AI_NEVER.has(c.n)||(CV.ai||{})[c.n]||(CV.aiAsk||{})[c.n])continue;
+    (CV.aiAsk=CV.aiAsk||{})[c.n]={line:c.label,w:aiWrite(c.n).t,implied:{title:c.title,companies:c.companies,share:c.share}};
+    k++;
+  }
+}
+const aiQ=s=>"\u201c"+esc(s.slice(0,110))+(s.length>110?"\u2026":"")+"\u201d";
+const aiFrom=f=>f.implied?`from your job title ${aiQ(f.line)}: asked for by ${Math.round(f.implied.share*100)}% of the ${f.implied.companies} employers posting “${esc(f.implied.title)}” jobs`:`from ${f.project?"a school project you listed, ":""}${aiQ(f.line)}`;
 function aiPanel(){
+  aiImplied();
   if(!CV||!AI.strict)return "";
   const q=s=>"\u201c"+esc(s.slice(0,110))+(s.length>110?"\u2026":"")+"\u201d";
   const found=Object.entries(CV.ai||{});
@@ -1512,7 +1545,7 @@ function aiPanel(){
   let h=`<h3 style="margin:14px 0 4px">Skills our AI found in your own words</h3>`;
   h+=found.length?`<p class="note">Read on your device by our own AI, trained on 20,000 job-posting sentences. These count like skills you wrote; each one shows the sentence it came from${top?", and how many of your top 10 jobs ask for it":""}.</p><ul style="margin:6px 0">${found.map(([n,f])=>`<li><b>${esc(n)}</b> <span class="note">\u00b7 in ${q(f.line)}</span>${aiAskedBy(n,top)}</li>`).join("")}</ul>`
     :`<p class="note">The AI found no skill in your sentences that the dictionary had not already found.</p>`;
-  if(ask.length)h+=`<h3 style="margin:12px 0 4px">Does your CV show these? Please confirm</h3><p class="note">The AI is less sure about these. They do not count unless you tick them.${top?" Ticking one raises the jobs that ask for it.":""}</p><ul class="inferlist" style="list-style:none;padding-left:0;margin:6px 0">${ask.map(([n,f])=>`<li><label style="font-weight:400"><input type="checkbox" data-ai="${esc(n)}"${mine.includes(n)?" checked":""}> <b>${esc(n)}</b> <span class="note">\u00b7 from ${f.project?"a school project you listed, ":""}${q(f.line)}</span>${aiAskedBy(n,top)}</label></li>`).join("")}</ul>`;
+  if(ask.length)h+=`<h3 style="margin:12px 0 4px">Does your CV show these? Please confirm</h3><p class="note">The AI is less sure about these, or they are what postings for your job titles usually ask for. They do not count unless you tick them.${top?" Ticking one raises the jobs that ask for it.":""}</p><ul class="inferlist" style="list-style:none;padding-left:0;margin:6px 0">${ask.map(([n,f])=>`<li><label style="font-weight:400"><input type="checkbox" data-ai="${esc(n)}"${mine.includes(n)?" checked":""}> <b>${esc(n)}</b> <span class="note">\u00b7 ${aiFrom(f)}</span>${aiAskedBy(n,top)}</label></li>`).join("")}</ul>`;
   if(!top&&(found.length||ask.length))h+=`<p class="note">Counting how many of your top 10 jobs ask for each skill\u2026</p>`;
   return `<div id="aipanel">${h}</div>`;
 }

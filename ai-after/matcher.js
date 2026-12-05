@@ -115,6 +115,10 @@
   function engine(dict) {
     const noPlural = new Set(dict.noPlural || []);
     const skills = dict.skills.map(s => ({ name: s.n, source: s.s, re: pattern(s.a, noPlural) }));
+    /* words read in the wrong sense for one skill (tools/sense_guard.py): "skill|word", the word folded */
+    /* the word is compared without accents and without a plural s, so "restorations" is "restoration" */
+    const gfold = (x) => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().replace(/(?<=[a-z]{3})s$/, "");
+    const SENSE_GUARD = new Set((dict.sense_guard || []).map((k) => { const i = k.indexOf("|"); return k.slice(0, i + 1) + gfold(k.slice(i + 1)); }));
     /* A word index, so a line is only searched for the skills it could hold (with thousands of skills, testing every
        skill on every line is slow). Each spelling is filed under its longest run of letters and digits: wherever the
        spelling matches, that run is a whole word of the line, or that word with a plural "s". The answers are the
@@ -243,6 +247,7 @@
           let m;
           while ((m = s.re.exec(line))) {
             const a = m.index + m[1].length, b = m.index + m[0].length;
+            if (SENSE_GUARD.size && SENSE_GUARD.has(s.name + "|" + gfold(raw.slice(toStart(fm, a), toEnd(fm, b))))) continue;
             (spans[s.name] = spans[s.name] || []).push([a, b]);
           }
         }

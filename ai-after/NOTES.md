@@ -165,3 +165,31 @@ score, stage, unknown, words.
 - **School projects**: a line such as "Academic project: …", "Capstone project: …" or "Projet de fin d'études : …" in the education part is read by the bold AI. What it finds is only asked about ("from a school project you listed"); it never counts without a tick.
 - **Tests**: tests/edu.test.js (19 checks). On the old version 7 of the first 8 fail and it then stops (no project reader). creds.test.js gains 5 draft checks. All other suites pass.
 - **Four sample CVs**, measured privately: CV 4 gains 1 skill; the others are unchanged. Their degrees were already in the map, and none lists a school project under education.
+
+## Inference from job titles, and words read in the wrong sense (Dec 4, improvements #3 and #2)
+**Words read in the wrong sense (posting side, and CVs too).** Example: 19 dental employers "asked for" Heavy civil construction and Heritage building conservation. "Rubber dams" read as dams, and "restorations" read as heritage restoration.
+- How the bad words were found: the dictionary was run again on the 40,000 Gemini-labelled posting sentences (tools/sense_check.cjs). For each word that triggers a skill, we counted how often Gemini (2 of 3 votes) agreed, counting only sentences where Gemini was offered that skill.
+  - Overall, Gemini agreed with 51% of triggers.
+  - 313 (skill, word) pairs fired at least 6 times with 10% or less agreement. Dropping them removes 10.5% of triggers and keeps 99.4% of the ones Gemini agreed with.
+- A second check with our own AI reader covered all 198,000 posting sentences (tools/sense_reader.cjs). Alone, it also flags correct words it rarely saw ("espagnol" → Spanish), so a reader flag counts only when Gemini also disagreed (at least 3 sentences, 15% or less). That gives 432 guarded pairs in all. 139 reader-only flags wait in tools/sense_review.json for a person.
+- The matcher skips a guarded pair (tools/sense_guard.py): the word no longer gives that skill. Other spellings still count ("heavy civil", "tunnels"), and the word can still give other skills. Accents and a plural "s" don't matter.
+- All 16,693 postings with text were read again: 7,436 changed, and counted posting skills fell 5.4%. Biggest drops:
+  - Software development: "informatique" in degree lists.
+  - Integrity, Curiosity, Proactivity: "intégrité des données", "curious approach".
+  - Public administration: "government" in employer descriptions.
+  - Statistical analysis: "does".
+- Postings carrying only a title (Job Bank) keep their old lists.
+
+**Skills that go with a job title (tools/implied.js).** For each dated job title on the CV, the page finds postings whose title has the same words (seniority, shift and place dropped; "Coordinator, Production" = production coordinator). It suggests skills that at least half of those employers ask for, and at least 3 times more often than postings overall. Rules:
+- At least 5 employers. Each employer counts once, and the same template ad under several employer names counts once.
+- It never falls back to one vague word ("coordinator"). Languages, soft skills and general skills are never suggested.
+- At most 4 suggestions, "please confirm" only, and each says "asked for by N% of the K employers posting ... jobs".
+- Measured on employers held out from training: 21% of postings get a suggestion, and about 31% of suggested skills appear in that one posting's own list. A posting lists only about 8 skills, so this understates how often the person has the skill. Before template ads were counted once, the same measure read 46%, inflated by Job Bank postings sharing their occupation's list.
+- Real examples: Warehouse Associate → Frequent lifting 73%, Forklift operation 55%. Software Engineer → Programming, Python. Dental Assistant → nothing (template noise removed).
+
+**Tests**: tests/implied.test.js (22, Node) and tests/implied_page.test.js (12, browser). On the old version 7 of 12 fail, and the page test stops (no aiImplied). All other suites pass.
+
+**Four sample CVs**, private:
+- Top-20 averages: CV1 50.4 → 50.6, CV2 45.7 → 45.8, CV3 same, CV4 50.4 → 49.9.
+- Top 10 by job title: CV1 and CV3 keep 9, CV2 keeps all 10 in a new order, CV4 keeps 8 (in: Freight & Logistics Planner, Inventory clerk).
+- Title suggestions appear for CV 4 only (from "Production Coordinator").
