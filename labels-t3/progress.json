@@ -1,13 +1,13 @@
 {
- "sentences": 4773,
- "requests": 191,
- "tokens_in": 1013688,
- "tokens_out": 585528,
- "skills_kept": 10367,
+ "sentences": 4774,
+ "requests": 192,
+ "tokens_in": 1014437,
+ "tokens_out": 585606,
+ "skills_kept": 10368,
  "skills_dropped": 56,
  "credentials": 88,
  "education": 44,
- "with_cv": 4676,
+ "with_cv": 4677,
  "empty": 138,
  "dropped_why": {
   "not a dictionary skill": 13,
@@ -15,8 +15,8 @@
   "no name or no quote": 2
  },
  "last_run": {
-  "date": "2026-12-05 12:17",
+  "date": "2026-12-05 17:17",
   "stopped": "done",
-  "minutes": 30.9
+  "minutes": 0.1
  }
 }
