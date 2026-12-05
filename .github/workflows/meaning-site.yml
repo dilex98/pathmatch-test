@@ -1,0 +1,54 @@
+name: Meaning model for the browser
+
+# Dec 5 (Dilex: "build it"): the fine-tuned meaning model made small for the browser (tools/meaning_export.py), then
+# the "together" rules re-picked and the typical meanings rebuilt WITH that small model (tools/meaning_ensemble.py
+# --onnx), so the page runs exactly what was tested. Writes meaning-site/. Public text only; nothing is sent anywhere.
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_run:
+        description: "run id of the fine-tuning run whose model to use"
+        default: "47545876244"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: meaning-site
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (CPU only)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install sentence-transformers==3.3.1 scikit-learn==1.5.2 onnx onnxruntime tokenizers
+      - name: The fine-tuned meaning model
+        uses: actions/download-artifact@v4
+        with:
+          name: meaning-finetune-model
+          path: meaning-finetune/model
+          run-id: ${{ github.event.inputs.model_run }}
+          github-token: ${{ github.token }}
+      - name: Make it small (pieces, ONNX, 8 bits) and check it
+        run: python3 tools/meaning_export.py --model meaning-finetune/model --out meaning-site
+      - name: Re-pick the rules and rebuild the meanings with the small model
+        run: python3 tools/meaning_ensemble.py --onnx meaning-site --only proto --site-out meaning-site --out meaning-site
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add meaning-site || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Meaning model for the browser: small model, meanings, rules, reports"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 10; done

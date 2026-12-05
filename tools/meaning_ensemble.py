@@ -38,6 +38,9 @@ def main():
     ap.add_argument("--model", default="meaning-finetune/model")
     ap.add_argument("--out", default="meaning-ensemble")
     ap.add_argument("--fake", action="store_true", help="code check: small data, random readings, no model")
+    ap.add_argument("--onnx", help="read with the small browser model (tools/meaning_export.py output folder) instead")
+    ap.add_argument("--only", choices=["knn", "proto"], help="test one meaning version only")
+    ap.add_argument("--site-out", help="write the phone-sized meanings and the chosen rules here, for the page")
     a = ap.parse_args()
     t0 = time.time()
     root, out = Path(a.root), Path(a.out)
@@ -63,6 +66,22 @@ def main():
         def enc(T):
             V = np.stack([np.random.default_rng(int(hashlib.md5(t.encode()).hexdigest()[:8], 16)).standard_normal(384) for t in T]) if T else np.zeros((0, 384))
             return (V / np.linalg.norm(V, axis=1, keepdims=True)).astype(np.float32) if len(T) else V.astype(np.float32)
+    elif a.onnx:
+        import onnxruntime as ort
+        from tokenizers import Tokenizer
+        sess = ort.InferenceSession(str(Path(a.onnx) / "onnx" / "model_quantized.onnx"), providers=["CPUExecutionProvider"])
+        tk = Tokenizer.from_file(str(Path(a.onnx) / "tokenizer.json"))
+        tk.enable_truncation(64); tk.enable_padding(pad_id=1, pad_token="<pad>")
+
+        def enc(T):
+            outv = []
+            for i in range(0, len(T), 64):
+                e = tk.encode_batch(["query: " + x for x in T[i:i + 64]])
+                I = np.array([x.ids for x in e], dtype=np.int64); Mk = np.array([x.attention_mask for x in e], dtype=np.int64)
+                H = sess.run(None, {"input_ids": I, "attention_mask": Mk})[0]
+                v = (H * Mk[..., None]).sum(1) / Mk.sum(1, keepdims=True)
+                outv.append(v / np.linalg.norm(v, axis=1, keepdims=True))
+            return np.concatenate(outv).astype(np.float32) if outv else np.zeros((0, 384), np.float32)
     else:
         from sentence_transformers import SentenceTransformer
         model = SentenceTransformer(a.model, device="cpu")
@@ -152,7 +171,8 @@ def main():
         preds[name] = {str(r["n"]): sorted(p) for r, p in zip(draft, apply(Fd, rule))}
         print(name, json.dumps(report["results"][name]), flush=True)
 
-    for meaning in ("knn", "proto"):
+    chosen = {}
+    for meaning in ([a.only] if a.only else ["knn", "proto"]):
         Fv = features(vs + vc, meaning); gv = vg + vgc
         Ft, Fc, Fd = features(ts, meaning), features(tc, meaning), features([r["line"] for r in draft], meaning)
         print(f"{meaning}: features ready ({time.time() - t0:.0f} s)", flush=True)
@@ -164,10 +184,25 @@ def main():
                     best = (r["recall"], rule)
             if best:
                 score(f"together-{meaning}@{target}", best[1], Ft, Fc, Fd)
-        if meaning == "knn":
+                chosen[f"{meaning}@{target}"] = best[1]
+        if meaning == (a.only or "knn"):
             # each engine alone, through the same code, for a fair side-by-side
             score("strict alone (site)", (strict.cut, 0.0, 9, 9, 9), Ft, Fc, Fd)
             score("bold alone (site)", (9, 0.0, bold.cut, 0.0, 9), Ft, Fc, Fd)
+    if a.site_out:
+        so = Path(a.site_out); so.mkdir(parents=True, exist_ok=True)
+        q = np.clip(np.round(P * 127), -127, 127).astype(np.int8)
+        (so / "meanings.bin").write_bytes(q.tobytes())
+        keys = ["strict_a", "veto_v", "bold_b", "meaning_c", "meaning_alone_d"]
+        (so / "meanings.json").write_text(json.dumps({
+            "_": "Typical meanings of each skill (rows of meanings.bin: 384 signed bytes each, divide by 127) and the rules "
+                 "that combine them with the word readers. Built by tools/meaning_ensemble.py --onnx --site-out with the "
+                 "same small model the page runs; rules picked on validation employers (see meaning-site/report.json).",
+            "dim": int(P.shape[1]), "rows": int(len(P)), "k": 6, "p": 8.0, "prefix": "query: ", "max_tokens": 64,
+            "skill": [sorted(x)[0] if x else "" for x in PL],
+            "count": dict(zip(keys, chosen.get("proto@0.83", ()))), "confirm": dict(zip(keys, chosen.get("proto@0.7", ())))},
+            ensure_ascii=False), encoding="utf-8")
+        print(f"site files: {len(P)} meanings, rules {chosen}", flush=True)
     report["minutes"] = round((time.time() - t0) / 60, 1)
     (out / "report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     (out / "answer_key_predictions.json").write_text(json.dumps(preds, ensure_ascii=False), encoding="utf-8")
