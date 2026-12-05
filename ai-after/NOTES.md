@@ -217,3 +217,23 @@ score, stage, unknown, words.
   - Not worth 1 MB more on the phone, so the old one is kept.
 - **Lesson:** more examples no longer make this kind of model (word clues per skill) much better. On rare skills it learns the word, not its sense.
 - **Better use of the new labels:** Gemini's confirmed sentences show phrasings the dictionary misses. Those can become new dictionary words, each checked against all the labelled sentences before it is added.
+
+## Inference by meaning: two tests (Dec 5). Neither beats our word readers yet; site unchanged
+Same held-out employers, lines and yardsticks for all. Reports: meaning-engine/report.json and meaning-finetune/report.json.
+- **The yardstick is fuzzy.** Two Gemini runs agree on only ~65% of the skills they name (~56% beyond the dictionary). The "close" score, which also accepts a broad/specific family member, adds only 1–2 points for any engine.
+- **Plain e5 + nearest labelled meanings** (tools/meaning_engine.py):
+  - CV lines: 9.4% found at 84% right, or 21.7% at 67%.
+  - Phone-sized prototypes: 9.3% at 74%.
+  - It groups sentences by topic, not by skill.
+- **e5 fine-tuned on our labels** (sentence ↔ skill name, 90,000 pairs, 1 pass, 2 hours on GitHub; tools/meaning_finetune.py):
+  - Nearest labelled meanings: 11.3% found at 83%, or 24.5% at 70.5%.
+  - Matching by skill name alone fails: 1.6–4.8% found.
+- **Our word readers on the same lines:** strict 15.1% at 83%, bold 35.3% at 71%.
+- **Hand key:**
+  - Fine-tuned at 83% keeps 43 of 101 right finds and has 0 wrong (strict: 89 kept, 1 wrong).
+  - At 70% it keeps 64 right, with 1 wrong and 21 new finds.
+- **Where meaning is better:**
+  - It never fired on the held-out no-skill lines (dates, headings, employers). Strict fired on 2, bold on 11.
+  - Beyond the dictionary at 83%, it finds 202 right of 282 (strict: 194 of 254).
+- **Cost:** the model is ~118 MB (maybe ~30 MB compressed), plus its memory of labelled meanings. Heavy for phones.
+- The fine-tuned model is kept as a GitHub workflow artifact for 30 days.
