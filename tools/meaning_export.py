@@ -66,6 +66,11 @@ def main():
     T = corpus(root)
     print(f"corpus {len(T)} lines ({time.time() - t0:.0f} s)", flush=True)
 
+    # the full model's readings of a sample, taken BEFORE anything is cut (the check in step 3 compares with these)
+    sample = T[::max(1, len(T) // 4000)][:4000]
+    check = sample[:2000]
+    full = st.encode([PREFIX + t for t in check], batch_size=128, normalize_embeddings=True, convert_to_numpy=True)
+
     # ---------------------------------------------------------------- 1. which pieces our text uses
     used = set()
     for i in range(0, len(T), 5000):
@@ -99,7 +104,6 @@ def main():
 
     # check the cut into pieces is the same as the full model's (mapped), on lines it may not have seen
     small = Tokenizer.from_file(str(out / "tokenizer.json"))
-    sample = T[::max(1, len(T) // 4000)][:4000]
     same = 0
     for t in sample:
         o = tok(PREFIX + t)["input_ids"]
@@ -136,8 +140,6 @@ def main():
         v = (H * Mk[..., None]).sum(1) / Mk.sum(1, keepdims=True)
         return v / np.linalg.norm(v, axis=1, keepdims=True)
 
-    check = sample[:2000]
-    full = st.encode([PREFIX + t for t in check], batch_size=128, normalize_embeddings=True, convert_to_numpy=True)
     mine = np.concatenate([enc_small(check[i:i + 64]) for i in range(0, len(check), 64)])
     cos = (full * mine).sum(1)
     rep = {"built": time.strftime("%Y-%m-%d"), "pieces_kept": len(keep), "pieces_before": len(vocab),
