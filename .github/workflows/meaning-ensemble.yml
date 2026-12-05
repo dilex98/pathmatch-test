@@ -1,0 +1,52 @@
+name: Meaning engine + word readers, together
+
+# Dec 5 (Dilex: "can both work and be integrated?"): the word readers and the fine-tuned meaning model check each other
+# (tools/meaning_ensemble.py). Uses the model fine-tuned by the "Meaning engine, fine-tuned" run (its artifact).
+# Public posting sentences and the answer-key lines only; nothing is sent anywhere. Starts by hand.
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_run:
+        description: "run id of the fine-tuning run whose model to use"
+        default: "47545876244"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: meaning-ensemble
+  cancel-in-progress: false
+
+jobs:
+  together:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (CPU only)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install sentence-transformers==3.3.1 scikit-learn==1.5.2
+      - name: The fine-tuned meaning model
+        uses: actions/download-artifact@v4
+        with:
+          name: meaning-finetune-model
+          path: meaning-finetune/model
+          run-id: ${{ github.event.inputs.model_run }}
+          github-token: ${{ github.token }}
+      - name: Test them together
+        run: python3 tools/meaning_ensemble.py --model meaning-finetune/model --out meaning-ensemble
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add meaning-ensemble/report.json meaning-ensemble/answer_key_predictions.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Word readers + meaning model together: report and answer-key predictions"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 10; done
