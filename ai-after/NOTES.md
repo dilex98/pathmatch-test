@@ -193,3 +193,12 @@ score, stage, unknown, words.
 - Top-20 averages: CV1 50.4 → 50.6, CV2 45.7 → 45.8, CV3 same, CV4 50.4 → 49.9.
 - Top 10 by job title: CV1 and CV3 keep 9, CV2 keeps all 10 in a new order, CV4 keeps 8 (in: Freight & Logistics Planner, Inventory clerk).
 - Title suggestions appear for CV 4 only (from "Production Coordinator").
+
+## The AI finds too little: a targeted labelling round (Dec 4, improvement #2, in progress)
+- Demand vs examples: 1,708 skills are asked for by postings. Picked: 147 skills asked by 40+ postings that have fewer than 60 agreed Gemini labels (e.g. Dispatching: 186 postings, 14 labels). Left out:
+  - soft and general skills;
+  - languages and school subjects;
+  - 100 skills Gemini rarely confirms even when offered (under 3% of 40+ offers), e.g. Food safety and hospitality, Evaluating, Retail operations. These are over-triggered in postings and should be reviewed as wrong senses.
+- 10,071 unlabelled public posting sentences picked (tools/build_targets.cjs): half where the dictionary finds the skill, half where only our reader suspects it (that skill is added to Gemini's choices). At most 3 per employer per skill, interleaved.
+- Labelled daily in three independent votes (label.yml, labels-t1/2/3). Started Dec 5 00:49 UTC; about 3–5 days.
+- Then retrain with `train_reader.py --targeted`. These sentences train only, and only from training employers; validation and test stay the random 40,000, so before/after scores compare fairly.
