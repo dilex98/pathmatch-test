@@ -30,18 +30,25 @@ def load(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("reader")
+    ap.add_argument("reader", nargs="?", default="")
     ap.add_argument("--level", default="auto", help="auto = the strict reader's judged finds; confirm = the bold reader's")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--pred", help="instead of a reader: predictions per line from tools/meaning_engine.py "
+                                   "(answer_key_predictions.json) and the name of the version, e.g. file.json:proto@0.7")
     a = ap.parse_args()
-    read = load(a.reader)
+    if a.pred:
+        f, ver_name = a.pred.rsplit(":", 1)
+        P = json.load(open(f, encoding="utf-8"))[ver_name]
+        read = None
+    else:
+        read = load(a.reader)
     draft = json.load(open("answer_key/draft.json", encoding="utf-8"))
     ver = json.load(open("answer_key/verdicts.json", encoding="utf-8"))
     tags, missed = ver["tags"], ver["missed"]
     kept = lost = wrong_kept = wrong_gone = 0
     new, miss_found, miss_total = [], [], 0
     for r in draft:
-        now = read(r["line"])
+        now = set(P.get(str(r["n"]), [])) if a.pred else read(r["line"])
         judged = {s["n"]: tags.get(s["tag"]) for s in r["skills"] if (s["level"] == a.level or a.level == "any")}
         others = {s["n"] for s in r["skills"]}
         for n, v in judged.items():

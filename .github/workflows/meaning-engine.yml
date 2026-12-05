@@ -1,0 +1,52 @@
+name: Meaning engine (inference by meaning)
+
+# Dec 5: the inference engine by MEANING (multilingual-e5-small + nearest labelled meanings), tested against our word
+# readers on the same held-out employers. The model cannot be downloaded in the work environment, so it runs here, on
+# GitHub's free machines. Public posting sentences and the answer-key lines only; nothing is sent anywhere.
+# See tools/meaning_engine.py. Starts when that file or this one changes, or by hand.
+
+on:
+  push:
+    paths:
+      - "tools/meaning_engine.py"
+      - ".github/workflows/meaning-engine.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: meaning-engine
+  cancel-in-progress: false
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (CPU only)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install sentence-transformers==3.3.1 scikit-learn==1.5.2
+      # the meaning model's readings, shared with the meaning teacher's runs
+      - name: Readings (cached)
+        uses: actions/cache@v4
+        with:
+          path: e5_cache.npz
+          key: e5-${{ github.run_id }}
+          restore-keys: e5-
+      - name: Build and test the engine
+        run: python3 tools/meaning_engine.py --out meaning-engine
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add meaning-engine || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Meaning engine: report, answer-key predictions, prototypes"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 10; done
