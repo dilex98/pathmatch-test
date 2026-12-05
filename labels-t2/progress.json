@@ -1,0 +1,21 @@
+{
+ "sentences": 9450,
+ "requests": 474,
+ "tokens_in": 2052022,
+ "tokens_out": 891806,
+ "skills_kept": 17278,
+ "skills_dropped": 88,
+ "credentials": 331,
+ "education": 297,
+ "with_cv": 8934,
+ "empty": 680,
+ "dropped_why": {
+  "quote not in the sentence": 86,
+  "not a dictionary skill": 8
+ },
+ "last_run": {
+  "date": "2026-12-05 03:50",
+  "stopped": "time budget used: the next run carries on",
+  "minutes": 90.1
+ }
+}
