@@ -1,0 +1,52 @@
+name: Meaning engine, fine-tuned (inference by meaning)
+
+# Dec 5: the meaning model fine-tuned on our labels to learn what each SKILL means (tools/meaning_finetune.py), tested
+# against our word readers on the same held-out employers. The model cannot be downloaded in the work environment, so it runs here, on
+# GitHub's free machines. Public posting sentences and the answer-key lines only; nothing is sent anywhere.
+# See tools/meaning_engine.py. Starts when that file or this one changes, or by hand.
+
+on:
+  push:
+    paths:
+      - "tools/meaning_finetune.py"
+      - ".github/workflows/meaning-finetune.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: meaning-finetune
+  cancel-in-progress: false
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (CPU only)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install sentence-transformers==3.3.1 scikit-learn==1.5.2 datasets accelerate
+      - name: Build and test the engine
+        run: python3 tools/meaning_finetune.py --out meaning-finetune
+      - name: Keep the fine-tuned model (artifact, 30 days; too big to commit)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: meaning-finetune-model
+          path: meaning-finetune/model
+          retention-days: 30
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add meaning-finetune/report.json meaning-finetune/answer_key_predictions.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Meaning engine, fine-tuned: report and answer-key predictions"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 10; done
