@@ -113,7 +113,7 @@ def main():
     ids = torch.tensor([dummy.ids]); mask = torch.ones_like(ids)
     f32 = out / "onnx" / "model.onnx"
     torch.onnx.export(hf, (ids, mask), str(f32), input_names=["input_ids", "attention_mask"],
-                      output_names=["last_hidden_state"], opset_version=14,
+                      output_names=["last_hidden_state"], opset_version=14, dynamo=False,
                       dynamic_axes={"input_ids": {0: "b", 1: "s"}, "attention_mask": {0: "b", 1: "s"}, "last_hidden_state": {0: "b", 1: "s"}})
     from onnxruntime.quantization import quantize_dynamic, QuantType
     q8 = out / "onnx" / "model_quantized.onnx"

@@ -31,7 +31,7 @@ jobs:
       - name: Install (CPU only)
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install sentence-transformers==3.3.1 scikit-learn==1.5.2 onnx onnxruntime tokenizers
+          pip install sentence-transformers==3.3.1 scikit-learn==1.5.2 onnx onnxruntime tokenizers onnxscript
       - name: The fine-tuned meaning model
         uses: actions/download-artifact@v4
         with:
