@@ -202,3 +202,18 @@ score, stage, unknown, words.
 - 10,071 unlabelled public posting sentences picked (tools/build_targets.cjs): half where the dictionary finds the skill, half where only our reader suspects it (that skill is added to Gemini's choices). At most 3 per employer per skill, interleaved.
 - Labelled daily in three independent votes (label.yml, labels-t1/2/3). Started Dec 5 00:49 UTC; about 3–5 days.
 - Then retrain with `train_reader.py --targeted`. These sentences train only, and only from training employers; validation and test stay the random 40,000, so before/after scores compare fairly.
+
+### Result of the targeted round (Dec 5): not used; both old readers kept
+- Labelling finished in one day ($0). Vote 1: 10,071 sentences; vote 2: 10,068; vote 3: the 4,773 where they disagreed. 8,223 sentences got 2 agreeing votes.
+- Both readers were retrained with `--targeted`, using the same settings as before. Reports are in reader-targeted-trial/; the models are not committed.
+- **Strict** (counts on its own): 562 skills, up from 291.
+  - At the same precision on the held-out test, it finds only slightly more: CV lines 18.6% vs 17.1% found, at about 81%.
+  - On the hand-judged key it needs a lower cut-off to keep its right finds. There it has 93 right and 2 wrong ("parking meter mechanisms" read as Metrology), just under the 98% bar.
+  - Kept the old one: the strict reader counts without asking.
+- **Bold** (asks "please confirm"): 811 skills, up from 687.
+  - Held-out: CV lines found 36.2% vs 35.3%, precision 71.1% vs 71.4%, a near tie.
+  - On the hand key, its extra finds net about +6 right and +3 wrong: plumbing "fixtures" read as Jig and fixture design, FP&A as Personal financial planning, "marketplace trends" as Marketplace platforms.
+  - The 124 new skills alone are 54% right on held-out sentences.
+  - Not worth 1 MB more on the phone, so the old one is kept.
+- **Lesson:** more examples no longer make this kind of model (word clues per skill) much better. On rare skills it learns the word, not its sense.
+- **Better use of the new labels:** Gemini's confirmed sentences show phrasings the dictionary misses. Those can become new dictionary words, each checked against all the labelled sentences before it is added.
