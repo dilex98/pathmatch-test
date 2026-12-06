@@ -1,0 +1,148 @@
+{
+ "built": "2026-12-06",
+ "memory": 111491,
+ "prototypes": 5354,
+ "test": {
+  "sentences": 5207,
+  "cv_lines": 4792
+ },
+ "results": {
+  "together-proto@0.83": {
+   "rule": {
+    "strict_a": 0.6,
+    "veto_v": 0.1,
+    "bold_b": 0.9,
+    "meaning_c": 0.5,
+    "meaning_alone_d": 0.85
+   },
+   "sentences_exact": {
+    "right": 951,
+    "said": 1148,
+    "true": 5739,
+    "precision": 0.828,
+    "recall": 0.166
+   },
+   "sentences_close": {
+    "precision": 0.841,
+    "recall": 0.169,
+    "said": 1148
+   },
+   "cv_exact": {
+    "right": 1192,
+    "said": 1441,
+    "true": 5733,
+    "precision": 0.827,
+    "recall": 0.208
+   },
+   "cv_close": {
+    "precision": 0.84,
+    "recall": 0.212,
+    "said": 1441
+   },
+   "no_skill_lines_with_a_find": 1
+  },
+  "together-proto@0.7": {
+   "rule": {
+    "strict_a": 0.525,
+    "veto_v": 0.0,
+    "bold_b": 0.8,
+    "meaning_c": 0.05,
+    "meaning_alone_d": 0.6
+   },
+   "sentences_exact": {
+    "right": 2123,
+    "said": 3042,
+    "true": 5739,
+    "precision": 0.698,
+    "recall": 0.37
+   },
+   "sentences_close": {
+    "precision": 0.714,
+    "recall": 0.379,
+    "said": 3042
+   },
+   "cv_exact": {
+    "right": 2422,
+    "said": 3555,
+    "true": 5733,
+    "precision": 0.681,
+    "recall": 0.422
+   },
+   "cv_close": {
+    "precision": 0.702,
+    "recall": 0.434,
+    "said": 3555
+   },
+   "no_skill_lines_with_a_find": 6
+  },
+  "strict alone (site)": {
+   "rule": {
+    "strict_a": 0.525,
+    "veto_v": 0.0,
+    "bold_b": 9,
+    "meaning_c": 9,
+    "meaning_alone_d": 9
+   },
+   "sentences_exact": {
+    "right": 692,
+    "said": 832,
+    "true": 5739,
+    "precision": 0.832,
+    "recall": 0.121
+   },
+   "sentences_close": {
+    "precision": 0.845,
+    "recall": 0.124,
+    "said": 832
+   },
+   "cv_exact": {
+    "right": 865,
+    "said": 1037,
+    "true": 5733,
+    "precision": 0.834,
+    "recall": 0.151
+   },
+   "cv_close": {
+    "precision": 0.847,
+    "recall": 0.155,
+    "said": 1037
+   },
+   "no_skill_lines_with_a_find": 2
+  },
+  "bold alone (site)": {
+   "rule": {
+    "strict_a": 9,
+    "veto_v": 0.0,
+    "bold_b": 0.9,
+    "meaning_c": 0.0,
+    "meaning_alone_d": 9
+   },
+   "sentences_exact": {
+    "right": 1591,
+    "said": 2221,
+    "true": 5739,
+    "precision": 0.716,
+    "recall": 0.277
+   },
+   "sentences_close": {
+    "precision": 0.734,
+    "recall": 0.285,
+    "said": 2221
+   },
+   "cv_exact": {
+    "right": 2023,
+    "said": 2844,
+    "true": 5733,
+    "precision": 0.711,
+    "recall": 0.353
+   },
+   "cv_close": {
+    "precision": 0.729,
+    "recall": 0.362,
+    "said": 2844
+   },
+   "no_skill_lines_with_a_find": 11
+  }
+ },
+ "minutes": 31.7
+}

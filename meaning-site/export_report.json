@@ -1,0 +1,13 @@
+{
+ "built": "2026-12-05",
+ "pieces_kept": 41554,
+ "pieces_before": 250002,
+ "same_cut_into_pieces": "4000/4000",
+ "model_mb": 38.2,
+ "cosine_small_vs_full": {
+  "mean": 0.9666,
+  "min": 0.7119,
+  "p01": 0.8792
+ },
+ "minutes": 1.6
+}
