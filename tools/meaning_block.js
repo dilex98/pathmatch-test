@@ -112,3 +112,26 @@ function meanStatus() {
   if (MEAN.state === "failed") return `<p class="note" id="meanstatus">The meaning model could not run in this browser; the word reader works alone.</p>`;
   return "";
 }
+
+/* ---- postings read by words AND meaning (Dec 5, "do 1") ----
+   Every posting sentence was read on GitHub by the same small model and combined with the word readers by the
+   counting rule (tools/meaning_postings.py). meaning/posting_reads.json lists the sentences whose result differs from
+   the strict word reader alone (skills added, or a word find vetoed), by fingerprint. The stored posting keywords
+   (tools/ai_postings.cjs) and this reader use that same list, so a posting's score and its table agree. A sentence
+   not on the list (or a posting we never read) is read by the strict word reader, as before. */
+let POST_READS = null;
+function meanFnv(s, h) { for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+function meanHash(s) { const t = String(s).replace(/\s+/g, " ").trim(); return meanFnv(t, 2166136261) + "." + meanFnv(t, 2166136261 ^ 0x5bd1e995); }
+function postRead(s) {
+  const o = POST_READS && POST_READS[meanHash(s)];
+  return o !== undefined ? o : AI.strict.read(s).map((x) => x.n);
+}
+async function loadPostReads() {
+  try {
+    const r = await fetch(new URL(MEAN_DIR + "posting_reads.json", location.href).href);
+    if (!r.ok) return;
+    POST_READS = (await r.json()).reads || null;
+    if (typeof JOBS !== "undefined") JOBS.forEach((j) => { delete j._map; });
+    if (CV && typeof applyExtras === "function") applyExtras();
+  } catch (e) { POST_READS = null; }
+}

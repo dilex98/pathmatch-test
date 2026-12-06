@@ -280,3 +280,27 @@ tools/meaning_ensemble.py; report in meaning-ensemble/report.json. Rules were pi
   - Top 10 kept: 9, 10, 10, 9.
 - **Tests:** tests/meaning_page.test.js (14). On a page without the model it fails at once. All 19 suites pass.
 - **Still to do:** postings are still read by the word readers only (the meaning model would have to read 200,000 posting sentences, in Node or on GitHub); a better 8-bit conversion (per-channel) could bring the small model closer to the full one.
+
+## Dec 5 (evening): gentler compression (#2) and postings read by meaning too (#1)
+- **#2, the 8-bit storage** (tools/meaning_export.py now tries four ways and keeps the one closest to the full model).
+  - Similarity to the full model, on average / weakest 1% of lines:
+
+    | Storage | Average | Weakest 1% |
+    |---|---|---|
+    | Per-tensor u8 (before) | 0.967 | 0.874 |
+    | Per-channel u8 (chosen, 38.4 MB) | 0.980 | 0.885 |
+    | Per-channel s8 | 0.980 | 0.896 |
+
+  - Held-out results stay about the same: counting, CV lines 20.8% found at 82.5% right; please confirm, 42.6% at 68.5%.
+  - Hand key (counting): 136 right / the same 2 wrong; 6 new finds, all right (MATLAB, Tendering, Credit analysis...).
+  - Browser vs Python: identical decisions on 187/200 lines (count) and 194/200 (confirm).
+  - New counting rule: strict ≥ 0.525 and meaning ≥ 0.2; or bold ≥ 0.9 and meaning ≥ 0.5; or meaning ≥ 0.85.
+- **#1, postings** (tools/posting_sentences.cjs, tools/meaning_postings.py, on GitHub in 69 min).
+  - The 316,999 different sentences the postings reader hands to the AI were read by the same small model and combined with the word readers by the counting rule.
+  - On held-out posting sentences: 16.8% found at 82.1% right (strict alone: 12.1% at 83.2%).
+  - 46,112 sentences differ from the word reader alone (37,961 skills added, 10,633 word finds vetoed). They are listed by fingerprint in meaning/posting_reads.json (1.7 MB). tools/ai_postings.cjs and the page's posting reader (postRead) use the same list, so a posting's score and its table agree; any other sentence is read by the strict word reader as before.
+  - Vetoes of a word the sentence literally contains change nothing: the dictionary finds those on its own. The vetoes that matter remove AI guesses, e.g. a degree line read as Accounting, or "Sales-driven mindset" read as Sales.
+  - All 16,693 postings with text re-read: 6,381 changed in the part the score counts; counted posting skills +3.8%.
+  - A random 30 of the added skills, judged by hand: 24 right (80%; the posting AI was ~83%). The wrong ones are things like onboarding clients read as Onboarding, a drug test as Quality control testing, and two from company descriptions, which the score does not count.
+- **Four sample CVs:** top-20 averages 51.4 / 45.9 / 38.6 / 49.6; top 10 kept 9, 10, 10, 8.
+- **Tests:** tests/meaning_postings.test.js (7: same fingerprint in page and Node; the list decides its sentences; stored = what the page reads, on 40 postings). posting_ai P8 now uses the same list. All 21 suites pass.

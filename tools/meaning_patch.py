@@ -28,6 +28,8 @@ def apply(site):
     shutil.copy(src / "onnx" / "model_quantized.onnx", m / "model" / "onnx" / "model_quantized.onnx")
     for f in ("meanings.json", "meanings.bin"):
         shutil.copy(src / f, m / f)
+    if (src / "posting_reads.json").exists():
+        shutil.copy(src / "posting_reads.json", m / "posting_reads.json")
     shutil.copytree(ROOT / "tools" / "vendor" / "meaning-lib", m / "lib", dirs_exist_ok=True)
 
     p = site / "index.html"
@@ -52,6 +54,8 @@ def apply(site):
          "      continue;\n"
          "    }\n"
          "    for(const s of AI.strict.read(line))"),
+        ('DICT.setReader(s=>AI.strict.read(s).map(x=>x.n));JOBS.forEach(j=>{delete j._map;});',
+         'DICT.setReader(postRead);JOBS.forEach(j=>{delete j._map;});loadPostReads();'),
         ("  let h=`<h3 style=\"margin:14px 0 4px\">Skills our AI found in your own words</h3>`;",
          "  let h=`<h3 style=\"margin:14px 0 4px\">Skills our AI found in your own words</h3>`+meanStatus();"),
         ("Read on your device by our own AI, trained on 20,000 job-posting sentences.",

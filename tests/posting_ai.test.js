@@ -16,7 +16,13 @@ const R = require(path.join(dir, "reader.js"));
 const dict = JSON.parse(fs.readFileSync(path.join(dir, "skills.json"), "utf8"));
 const eng = M.engine(dict);
 const strict = R.load(JSON.parse(fs.readFileSync(path.join(dir, "reader_strict.json"), "utf8")));
-eng.setReader((s) => strict.read(s).map((x) => x.n));
+/* Dec 5: where postings were read by words + meaning, the page (postRead) and tools/ai_postings.cjs use the same list
+   (meaning/posting_reads.json); this check does too, so "stored = what the page computes" still holds */
+const fnvH = (s, h) => { for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+const meanHash = (s) => { const x = String(s).replace(/\s+/g, " ").trim(); return fnvH(x, 2166136261) + "." + fnvH(x, 2166136261 ^ 0x5bd1e995); };
+const PRF = path.join(dir, "meaning", "posting_reads.json");
+const READS = fs.existsSync(PRF) ? JSON.parse(fs.readFileSync(PRF, "utf8")).reads : null;
+eng.setReader((s) => { const o = READS && READS[meanHash(s)]; return o !== undefined ? o : strict.read(s).map((x) => x.n); });
 
 let pass = 0, fail = 0;
 const ok = (what, cond, got) => { if (cond) { pass++; console.log("  ok   " + what); } else { fail++; console.log("  FAIL " + what + (got !== undefined ? "   got: " + JSON.stringify(got).slice(0, 500) : "")); } };
