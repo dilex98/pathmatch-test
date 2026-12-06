@@ -1,8 +1,10 @@
 name: Meaning model for the browser
 
-# Dec 5 (Dilex: "build it"): the fine-tuned meaning model made small for the browser (tools/meaning_export.py), then
+# Dec 5 (Dilex: "build it", then "do 1 and 2"): the fine-tuned meaning model made small for the browser, trying several
+# 8-bit storages and keeping the one closest to the full model (tools/meaning_export.py), then
 # the "together" rules re-picked and the typical meanings rebuilt WITH that small model (tools/meaning_ensemble.py
-# --onnx), so the page runs exactly what was tested. Writes meaning-site/. Public text only; nothing is sent anywhere.
+# --onnx), so the page runs exactly what was tested; then every posting sentence read by words and meaning
+# (tools/posting_sentences.cjs, tools/meaning_postings.py). Writes meaning-site/. Public text only; nothing is sent anywhere.
 
 on:
   workflow_dispatch:
@@ -28,6 +30,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - name: Install (CPU only)
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
@@ -43,6 +48,11 @@ jobs:
         run: python3 tools/meaning_export.py --model meaning-finetune/model --out meaning-site
       - name: Re-pick the rules and rebuild the meanings with the small model
         run: python3 tools/meaning_ensemble.py --onnx meaning-site --only proto --site-out meaning-site --out meaning-site
+      # Dec 5, "do 1": postings read by words AND meaning, with the same small model and the counting rule
+      - name: The sentences the postings reader hands to the AI
+        run: node tools/posting_sentences.cjs ai-after posting_sentences.jsonl
+      - name: Read them by meaning and combine (only the sentences whose result changes are kept)
+        run: python3 tools/meaning_postings.py posting_sentences.jsonl meaning-site
       - name: Save
         if: always()
         run: |

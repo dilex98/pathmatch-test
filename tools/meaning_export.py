@@ -119,33 +119,53 @@ def main():
     torch.onnx.export(hf, (ids, mask), str(f32), input_names=["input_ids", "attention_mask"],
                       output_names=["last_hidden_state"], opset_version=14, dynamo=False,
                       dynamic_axes={"input_ids": {0: "b", 1: "s"}, "attention_mask": {0: "b", 1: "s"}, "last_hidden_state": {0: "b", 1: "s"}})
+    # several ways to store it in 8 bits (Dec 5, "do 2"); each is checked against the full model below, the closest kept
     from onnxruntime.quantization import quantize_dynamic, QuantType
-    q8 = out / "onnx" / "model_quantized.onnx"
-    quantize_dynamic(str(f32), str(q8), weight_type=QuantType.QUInt8, op_types_to_quantize=["MatMul", "Gather", "Gemm"])
+    variants = {
+        "u8-per-tensor": dict(weight_type=QuantType.QUInt8, per_channel=False, op_types_to_quantize=["MatMul", "Gather", "Gemm"]),
+        "s8-per-channel": dict(weight_type=QuantType.QInt8, per_channel=True, op_types_to_quantize=["MatMul", "Gather", "Gemm"]),
+        "s8-per-channel-reduced": dict(weight_type=QuantType.QInt8, per_channel=True, reduce_range=True, op_types_to_quantize=["MatMul", "Gather", "Gemm"]),
+        "u8-per-channel": dict(weight_type=QuantType.QUInt8, per_channel=True, op_types_to_quantize=["MatMul", "Gather", "Gemm"]),
+    }
+    for name, kw in variants.items():
+        try:
+            quantize_dynamic(str(f32), str(out / "onnx" / f"v_{name}.onnx"), **kw)
+        except Exception as ex:  # noqa: BLE001
+            print(f"variant {name} failed: {ex}", flush=True)
     f32.unlink()
     for x in (out / "onnx").glob("*.data"):
         x.unlink()
-    size = q8.stat().st_size
-    print(f"model_quantized.onnx {size / 1e6:.1f} MB ({time.time() - t0:.0f} s)", flush=True)
-
+    q8 = out / "onnx" / "model_quantized.onnx"
     # ---------------------------------------------------------------- 3. does it read like the full model?
     import onnxruntime as ort
-    sess = ort.InferenceSession(str(q8), providers=["CPUExecutionProvider"])
     small.enable_truncation(64); small.enable_padding(pad_id=1, pad_token="<pad>")
 
-    def enc_small(texts):
-        e = small.encode_batch([PREFIX + t for t in texts])
-        I = np.array([x.ids for x in e], dtype=np.int64); Mk = np.array([x.attention_mask for x in e], dtype=np.int64)
-        H = sess.run(None, {"input_ids": I, "attention_mask": Mk})[0]
-        v = (H * Mk[..., None]).sum(1) / Mk.sum(1, keepdims=True)
-        return v / np.linalg.norm(v, axis=1, keepdims=True)
+    def reader(path):
+        sess = ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
 
-    mine = np.concatenate([enc_small(check[i:i + 64]) for i in range(0, len(check), 64)])
-    cos = (full * mine).sum(1)
+        def enc_small(texts):
+            e = small.encode_batch([PREFIX + t for t in texts])
+            I = np.array([x.ids for x in e], dtype=np.int64); Mk = np.array([x.attention_mask for x in e], dtype=np.int64)
+            H = sess.run(None, {"input_ids": I, "attention_mask": Mk})[0]
+            v = (H * Mk[..., None]).sum(1) / Mk.sum(1, keepdims=True)
+            return v / np.linalg.norm(v, axis=1, keepdims=True)
+        return enc_small
+
+    tried = {}
+    for f in sorted((out / "onnx").glob("v_*.onnx")):
+        enc_small = reader(f)
+        mine = np.concatenate([enc_small(check[i:i + 64]) for i in range(0, len(check), 64)])
+        cos = (full * mine).sum(1)
+        tried[f.stem[2:]] = {"mb": round(f.stat().st_size / 1e6, 1), "mean": round(float(cos.mean()), 4),
+                             "p01": round(float(np.percentile(cos, 1)), 4), "min": round(float(cos.min()), 4)}
+        print(f.stem, json.dumps(tried[f.stem[2:]]), flush=True)
+    best = max((k for k in tried if tried[k]["mb"] <= 45), key=lambda k: (tried[k]["mean"], tried[k]["p01"]))
+    (out / "onnx" / f"v_{best}.onnx").rename(q8)
+    for f in (out / "onnx").glob("v_*.onnx"):
+        f.unlink()
     rep = {"built": time.strftime("%Y-%m-%d"), "pieces_kept": len(keep), "pieces_before": len(vocab),
-           "same_cut_into_pieces": f"{same}/{len(sample)}", "model_mb": round(size / 1e6, 1),
-           "cosine_small_vs_full": {"mean": round(float(cos.mean()), 4), "min": round(float(cos.min()), 4),
-                                    "p01": round(float(np.percentile(cos, 1)), 4)},
+           "same_cut_into_pieces": f"{same}/{len(sample)}", "variants": tried, "chosen": best,
+           "model_mb": tried[best]["mb"], "cosine_small_vs_full": tried[best],
            "minutes": round((time.time() - t0) / 60, 1)}
     (out / "export_report.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
     print(json.dumps(rep), flush=True)
