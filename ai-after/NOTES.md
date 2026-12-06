@@ -251,3 +251,32 @@ tools/meaning_ensemble.py; report in meaning-ensemble/report.json. Rules were pi
 - **Cost to bring it to the site:**
   - The fine-tuned e5 model is ~118 MB in 8-bit as is. Keeping only the word pieces our English/French text uses should bring it to ~35 MB.
   - Typical meanings take ~2 MB. It would run with transformers.js in the browser, loaded on demand.
+
+## The meaning model is in the test copy (Dec 5, "build it")
+- **What runs:** the e5 model fine-tuned on our labels, made small by tools/meaning_export.py.
+  - Word pieces 250,002 → 41,554 (all our English/French text, plus every single character); the same cut into pieces on 4,000/4,000 lines.
+  - ONNX, 8 bits: 38 MB.
+  - Its readings are close to the full model's (cosine 0.967 on average), so the typical meanings (5,354) and the rules were re-picked WITH the small model (tools/meaning_ensemble.py --onnx).
+- **Held-out test with the small model:**
+  - Counting: CV lines 20.8% found at 82.7% right (strict alone: 15.1% at 83.4%).
+  - Please confirm: 42.2% at 68.1% (bold alone: 35.3% at 71.1%).
+- **Hand key (counting):** 135 right finds kept (strict alone: 108), the same 2 wrong, and 3 new finds, all right: Salesforce configuration → CRM tools, AI agent engineering → AI agents, administrative policies → Administrative procedures.
+- **Rules (meaning/meanings.json):**
+  - Count: strict ≥ 0.6 and meaning ≥ 0.1; or bold ≥ 0.9 and meaning ≥ 0.5; or meaning ≥ 0.85.
+  - Confirm: the looser rule picked the same way.
+- **The page** (tools/meaning_block.js, tools/meaning_patch.py):
+  - The model loads only when a CV is read, from this site only (transformers.js web build and the onnxruntime-web wasm build are vendored in tools/vendor/meaning-lib).
+  - The word reader shows results at once; when the meaning model has read the CV's sentences, the page reads the CV again with both.
+  - If the model cannot run, the word reader works alone as before.
+  - The AI box says which: "Read twice: by words and by meaning" / loading / works alone.
+- **Browser vs Python** on the 200 hand-checked lines: identical decisions on 190 lines (count) and 192 (confirm); 140 finds each, 135 shared. The differences are borderline skills (8-bit arithmetic differs a little between engines).
+- **Speed** (this machine; the processor slowed 4×/6× to stand in for a phone):
+  - Model start: 5 s / 19 s / 27 s.
+  - Reading 30 CV sentences: 1.8 s / 4.8 s / 8.6 s.
+  - First visit downloads about 52 MB; the browser keeps it.
+- **Four sample CVs**, private:
+  - CV 4: 5 more counted skills from its own sentences, all checked against their sentence (Shipping and receiving, Materials management, Records management, Phone handling, Project communication); one weaker find dropped (Project reporting).
+  - CV 1: +1 (Blueprint and code reading). CV 2: −1 (Technical writing). CV 3 unchanged.
+  - Top 10 kept: 9, 10, 10, 9.
+- **Tests:** tests/meaning_page.test.js (14). On a page without the model it fails at once. All 19 suites pass.
+- **Still to do:** postings are still read by the word readers only (the meaning model would have to read 200,000 posting sentences, in Node or on GitHub); a better 8-bit conversion (per-channel) could bring the small model closer to the full one.
