@@ -9,49 +9,49 @@
  "results": {
   "together-proto@0.83": {
    "rule": {
-    "strict_a": 0.6,
-    "veto_v": 0.1,
+    "strict_a": 0.525,
+    "veto_v": 0.2,
     "bold_b": 0.9,
     "meaning_c": 0.5,
     "meaning_alone_d": 0.85
    },
    "sentences_exact": {
-    "right": 951,
-    "said": 1148,
+    "right": 965,
+    "said": 1176,
     "true": 5739,
-    "precision": 0.828,
-    "recall": 0.166
+    "precision": 0.821,
+    "recall": 0.168
    },
    "sentences_close": {
-    "precision": 0.841,
-    "recall": 0.169,
-    "said": 1148
+    "precision": 0.831,
+    "recall": 0.171,
+    "said": 1176
    },
    "cv_exact": {
-    "right": 1192,
-    "said": 1441,
+    "right": 1191,
+    "said": 1443,
     "true": 5733,
-    "precision": 0.827,
+    "precision": 0.825,
     "recall": 0.208
    },
    "cv_close": {
-    "precision": 0.84,
-    "recall": 0.212,
-    "said": 1441
+    "precision": 0.839,
+    "recall": 0.213,
+    "said": 1443
    },
    "no_skill_lines_with_a_find": 1
   },
   "together-proto@0.7": {
    "rule": {
-    "strict_a": 0.525,
+    "strict_a": 0.6,
     "veto_v": 0.0,
     "bold_b": 0.8,
     "meaning_c": 0.05,
     "meaning_alone_d": 0.6
    },
    "sentences_exact": {
-    "right": 2123,
-    "said": 3042,
+    "right": 2124,
+    "said": 3045,
     "true": 5739,
     "precision": 0.698,
     "recall": 0.37
@@ -59,21 +59,21 @@
    "sentences_close": {
     "precision": 0.714,
     "recall": 0.379,
-    "said": 3042
+    "said": 3045
    },
    "cv_exact": {
-    "right": 2422,
-    "said": 3555,
+    "right": 2444,
+    "said": 3566,
     "true": 5733,
-    "precision": 0.681,
-    "recall": 0.422
+    "precision": 0.685,
+    "recall": 0.426
    },
    "cv_close": {
-    "precision": 0.702,
-    "recall": 0.434,
-    "said": 3555
+    "precision": 0.704,
+    "recall": 0.436,
+    "said": 3566
    },
-   "no_skill_lines_with_a_find": 6
+   "no_skill_lines_with_a_find": 7
   },
   "strict alone (site)": {
    "rule": {
@@ -144,5 +144,5 @@
    "no_skill_lines_with_a_find": 11
   }
  },
- "minutes": 31.7
+ "minutes": 26.1
 }

@@ -1,13 +1,41 @@
 {
- "built": "2026-12-05",
+ "built": "2026-12-06",
  "pieces_kept": 41554,
  "pieces_before": 250002,
  "same_cut_into_pieces": "4000/4000",
- "model_mb": 38.2,
- "cosine_small_vs_full": {
-  "mean": 0.9666,
-  "min": 0.7119,
-  "p01": 0.8792
+ "variants": {
+  "s8-per-channel-reduced": {
+   "mb": 38.4,
+   "mean": 0.9786,
+   "p01": 0.8817,
+   "min": 0.7609
+  },
+  "s8-per-channel": {
+   "mb": 38.4,
+   "mean": 0.98,
+   "p01": 0.8955,
+   "min": 0.7825
+  },
+  "u8-per-channel": {
+   "mb": 38.4,
+   "mean": 0.9802,
+   "p01": 0.8851,
+   "min": 0.7743
+  },
+  "u8-per-tensor": {
+   "mb": 38.2,
+   "mean": 0.967,
+   "p01": 0.8739,
+   "min": 0.7809
+  }
  },
- "minutes": 1.6
+ "chosen": "u8-per-channel",
+ "model_mb": 38.4,
+ "cosine_small_vs_full": {
+  "mb": 38.4,
+  "mean": 0.9802,
+  "p01": 0.8851,
+  "min": 0.7743
+ },
+ "minutes": 1.9
 }

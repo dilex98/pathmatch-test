@@ -1,0 +1,211 @@
+{
+ "sentences": 316999,
+ "changed": 46112,
+ "skills_added": 37961,
+ "finds_vetoed": 10633,
+ "most_added": [
+  [
+   "Infrastructure",
+   519
+  ],
+  [
+   "Problem-solving methodologies",
+   374
+  ],
+  [
+   "Benchmark and best practices",
+   360
+  ],
+  [
+   "Work organization",
+   282
+  ],
+  [
+   "Configuration management",
+   274
+  ],
+  [
+   "Process improvement",
+   267
+  ],
+  [
+   "Cross-functional work",
+   265
+  ],
+  [
+   "Onboarding",
+   262
+  ],
+  [
+   "Health and safety",
+   260
+  ],
+  [
+   "CRM tools",
+   256
+  ],
+  [
+   "SAP",
+   249
+  ],
+  [
+   "AI agents",
+   248
+  ],
+  [
+   "Demand forecasting",
+   245
+  ],
+  [
+   "IT vendor management",
+   235
+  ],
+  [
+   "Monitoring and observability",
+   232
+  ],
+  [
+   "Cleaning and sanitation",
+   227
+  ],
+  [
+   "Privacy and data protection",
+   224
+  ],
+  [
+   "Marketing",
+   220
+  ],
+  [
+   "Change management",
+   219
+  ],
+  [
+   "Pipeline operations",
+   215
+  ],
+  [
+   "Meets deadlines",
+   214
+  ],
+  [
+   "Prototyping",
+   213
+  ],
+  [
+   "Sales negotiation and closing",
+   213
+  ],
+  [
+   "Multidisciplinary project teams",
+   202
+  ],
+  [
+   "ERP",
+   202
+  ]
+ ],
+ "most_vetoed": [
+  [
+   "Sales",
+   748
+  ],
+  [
+   "Compliance",
+   587
+  ],
+  [
+   "Testing and validation",
+   479
+  ],
+  [
+   "Budgeting",
+   433
+  ],
+  [
+   "Troubleshooting",
+   411
+  ],
+  [
+   "Automation",
+   352
+  ],
+  [
+   "Accounting",
+   339
+  ],
+  [
+   "Cybersecurity",
+   319
+  ],
+  [
+   "Continuous improvement",
+   307
+  ],
+  [
+   "Marketing",
+   283
+  ],
+  [
+   "Risk management",
+   281
+  ],
+  [
+   "Procurement",
+   243
+  ],
+  [
+   "Team management",
+   214
+  ],
+  [
+   "Data analysis",
+   207
+  ],
+  [
+   "Python",
+   193
+  ],
+  [
+   "Infrastructure",
+   178
+  ],
+  [
+   "Microsoft Office",
+   149
+  ],
+  [
+   "Architecture",
+   149
+  ],
+  [
+   "Change management",
+   144
+  ],
+  [
+   "Health and safety",
+   131
+  ],
+  [
+   "DevOps and cloud",
+   126
+  ],
+  [
+   "Problem-solving methodologies",
+   124
+  ],
+  [
+   "Machine learning and AI",
+   121
+  ],
+  [
+   "Healthcare and clinical",
+   121
+  ],
+  [
+   "Software development",
+   120
+  ]
+ ],
+ "minutes": 68.9
+}
