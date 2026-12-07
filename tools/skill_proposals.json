@@ -1,0 +1,351 @@
+[
+ {
+  "phrase": "fuel consumption",
+  "postings": 92,
+  "trades": 18,
+  "seen_in": "Sales Development Representative",
+  "is_skill": true,
+  "name": "fuel consumption monitoring",
+  "aliases": [
+   "fuel usage",
+   "monitoring fuel consumption",
+   "fuel tracking"
+  ],
+  "category": "process",
+  "reason": "It represents a concrete competency in tracking and optimizing vehicle or equipment energy use.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "Account Manager",
+  "postings": 92,
+  "trades": 26,
+  "seen_in": "Channel Account Manager",
+  "is_skill": false,
+  "name": null,
+  "aliases": [],
+  "category": null,
+  "reason": "This is a job title rather than a specific verifiable skill.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "cold storage",
+  "postings": 92,
+  "trades": 18,
+  "seen_in": "driver, truck",
+  "is_skill": true,
+  "name": "cold storage management",
+  "aliases": [
+   "refrigerated storage",
+   "cold chain storage",
+   "refrigerated warehousing"
+  ],
+  "category": "process",
+  "reason": "It is a specialized work environment and handling process that can be tested.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "straight-body trucks weighing",
+  "postings": 91,
+  "trades": 17,
+  "seen_in": "driver, truck",
+  "is_skill": true,
+  "name": "operate straight-body truck",
+  "aliases": [
+   "straight truck operation",
+   "driving straight trucks"
+  ],
+  "category": "machine",
+  "reason": "It refers to the specific physical capability and operational knowledge required to drive a certain class of vehicle.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "Obtain special permits",
+  "postings": 91,
+  "trades": 17,
+  "seen_in": "driver, truck",
+  "is_skill": true,
+  "name": "obtain special permits",
+  "aliases": [
+   "securing permits",
+   "permit acquisition",
+   "oversized load permits"
+  ],
+  "category": "process",
+  "reason": "This is a regulatory administrative process a worker must know how to execute.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "Record cargo information",
+  "postings": 91,
+  "trades": 17,
+  "seen_in": "driver, truck",
+  "is_skill": true,
+  "name": "record cargo information",
+  "aliases": [
+   "log cargo data",
+   "freight documentation",
+   "cargo logging"
+  ],
+  "category": "process",
+  "reason": "It is a standard administrative task and documentation skill performed on the job.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "emergency roadside repairs",
+  "postings": 91,
+  "trades": 17,
+  "seen_in": "driver, truck",
+  "is_skill": true,
+  "name": "emergency roadside repairs",
+  "aliases": [
+   "roadside troubleshooting",
+   "vehicle roadside maintenance",
+   "emergency truck repair"
+  ],
+  "category": "process",
+  "reason": "It is a practical mechanical skill required for fixing equipment failures in the field.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "transport hazardous products",
+  "postings": 91,
+  "trades": 17,
+  "seen_in": "driver, truck",
+  "is_skill": true,
+  "name": "transport hazardous materials",
+  "aliases": [
+   "dangerous goods transport",
+   "hauling hazardous products",
+   "TDG transport"
+  ],
+  "category": "regulation",
+  "reason": "It involves specialized regulatory knowledge and handling procedures for dangerous goods.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "Plan trip",
+  "postings": 91,
+  "trades": 17,
+  "seen_in": "driver, truck",
+  "is_skill": true,
+  "name": "trip planning",
+  "aliases": [
+   "route planning",
+   "travel planning",
+   "logistic trip planning"
+  ],
+  "category": "process",
+  "reason": "It is a verifiable logistical skill involving routing and scheduling.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "turning signals",
+  "postings": 91,
+  "trades": 17,
+  "seen_in": "driver, truck",
+  "is_skill": true,
+  "name": "use turning signals",
+  "aliases": [
+   "signal operation",
+   "indicator usage"
+  ],
+  "category": "machine",
+  "reason": "It relates to the operational procedure of vehicle control mechanisms.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "secured properly",
+  "postings": 91,
+  "trades": 17,
+  "seen_in": "driver, truck",
+  "is_skill": true,
+  "name": "cargo securement",
+  "aliases": [
+   "secure cargo",
+   "tie-down procedures",
+   "load securement"
+  ],
+  "category": "process",
+  "reason": "It is a critical safety and operational procedure for tying down and securing loads.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "transport cargo",
+  "postings": 91,
+  "trades": 17,
+  "seen_in": "driver, truck",
+  "is_skill": true,
+  "name": "transport cargo",
+  "aliases": [
+   "haul freight",
+   "freight transportation",
+   "moving cargo"
+  ],
+  "category": "process",
+  "reason": "It describes the core physical work task of moving goods from place to place.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "distance travelled",
+  "postings": 91,
+  "trades": 17,
+  "seen_in": "driver, truck",
+  "is_skill": true,
+  "name": "track distance travelled",
+  "aliases": [
+   "mileage tracking",
+   "distance logging",
+   "odometer recording"
+  ],
+  "category": "process",
+  "reason": "It is a standard record-keeping task associated with transport and logistics work.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "Administer bills",
+  "postings": 91,
+  "trades": 17,
+  "seen_in": "driver, truck",
+  "is_skill": true,
+  "name": "administer billing",
+  "aliases": [
+   "process invoices",
+   "handling bills",
+   "billing administration"
+  ],
+  "category": "process",
+  "reason": "It is an administrative task involving financial paperwork that can be tested.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "log books",
+  "postings": 91,
+  "trades": 17,
+  "seen_in": "driver, truck",
+  "is_skill": true,
+  "name": "maintain log books",
+  "aliases": [
+   "driver logs",
+   "hours of service logs",
+   "record-keeping logs"
+  ],
+  "category": "process",
+  "reason": "It is a required compliance and record-keeping competency in commercial transport.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "board computers",
+  "postings": 91,
+  "trades": 17,
+  "seen_in": "driver, truck",
+  "is_skill": true,
+  "name": "operate board computers",
+  "aliases": [
+   "use on-board computers",
+   "fleet management computers",
+   "cab computers"
+  ],
+  "category": "tool",
+  "reason": "It involves the technical skill of using specific onboard hardware and software systems.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "long-combination vehicle",
+  "postings": 90,
+  "trades": 16,
+  "seen_in": "driver, truck",
+  "is_skill": true,
+  "name": "operate long-combination vehicle",
+  "aliases": [
+   "LCV driving",
+   "long combination vehicle operation"
+  ],
+  "category": "machine",
+  "reason": "It is a specialized heavy vehicle operation skill requiring specific certification.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "plan menus",
+  "postings": 90,
+  "trades": 18,
+  "seen_in": "cook",
+  "is_skill": true,
+  "name": "plan menus",
+  "aliases": [
+   "menu development",
+   "menu planning",
+   "designing menus"
+  ],
+  "category": "process",
+  "reason": "It is a direct culinary skill involving recipe selection and nutritional balancing.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "unique path",
+  "postings": 89,
+  "trades": 21,
+  "seen_in": "Bartender - LOCAL Public Eatery, Penticton",
+  "is_skill": false,
+  "name": null,
+  "aliases": [],
+  "category": null,
+  "reason": "This is marketing or corporate culture language, not a verifiable skill.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ },
+ {
+  "phrase": "determine size",
+  "postings": 89,
+  "trades": 18,
+  "seen_in": "cook",
+  "is_skill": true,
+  "name": "sizing and portioning",
+  "aliases": [
+   "portion control",
+   "determining portion size",
+   "measuring portions"
+  ],
+  "category": "process",
+  "reason": "It is a practical culinary and preparation skill used in food service.",
+  "model": "gemini-flash-lite-latest",
+  "drafted_on": "2026-12-07",
+  "approved": null
+ }
+]
