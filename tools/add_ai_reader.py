@@ -118,6 +118,9 @@ function xWho(h,n){
     # the meaning model, working together with the word readers (tools/meaning_patch.py; needs meaning-site/)
     import meaning_patch
     meaning_patch.apply(site)
+    # field of study in the education part, and the 60/30/10 weights (then run tools/study_build.cjs on the folder)
+    import study_patch
+    study_patch.apply(site)
     print("AI reader added to", site)
 
 

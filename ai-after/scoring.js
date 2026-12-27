@@ -1,6 +1,6 @@
 /* scoring.js - the 0-100 match score, in one place so the page and the tests use the same rules.
  *
- *   score = Skills (0-70) + Education (0-20) + Credentials (0-10)
+ *   score = Skills (0-60) + Education (0-30) + Credentials (0-10)      (weights: tools/weights_ahp.py)
  *
  * What counts is what the person can do, what they studied and what they are certified for. The job
  * title gives no points: it only says which field a posting belongs to. The level gives no points
@@ -23,8 +23,10 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  const CAP = { skills: 70, education: 20, credentials: 10 };
-  /* a posting whose skills are covered this far earns the full 70 (full coverage is not realistic) */
+  const CAP = { skills: 60, education: 30, credentials: 10 };
+  /* how much of the education part each result of the field-of-study check earns (tools/study_patch.py says why) */
+  const FIELD = { match: 1, any: 1, related: 0.8, unknown: 0.8, other: 0.4 };
+  /* a posting whose skills are covered this far earns the full skills points (full coverage is not realistic) */
   /* Set from the real spread, not from optimism: across 75,810 postings the best match any of the
      four test CVs had covered 32 to 46 per cent of what a posting asks for, and the median was 4 to
      6 per cent. At 75 per cent the top of the scale could never be reached by anyone, so a good
@@ -103,22 +105,20 @@
   }
 
   /* Education, 0 to 6: none, high school, college/CEGEP/trade, bachelor, master, doctorate.
-     Same level or higher in a related field is full marks. The same level in another field still
-     shows the person can study at that level, so it keeps most of the points. One level short keeps
-     half. Two levels short is a real gap. A degree in progress counts: the person will have it. */
-  /* A posting that states a degree is scored out of 90 and one that does not out of 70. A person who
-     holds the degree therefore scores a little higher on the posting that asks for it - about 13
+     The level first: the same or higher keeps everything, one level short half, two short nothing.
+     Then the field: the same field, or a posting that names none, keeps it all; a neighbouring field, or one
+     we could not read, 80%; another field 40%. A degree in progress counts: the person will have it. */
+  /* A posting that states a degree is scored out of 90 and one that does not out of 60. A person who
+     holds the degree therefore scores a little higher on the posting that asks for it - a few
      points - for the same skills. That was looked at closely and kept: meeting a stated requirement
      is really meeting one more of the posting's requirements, so the share is right. Handing the
-     same 20 points to everyone instead was tried and dropped: it lifted a posting covered 20 per
+     same points to everyone instead was tried and dropped: it lifted a posting covered 20 per
      cent from 24 to 43, which is the inflation I-09 was about. */
-  function education(asked, have, related) {
+  function education(asked, have, field) {
     if (!asked) return { pts: 0, asked: false };
     const gap = (have || 0) - asked;
-    let share;
-    if (gap >= 0) share = related === false ? 0.7 : 1;
-    else if (gap === -1) share = related === false ? 0.35 : 0.5;
-    else share = 0;
+    const f = FIELD[field] != null ? FIELD[field] : FIELD.unknown;
+    const share = gap >= 0 ? f : gap === -1 ? f / 2 : 0;
     return { pts: Math.round(CAP.education * share), asked: true, gap, share };
   }
 
@@ -138,7 +138,7 @@
   function compute(rows, parts) {
     parts = parts || {};
     const s = skills(rows || []);
-    const e = education(parts.eduAsked, parts.eduHave, parts.eduRelated);
+    const e = education(parts.eduAsked, parts.eduHave, parts.eduField);
     const c = credentials(rows || []);
     const available = CAP.skills + (e.asked ? CAP.education : 0) + (c.asked ? CAP.credentials : 0);
     const earned = s.pts + e.pts + c.pts;
@@ -152,5 +152,5 @@
     };
   }
 
-  return { CAP, SKILL_FULL, PRIOR, weight, looseTerm, counts, skills, education, credentials, compute };
+  return { CAP, FIELD, SKILL_FULL, PRIOR, weight, looseTerm, counts, skills, education, credentials, compute };
 });

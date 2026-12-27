@@ -687,6 +687,8 @@ body.cmpon{padding-bottom:84px}
 
 <script src="jobmeta.js"></script>
 <script src="scoring.js"></script>
+<script src="study.js"></script>
+<script src="study_noc.js"></script>
 <script src="matcher.js"></script>
 <script src="reader.js"></script>
 <script src="implied.js"></script>
@@ -1896,7 +1898,7 @@ function mapData(j){
   const tl=j.title.length;
   const rows=Object.keys(job).filter(n=>!job[n].ai||(job[n].first>=tl&&["Required","Task","Preferred"].includes(DICT.tagOf(job[n],secs)))).map(n=>{
     const e=job[n];
-    return {n,e,kind:"skill",counted:!/\b(degrees|diplomas)\b/i.test(n)/* I-24: a degree entry is scored under Education */&&(e.first<tl||DICT.tagOf(e,secs)!=="About")/* posting_noise.py: the score leaves the company part out */,st:cvf[n]?"M":links[n]?"R":"G",tag:e.first<tl?"Title":DICT.tagOf(e,secs),links:links[n]||[]};
+    return {n,e,kind:"skill",counted:!/\b(degrees|diplomas)\b/i.test(n)/* I-24: a degree entry is scored under Education */&&(e.first<tl||DICT.tagOf(e,secs)!=="About")/* posting_noise.py: the score leaves the company part out */,st:cvf[n]?(cvf[n].half?"R":"M"):links[n]?"R":"G",half:!!(cvf[n]&&cvf[n].half),tag:e.first<tl?"Title":DICT.tagOf(e,secs),links:links[n]||[]};
   });
   const tf=DICT.terms(text),th=DICT.matchTerms(tf,cvIx());
   Object.keys(tf).forEach(k=>{
@@ -2135,6 +2137,7 @@ function mapPanel(j){
         if(x.kind==="skill"){const c=cv[l.cv];return `≈ <b>${esc(l.cv)}</b> (${l.label}, ½): ${esc(l.why)}${c?`<br>${snip(CV.raw,c.spans[0],40)}`:""}`;}
         return `≈ <b>${esc(l.cv)}</b> (${l.label}, ½): ${esc(l.why)}<br>${snip(CV.raw,x.hit.spans[0],40)}`;
       }).join("<br>");
+      if(x.half){const c=cv[x.n];onCv=`<i>${esc(xWho(c,x.n))}: not written on your CV as a skill, so it counts half.</i><br>${snip(CV.raw,c.spans[0])}`;}
       res='<span class="pill w" title="Counts half. Never a match.">Close</span>';
     }else{onCv="Not written on your CV.";res='<span class="pill b" title="Not written on your CV.">Gap</span>';}
     return `<tr class="r-${x.st} k-${x.kind}"><td class="sn">${esc(x.n)}</td><td>${kindOf(x)}</td><td>${esc(x.tag||"—")}</td><td class="q">${inPost}</td><td class="q">${onCv}${claimHintHtml(m,x)}</td><td>${res}${claimCell(j,x)}</td></tr>`;
@@ -2268,6 +2271,7 @@ function cvEduInfo(){
   if(!CV)return {level:0,fields:[]};
   if(EDU_CACHE&&EDU_CACHE.cv===CV)return EDU_CACHE.v;
   const v=JobMeta.cvEdu(CV.raw||"");
+  v.subjects=Study.cvSubjects(JobMeta.cvEduText(CV.raw||""));
   EDU_CACHE={cv:CV,v:v};
   return v;
 }
@@ -2276,8 +2280,23 @@ function eduAskedOf(j){
   /* 0 means the education part is left out and the rest is scaled up to 100. A posting that says
      "no degree required" (1) is left out for the same reason: the employer does not care, so a
      degree must not earn 20 free points there. 5,958 Job Bank postings say exactly that. */
-  const e=(j.od&&j.od.e)||j.ea||(j.desc?JobMeta.eduAsked(j.title+"\n"+j.desc):0);
-  return e>1?e:0;
+  /* High school (2) is left out too: nearly everyone has it, so it handed the full education points to
+     every graduate on 10,038 Job Bank postings (cook, labourer) and pushed those jobs up. */
+  const e=eduRawOf(j);
+  return e>2?e:0;
+}
+function eduRawOf(j){return (j.od&&j.od.e)||j.ea||(j.desc?studyOf(j).level:0);}
+/* the fields of study a posting asks for: null = could not be read, [] = it asks for a level and names no field */
+function studyOf(j){
+  if(j._study)return j._study;
+  let v;
+  if(j.od){const c=j.noc&&STUDY_NOC[j.noc.c];v={level:j.od.e||0,subjects:c?c.split(","):null,src:"noc"};
+    /* the official text names no field (aircraft mechanic: "an apprenticeship"): use the job's own name */
+    if(!v.subjects){const t=Study.subjects(j.title+", "+((j.noc&&j.noc.en)||""));if(t.length){v.subjects=t;v.src="title";}}}
+  else if(j.ea&&!j.desc)v={level:j.ea,subjects:j.es||[],src:"text"};
+  else if(j.desc){v=Study.readPosting(j.title,j.desc);v.src="text";}
+  else v={level:0,subjects:null};
+  return j._study=v;
 }
 function scoreJob(j){
   const T=norm(j.title+" "+j.type);
@@ -2291,7 +2310,8 @@ function scoreJob(j){
      decides whether the posting belongs in the list at all, which is done where the list is built. */
   for(const x of rows){x.cred=JobMeta.isCredential(x.n);x.general=x.kind==="s"&&GENERAL.has(x.n);}
   const ed=cvEduInfo(),askEdu=eduAskedOf(j);
-  const parts={eduAsked:askEdu,eduHave:ed.level,eduRelated:JobMeta.eduRelated(fdOf(j).id,ed.fields)};
+  const parts={eduAsked:askEdu,eduHave:ed.level,field:askEdu?Study.compare(studyOf(j).subjects,ed.subjects):null};
+  parts.eduField=parts.field?parts.field.r:"unknown";
   const sc=Scoring.compute(rows,parts);
   if(past)flags.push(["b","Term is in the past ("+terms[0].label+")"]);
   else if(/management trainee|leadership program|programme de leadership|nouveaux|graduate program|diplome/.test(T)&&!intern)flags.push(["w","New-graduate programme: may exclude current students"]);
@@ -2387,21 +2407,30 @@ function tagsHtml(j,rel){
   const lv=lvOf(j),fd=fdOf(j),r=REL_PILL[rel];
   return `<div class="tags"><span class="pill lvl lv${lv.lvl}" title="${esc(lv.why||"")}">${esc(LV[lv.lvl].label)}</span>${r?pill(r[0],r[1]):""}${fieldPill(fd)}${j.type?pill("",j.type):""}</div>`;
 }
+/* the field-of-study line of the breakdown: what is asked, what the CV has, and what that earns */
+function fieldTxt(j,s){
+  const st=studyOf(j),f=s.parts.field||{r:"unknown"},L=a=>(a||[]).map(i=>Study.label(i)).join(", "),have=L(cvEduInfo().subjects);
+  const from=st.src==="noc"?"Usual field for this occupation, from the official NOC text":st.src==="title"?"Field, read from the job title":"Field asked";
+  if(f.r==="any")return "It names no field of study, so the level is enough.";
+  if(f.r==="unknown")return f.cv?`${from}: <b>${esc(L(st.subjects))}</b>. We could not read the field of your degree, so this counts 80%.`:"We could not read which field it wants, so this counts 80%.";
+  return `${from}: <b>${esc(L(st.subjects))}</b>. Your field: <b>${esc(have)}</b>. `+(f.r==="match"?"Same field: 100%.":f.r==="related"?"A neighbouring field: 80%.":"A different field: 40%.");
+}
 /* how the three parts of the score were counted */
 function breakdown(j,s){
   const pct=Math.round(s.cov*100),full=Math.round(Scoring.SKILL_FULL*100);
   const eduTxt=s.eduAsked
     ? `The posting asks for <b>${esc(EDU_ASKED[s.eduWanted]||"a degree")}</b>. Your CV shows <b>${esc(EDU_ASKED[s.eduHave]||"no degree we could read")}</b>.`
-      +(s.eduGap>=0?" Same level or higher.":s.eduGap===-1?" One level short.":" Two levels or more short.")
-      +" A degree in progress counts."
+      +(s.eduGap>=0?" Same level or higher.":s.eduGap===-1?" One level short: half.":" Two levels or more short: no points.")
+      +(s.eduGap>=-1?" "+fieldTxt(j,s):"")+" A degree in progress counts."
+    : eduRawOf(j)===2?"This posting asks for high school only. Nearly everyone has it, so it gives no points: this part is left out and the rest is scaled up to 100. Check it yourself if you did not finish high school."
     : "This posting names no degree, so this part is left out and the rest is scaled up to 100.";
   const credTxt=s.credAsked
     ? `The posting names ${s.credWant} certificate${s.credWant===1?"":"s"} or licence${s.credWant===1?"":"s"}; ${s.credGot} ${s.credGot===1?"is":"are"} on your CV.`
     : "This posting names no certificate, so this part is left out and the rest is scaled up to 100.";
   return `<table class="how"><tbody>
-    <tr><th>Skills ${s.skills}/70</th><td>${s.matched} Match and ${s.close} Close, out of the ${s.asked} keywords this posting asks for (${pct}% weighted coverage; ${full}% earns the full 70). A Close counts half. Words from the job title give no points. Few keywords means a cautious score. Confidence: ${s.conf}.</td></tr>
-    <tr><th>Education ${s.education}/20</th><td>${eduTxt}</td></tr>
-    <tr><th>Credentials ${s.credentials}/10</th><td>${credTxt}</td></tr>
+    <tr><th>Skills ${s.skills}/${Scoring.CAP.skills}</th><td>${s.matched} Match and ${s.close} Close, out of the ${s.asked} keywords this posting asks for (${pct}% weighted coverage; ${full}% earns the full ${Scoring.CAP.skills}). A Close counts half. Words from the job title give no points. Few keywords means a cautious score. Confidence: ${s.conf}.</td></tr>
+    <tr><th>Education ${s.education}/${Scoring.CAP.education}</th><td>${eduTxt}</td></tr>
+    <tr><th>Credentials ${s.credentials}/${Scoring.CAP.credentials}</th><td>${credTxt}</td></tr>
     <tr><th>Out of ${s.available}</th><td>The parts this posting actually asks for. The score shown is ${s.skills}+${s.education}+${s.credentials} = ${s.skills+s.education+s.credentials} of ${s.available}, written out of 100. Your career stage gives no points: it decides which postings are in the list at all.</td></tr></tbody></table>`;
 }
 /* The score drawn as it is counted: three parts on one 0 to 100 track. The pale band is the
@@ -2410,9 +2439,9 @@ function scoreMeter(s,slim){
   const t=s.total,lo=Math.max(0,t-5),hi=Math.min(100,t+5);
   const sh=v=>s.available?Math.round(100*v/s.available):0;
   const a=sh(s.skills),b=sh(s.education),c=sh(s.credentials);
-  const lab=`Score ${t} out of 100: skills ${s.skills} of 70, education ${s.education} of 20, credentials ${s.credentials} of 10, out of the ${s.available} points this posting asks for. Scores within 5 points of each other are ties.`;
+  const lab=`Score ${t} out of 100: skills ${s.skills} of ${Scoring.CAP.skills}, education ${s.education} of ${Scoring.CAP.education}, credentials ${s.credentials} of ${Scoring.CAP.credentials}, out of the ${s.available} points this posting asks for. Scores within 5 points of each other are ties.`;
   return `<div class="meter${slim?" slim":""}" role="img" aria-label="${lab}"><div class="mtrack" title="Marks at 45 and 60. The pale frame is plus or minus 5 points: scores inside it are ties."><span class="mtie" style="left:${lo}%;width:${hi-lo}%"></span><span class="mfill"><i class="mr" style="width:${a}%"></i><i class="ml" style="width:${b}%"></i><i class="mk" style="width:${c}%"></i></span><span class="mpin" style="left:${t}%"></span></div>${slim?"":`
-    <div class="mleg" aria-hidden="true"><span class="r"><b>${s.skills}</b>/70 Skills</span>${s.eduAsked?`<span class="l"><b>${s.education}</b>/20 Education</span>`:""}${s.credAsked?`<span class="k"><b>${s.credentials}</b>/10 Credentials</span>`:""}</div>`}</div>`;
+    <div class="mleg" aria-hidden="true"><span class="r"><b>${s.skills}</b>/${Scoring.CAP.skills} Skills</span>${s.eduAsked?`<span class="l"><b>${s.education}</b>/${Scoring.CAP.education} Education</span>`:""}${s.credAsked?`<span class="k"><b>${s.credentials}</b>/${Scoring.CAP.credentials} Credentials</span>`:""}</div>`}</div>`;
 }
 /* The licence question, on the card that raised it. The employer's own sentence is quoted, because
    our reading of a licence name is not good enough to decide for the person: a CV saying
@@ -2774,10 +2803,10 @@ function renderJobs(){
     v.innerHTML=`<div class="panel method"><h2>How the score works</h2><ul>
       <li><b>Your stage.</b> It is read from the CV. Dated jobs are added up (internships, co-ops, part-time and volunteer work count at 40%). A stated "N+ years of experience" or a director-level title can lift it. A degree and no dated full-time job reads as student or new graduate. If you tap a stop on the trail, your choice replaces the reading.</li>
       <li><b>The level of a posting</b> is read from its title first (intern, junior, senior, manager, director, vice-president and their French forms), then from the years of experience its text asks for.</li>
-      <li><b>Skills (0–70):</b> the skills the posting asks for, against your CV. A Match counts 1, a Close keyword ½. A dictionary skill counts fully, a phrase of several words a little less. A single word cut out of a sentence ("data", "records") is not a skill and is not counted. Covering 60% of them, weighted, earns the full 70. <b>Words from the job title give no points.</b></li>
-      <li><b>Education (0–20):</b> the degree the posting asks for against the degrees on your CV, on one scale: no degree, high school, college or trade, bachelor, master, doctorate. The same level or higher in a related field earns all 20; the same level in another field keeps most of it; one level short keeps half; two levels short earns none. A degree in progress counts.</li>
+      <li><b>Skills (0–60):</b> the skills the posting asks for, against your CV. A Match counts 1, a Close keyword ½. A dictionary skill counts fully, a phrase of several words a little less. A single word cut out of a sentence ("data", "records") is not a skill and is not counted. Covering 60% of them, weighted, earns the full 60. <b>Words from the job title give no points.</b></li>
+      <li><b>Education (0–30):</b> the degree the posting asks for against the degrees on your CV: first the level (college or trade, bachelor, master, doctorate), then the field of study. The same level or higher in the same field earns all 30, a neighbouring field 80% of it, another field 40%. One level short halves it; two levels short earns none. The field comes from the posting's own words, or for Job Bank postings from the official text for the occupation. A posting that asks only for high school gives no education points. A degree in progress counts.</li>
       <li><b>Credentials (0–10):</b> the certificates and licences the posting names, and how many are on your CV.</li>
-      <li><b>Out of what the posting asks.</b> A posting that names no degree is scored out of 80 and a posting that names neither degree nor certificate out of 70, then written out of 100. Nobody loses points for something the employer never asked for.</li>
+      <li><b>Out of what the posting asks.</b> A posting that names no degree is scored out of 70 and a posting that names neither degree nor certificate out of 60, then written out of 100. Nobody loses points for something the employer never asked for.</li>
       <li><b>Your career stage gives no points.</b> It decides which postings are in the list at all: the top 10 only holds jobs you can apply to and get now. Jobs one stage up are kept for the career path.</li>
       <li><b>Flags, not points:</b> language, work permit, security, degree level and term are shown beside the score so a hidden rule never silently lowers or raises a rank.</li>
       <li>This is a heuristic, not a real applicant tracking system. Differences of 5 points or less are ties. A level reading from a CV or a title can be wrong: that is why the filter can be changed, and why every score shows its reason.</li></ul></div>
@@ -3156,9 +3185,9 @@ function cmpHtml(){
   return `<p class="note" style="margin:8px 0">${lead}${weak?" A score read from a title or a short snippet is less reliable than one read from a full text.":""}</p>
   <table class="cmpt"><thead><tr><td></td>${rs.map(r=>`<th scope="col"><div>${esc(r.j.title)}</div><div class="note" style="font-weight:400">${esc(r.j.company)}</div></th>`).join("")}</tr></thead><tbody>
   ${row("Score out of 100",r=>`<span class="big ${scCls(r.s.total)}">${r.s.total}</span>${scoreMeter(r.s,true)}`,r=>r.s.total===best&&tops[0]-tops[1]>5)}
-  ${row("Skills (of 70)",r=>r.s.skills,r=>r.s.skills===mx("skills"))}
-  ${row("Education (of 20)",r=>r.s.eduAsked?r.s.education:"not asked",r=>r.s.education===mx("education"))}
-  ${row("Credentials (of 10)",r=>r.s.credAsked?r.s.credentials:"not asked",r=>r.s.credentials===mx("credentials"))}
+  ${row("Skills (of "+Scoring.CAP.skills+")",r=>r.s.skills,r=>r.s.skills===mx("skills"))}
+  ${row("Education (of "+Scoring.CAP.education+")",r=>r.s.eduAsked?r.s.education:"not asked",r=>r.s.education===mx("education"))}
+  ${row("Credentials (of "+Scoring.CAP.credentials+")",r=>r.s.credAsked?r.s.credentials:"not asked",r=>r.s.credentials===mx("credentials"))}
   ${row("Skills covered",r=>Math.round(r.s.cov*100)+"%")}
   ${row("Match · Close · Gap",r=>`${r.s.matched} · ${r.s.close} · ${Math.max(0,r.s.n-r.s.matched-r.s.close)}`)}
   ${row("Level",r=>esc(LV[lvOf(r.j).lvl].label))}
@@ -3188,7 +3217,7 @@ function csvCell(v){
   return /[",\n\r]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;
 }
 function csvOf(list){
-  const head=["Rank","Score","Skills (of 70)","Education (of 20)","Credentials (of 10)","Match","Close","Gap","Company","Role","Level","Field","Location","Province","Posted","Type","Board","Link","Flags"];
+  const head=["Rank","Score","Skills (of "+Scoring.CAP.skills+")","Education (of "+Scoring.CAP.education+")","Credentials (of "+Scoring.CAP.credentials+")","Match","Close","Gap","Company","Role","Level","Field","Location","Province","Posted","Type","Board","Link","Flags"];
   const rows=list.map((r,i)=>{
     const s=r.s,j=r.j;
     return [i+1,s?s.total:"",s?s.skills:"",s?s.education:"",s?s.credentials:"",s?s.matched:"",s?s.close:"",s?Math.max(0,s.n-s.matched-s.close):"",j.company,j.title,LV[lvOf(j).lvl].label,fdOf(j).label,j.loc,j.province||"",j.date,j.type||"",j.sources[0].src,j.sources[0].url||"",s?s.flags.map(f=>f[1]).join("; "):""];
@@ -3756,7 +3785,7 @@ async function loadServer(){
     for(const x of d.jobs){
       const k=norm(x.company)+"|"+norm(x.title)+(x.province?"|"+x.province:"");
       if(m.has(k))continue;
-      m.set(k,{company:x.company,title:x.title,loc:x.loc,date:x.date,type:x.type||"",sources:x.sources,desc:x.desc||"",id:x.id||"",dl:x.dl!=null?x.dl:(x.desc||"").length,ea:x.ea||0,mh:x.mh||null,lv:x.lv||null,lg:x.lg||null,df:x.df||null,province:x.province||"",kw:x.kw||null,kt:x.kt||0,
+      m.set(k,{company:x.company,title:x.title,loc:x.loc,date:x.date,type:x.type||"",sources:x.sources,desc:x.desc||"",id:x.id||"",dl:x.dl!=null?x.dl:(x.desc||"").length,ea:x.ea||0,es:x.es||null,mh:x.mh||null,lv:x.lv||null,lg:x.lg||null,df:x.df||null,province:x.province||"",kw:x.kw||null,kt:x.kt||0,
         ageH:x.postedAt?(Date.now()-Date.parse(x.postedAt))/36e5:x.ageH!=null?x.ageH+(Date.now()-at)/36e5:null,snap:!!d.mock,partial:!!x.partial,noc:x.noc||null,op:x.op||0});
     }
     const before=new Set(JOBS.map(jkey)),wasFresh=new Set(JOBS.filter(j=>j.fresh).map(jkey));

@@ -6,6 +6,8 @@ const DIR = process.argv[2] || "after-4";
 const S = require(path.join(__dirname, "..", DIR, "scoring.js"));
 const J = require(path.join(__dirname, "..", DIR, "jobmeta.js"));
 
+/* the weights changed on Dec 28 (60/30/10 in ai-after): the checks follow CAP, so older copies are still tested too */
+const C = S.CAP, F = !!S.FIELD, edu = (a, h, same) => (F ? { eduAsked: a, eduHave: h, eduField: same ? "match" : "other" } : { eduAsked: a, eduHave: h, eduRelated: same });
 let pass = 0, fail = 0;
 const ok = (what, cond, got) => {
   if (cond) { pass++; console.log("  ok   " + what); }
@@ -42,20 +44,20 @@ ok("a Close counts half a Match",
 
 console.log("\nout of what the posting asks for");
 const noAsk = S.compute(ten(5), {});
-ok("a posting naming no degree is scored out of 70", noAsk.available === 70, String(noAsk.available));
-const withEdu = S.compute(ten(5), { eduAsked: 4, eduHave: 4, eduRelated: true });
-ok("a posting naming a degree is scored out of 90", withEdu.available === 90, String(withEdu.available));
-ok("the right degree in the right field earns all 20", withEdu.education === 20, String(withEdu.education));
-ok("the right level in another field keeps most of it",
-   S.compute(ten(5), { eduAsked: 4, eduHave: 4, eduRelated: false }).education === 14);
+ok("a posting naming no degree is scored out of the skills part", noAsk.available === C.skills, String(noAsk.available));
+const withEdu = S.compute(ten(5), edu(4, 4, true));
+ok("a posting naming a degree is scored out of skills + education", withEdu.available === C.skills + C.education, String(withEdu.available));
+ok("the right degree in the right field earns the whole part", withEdu.education === C.education, String(withEdu.education));
+ok("the right level in another field keeps less",
+   S.compute(ten(5), edu(4, 4, false)).education === C.education * (F ? 0.4 : 0.7));
 ok("one level short keeps half",
-   S.compute(ten(5), { eduAsked: 4, eduHave: 3, eduRelated: true }).education === 10);
+   S.compute(ten(5), edu(4, 3, true)).education === C.education / 2);
 ok("two levels short earns none",
-   S.compute(ten(5), { eduAsked: 4, eduHave: 2, eduRelated: true }).education === 0);
+   S.compute(ten(5), edu(4, 2, true)).education === 0);
 ok("a higher degree than asked is not punished",
-   S.compute(ten(5), { eduAsked: 4, eduHave: 5, eduRelated: true }).education === 20);
+   S.compute(ten(5), edu(4, 5, true)).education === C.education);
 const cred = S.compute(ten(5).concat([row("PMP certification", "R", "G", { cred: true })]), {});
-ok("a posting naming a certificate is scored out of 80", cred.available === 80, String(cred.available));
+ok("a posting naming a certificate is scored out of skills + credentials", cred.available === C.skills + C.credentials, String(cred.available));
 ok("a certificate you do not have earns none of its 10", cred.credentials === 0);
 const credGot = S.compute(ten(5).concat([row("PMP certification", "R", "M", { cred: true })]), {});
 ok("a certificate you have earns all 10", credGot.credentials === 10);

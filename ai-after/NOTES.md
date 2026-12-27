@@ -343,7 +343,7 @@ tools/meaning_ensemble.py; report in meaning-ensemble/report.json. Rules were pi
 - **Real iPhone (Safari, iOS 18.7):** postings load, the top 10 shows, "Read twice: by words and by meaning".
 - **Seen in this check, for later:** CV 1's top 10 is mostly Job Bank occupation profiles with "Employer not named", with near-duplicates (automation technician twice; aircraft maintenance technician and aircraft mechanic). Some title suggestions are off for the person (CV 4, a production coordinator: "Construction and estimating").
 
-## Score weights: a literature-derived AHP (Dec 28, corrected) - NOT applied to the score yet
+## Score weights: a literature-derived AHP (Dec 28, corrected) - applied in ai-after, see the next section
 - **Why:** Prof. Ali asked for 70/20/10 to be justified by people who hire. No panel yet, so tools/weights_ahp.py builds the comparisons from published employer studies. No figure is an expert's answer given to us, and it must not be presented as an expert survey.
 - **Result:** Skills / Education / Credentials = 61 / 31 / 8 -> proposed 60 / 30 / 10. With every source: 53 / 37 / 11 (nearest 55 / 35 / 10). Report both.
 - **What the second check corrected:** the first result (51/37/12, rounded 50/35/15) counted studies of YEARS of relevant experience (SHRM and EU experiments, one AHP) as skills, against the tool's own rule; our score gives no points for years. Two sources were added (WEF 2025, a Turkish AHP with 4 raters). The correction was made after seeing the first result.
@@ -352,3 +352,13 @@ tools/meaning_ensemble.py; report in meaning-ensemble/report.json. Rules were pi
 - **Effect on the four CVs, 60/30/10** (private copy): top 10 kept 7, 9, 8, 8; averages 51.4/45.9/38.6/49.6 -> 58.1/50.2/47.0/52.7. The rise is education points, not better matches.
 - **Reach:** 16,155 of 80,291 postings (20%) ask for a degree. Elsewhere the education part is left out.
 - **Before applying it:** the education part checks degree level and a broad field only; the field of study should be compared more precisely.
+
+## Education: the field of study, and 60/30/10 applied (Dec 28, test copy only)
+- **An old problem had come back.** The degree and the mandatory licences a career-page posting asks for (ea, mh) were lost when jobs.json was refreshed: education was scored for 0 of 21,736 career-page postings. The live site has the same gap (0 of 13,526 on Dec 27). Back now: 6,038 ask for college or more, 885 name a mandatory licence. tests/study.test.js part D fails if it is lost again. **After every refresh of jobs.json run `node tools/study_build.cjs <site>`; the live collector needs this step in the PR.**
+- **The old level reader** took the French word "des" for a high-school diploma, "Dec 21" for a DEC, "master data" and "MD" for a master's. tools/study.js reads only sentences that name a degree, and leaves out wishes ("preferred"). Reading 60 random postings by hand: 3 or 4 wrong, corrected since. Not an independent check.
+- **Field of study.** 42 subjects (EN/FR), written by us. Posting side: its own words (4,854 postings), or the official NOC text for Job Bank occupations (183 of 203), or the job title. CV side: degree lines only. Same field, or none named, 100%; neighbour or unreadable 80%; other 40%; one level short halves it. Shares from the EU employer experiment (field 25.8 vs level 19.3; match 64.1, related 43.0, unrelated 6.2). Which fields are neighbours is our judgement.
+- **High school only** (10,038 Job Bank postings) gives no education points: it handed every graduate full marks for jobs like cook or labourer.
+- **Table and score agree** on a skill that only comes from a degree or a job title: Close, not Match (I-16 again).
+- **Four CVs, old copy -> now:** top 10 kept 5, 8, 1, 6; named employers 2/9/1/7 -> 5/10/8/9; averages 51.4/45.9/38.6/49.6 -> 51.5/48.4/45.7/61.9. Weights alone (70/20/10 -> 60/30/10, same reader): 9, 9, 7, 10 kept. So the reader changed the lists, not the weights.
+- **Weak point:** for a CV with few skills (CV 3), education gives most of the points.
+- **Not proven better yet:** a blind rating by people decides that.
