@@ -304,3 +304,9 @@ tools/meaning_ensemble.py; report in meaning-ensemble/report.json. Rules were pi
   - A random 30 of the added skills, judged by hand: 24 right (80%; the posting AI was ~83%). The wrong ones are things like onboarding clients read as Onboarding, a drug test as Quality control testing, and two from company descriptions, which the score does not count.
 - **Four sample CVs:** top-20 averages 51.4 / 45.9 / 38.6 / 49.6; top 10 kept 9, 10, 10, 8.
 - **Tests:** tests/meaning_postings.test.js (7: same fingerprint in page and Node; the list decides its sentences; stored = what the page reads, on 40 postings). posting_ai P8 now uses the same list. All 21 suites pass.
+
+## Answering keeps your place (Dec 27)
+- Dilex: "when I click that I have some of it, it takes me to the top of the list; I want to continue where I left off".
+- **Cause:** each answer (Gap → Close/Match, Close → Match, Undo, Remove) rebuilds the posting's keyword table, and its scroll box (.mapscroll) started again at the top.
+- **Fix (tools/claims_block.js, refreshKeepPlace):** before the rebuild, remember how far each scroll box in the card was scrolled and where the answered row sat on the screen; put both back after.
+- **Check:** claims C8, at computer and phone size. The old page fails it (table back to scroll 0); the new one keeps the row within 4 px. All 59 claims checks pass.

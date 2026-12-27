@@ -1626,8 +1626,29 @@ document.addEventListener("click",e=>{
   }
   updateClaimBar();
   const j=JOBS.find(x=>jkey(x)===b.dataset.pk);
-  if(j)refreshSlot(j);
+  if(j)refreshKeepPlace(j,n,b);
 });
+/* Dilex, Dec 27: "when I click that I have some of it, it takes me to the top of the list; I want to continue where
+   I left off". Answering rebuilds the posting's table, and its scroll box (.mapscroll) started again at the top.
+   So: remember how far every scroll box in the card was scrolled and where the answered keyword's row sat on the
+   screen, rebuild, then put both back, so the row stays under the finger and the next keyword is right below it. */
+function refreshKeepPlace(j,n,btn){
+  const card=btn.closest("details.job")||cardEl(jkey(j));
+  if(!card){refreshSlot(j);return;}
+  const boxes=sel=>[...card.querySelectorAll(".mapscroll,.hl,.kw")];
+  const was=boxes().map(x=>x.scrollTop);
+  const row=btn.closest("tr")||btn.closest(".claimbox,.claimed")||btn;
+  const y=row.getBoundingClientRect().top;
+  refreshSlot(j);
+  boxes().forEach((x,i)=>{if(was[i]!==undefined)x.scrollTop=was[i];});
+  const again=[...card.querySelectorAll("[data-cn]")].find(x=>x.dataset.cn===n);
+  const row2=again&&(again.closest("tr")||again.closest(".claimbox,.claimed")||again);
+  if(!row2)return;
+  const d=row2.getBoundingClientRect().top-y;
+  if(Math.abs(d)<1)return;
+  const box=row2.closest(".mapscroll");
+  if(box)box.scrollTop+=d;else window.scrollBy(0,d);
+}
 
 function cvHash(t){let h=2166136261;const s=String(t).replace(/\s+/g," ").trim();for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
 function dropOtherTicks(h){const n=XTRA.length;XTRA=XTRA.filter(x=>x.k!=="conf"||(h&&x.cv===h));if(XTRA.length!==n)saveExtras();}

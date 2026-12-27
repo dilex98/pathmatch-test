@@ -110,6 +110,54 @@ const ok = (what, cond, got) => { if (cond) { pass++; console.log("  ok   " + wh
       ok("a Close offers Match only", !pick.close || JSON.stringify(offers.close) === '["M"]', offers);
       ok("a Match offers nothing", offers.match && offers.match.length === 0, offers);
 
+      console.log("C8. Answering keeps your place in the table (Dec 27)");
+      /* the real card of that posting, opened as the applicant would; a small box, so its table has to scroll here
+         (real tables on long postings do) */
+      await page.addStyleTag({ content: ".mapscroll{max-height:160px !important}" });
+      const opened = await page.evaluate(async (k) => {
+        showPage("matches");
+        await new Promise((r) => setTimeout(r, 300));
+        const d = cardEl(k);
+        if (!d) return false;
+        d.open = true; d.dispatchEvent(new Event("toggle"));
+        const j = JOBS.find((x) => jkey(x) === k);
+        if (needsText(j)) await ensureText(j);
+        refreshSlot(j);
+        return !!d.querySelector(".mapscroll");
+      }, pick.k);
+      await page.waitForTimeout(500);
+      const deep = !opened ? null : await page.evaluate((k) => {
+        const card = cardEl(k), box = card.querySelector(".mapscroll");
+        const rows = [...box.querySelectorAll("tr")].filter((tr) => tr.querySelector('[data-claim="R"],[data-claim="M"]'));
+        const tr = rows[Math.floor(rows.length * 0.7)] || rows[rows.length - 1];
+        if (!tr) return null;
+        card.scrollIntoView({ block: "start" });
+        box.scrollTop = tr.offsetTop - box.clientHeight / 2;
+        const b = tr.querySelector('[data-claim="R"]') || tr.querySelector('[data-claim="M"]');
+        b.setAttribute("data-test-pick", "1");
+        return { n: b.dataset.cn, scroll: box.scrollTop, y: tr.getBoundingClientRect().top, rows: rows.length };
+      }, pick.k);
+      const where = (n) => page.evaluate(([k, n]) => {
+        const card = cardEl(k), box = card && card.querySelector(".mapscroll");
+        const b = box && [...box.querySelectorAll("[data-cn]")].find((x) => x.dataset.cn === n);
+        return b ? { top: box.scrollTop, y: b.closest("tr").getBoundingClientRect().top } : null;
+      }, [pick.k, n]);
+      ok("the posting card opens with a scrolling keyword table", !!deep && deep.scroll > 20, deep);
+      if (deep && deep.scroll > 20) {
+        /* a tap where the button already is (Playwright's own click would scroll the page to it first) */
+        const before = await where(deep.n);
+        await page.evaluate(() => document.querySelector('[data-test-pick="1"]').click());
+        await page.waitForTimeout(300);
+        const p1 = await where(deep.n);
+        deep.y = before.y;
+        ok("answering does not send the table back to the top", p1 && p1.top > 20, [deep, p1]);
+        ok("the answered keyword stays where it was on the screen (within 4 px)", p1 && Math.abs(p1.y - deep.y) <= 4, [deep.y, p1]);
+        await page.evaluate(([k, n]) => { const b = [...cardEl(k).querySelectorAll('[data-claim="undo"]')].find((x) => x.dataset.cn === n); if (b) b.click(); }, [pick.k, deep.n]);
+        await page.waitForTimeout(300);
+        const p2 = await where(deep.n);
+        ok("Undo keeps the place too", p2 && Math.abs(p2.y - deep.y) <= 4, [deep.y, p2]);
+      }
+      await page.evaluate((k) => { const d = cardEl(k); if (d) d.open = false; showPage("details"); }, pick.k);
       console.log("C2. Nothing changes until the applicant recalculates; the page asks");
       await page.locator(`#t-map tr:has(.sn:text-is("${pick.gap.replace(/"/g, '\\"')}")) [data-claim="M"]`).first().click();
       let st = await page.evaluate((k) => ({ total: RES.find((r) => jkey(r.j) === k).s.total, bar: !document.getElementById("claimbar").hidden, text: document.getElementById("claimbar").innerText,
