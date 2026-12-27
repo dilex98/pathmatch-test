@@ -1354,15 +1354,57 @@ function meanLoad() {
   });
   return MEAN.ready;
 }
-/* each file counts towards "MB received" (transformers.js reports its downloads) */
-const meanProgress = (p) => {
-  if (!p || !p.file) return;
+/* Dec 27: on an iPhone the model step failed with "TypeError: Load failed": Safari's word for a download that broke
+   off. So the two big files (the model, 38 MB, and the engine, 11 MB) are fetched here, in 4 MB pieces, each piece
+   tried up to 5 times, and kept on the phone afterwards (Cache API; if the phone refuses to keep them, they are simply
+   downloaded again next time). The engine is the same onnxruntime-web, so the readings are the same. */
+const MEAN_PIECE = 4 * 1024 * 1024;
+const meanSleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function meanCount(name, got, total) {
   MEAN.files = MEAN.files || {};
-  if (p.total) MEAN.files[p.file] = [p.loaded || 0, p.total];
-  else if (p.status === "done" && MEAN.files[p.file]) MEAN.files[p.file][0] = MEAN.files[p.file][1];
+  MEAN.files[name] = [got, total];
   const v = Object.values(MEAN.files);
   MEAN.got = v.reduce((a, x) => a + x[0], 0); MEAN.total = v.reduce((a, x) => a + x[1], 0);
-};
+}
+async function meanFetchTry(url, opts, tries = 5) {
+  for (let k = 0; ; k++) {
+    try { const r = await fetch(url, opts); if (r.ok || r.status === 206) return r; throw new Error("HTTP " + r.status); }
+    catch (e) { if (k >= tries - 1) throw e; await meanSleep(800 * (k + 1)); }
+  }
+}
+async function meanGet(url, name) {
+  let cache = null;
+  try { cache = await caches.open("pathmatch-meaning-v1"); const hit = await cache.match(url); if (hit) { const b = await hit.arrayBuffer(); meanCount(name, b.byteLength, b.byteLength); return b; } } catch (_) { cache = null; }
+  let buf;
+  const first = await meanFetchTry(url, { headers: { Range: `bytes=0-${MEAN_PIECE - 1}` } });
+  const cr = first.headers.get("Content-Range");
+  const total = cr ? Number(cr.split("/")[1]) : 0;
+  if (first.status === 206 && total) {
+    const out = new Uint8Array(total);
+    const head = new Uint8Array(await first.arrayBuffer());
+    out.set(head, 0);
+    let at = head.length;
+    meanCount(name, at, total);
+    while (at < total) {
+      const end = Math.min(at + MEAN_PIECE, total) - 1;
+      let piece = null;
+      for (let k = 0; k < 5 && !piece; k++) {
+        try {
+          const r = await meanFetchTry(url, { headers: { Range: `bytes=${at}-${end}` } }, 1);
+          const b = new Uint8Array(await r.arrayBuffer());
+          if (r.status === 206 && b.length === end - at + 1) piece = b; else throw new Error("short piece");
+        } catch (e) { if (k === 4) throw e; await meanSleep(1000 * (k + 1)); }
+      }
+      out.set(piece, at); at += piece.length; meanCount(name, at, total);
+    }
+    buf = out.buffer;
+  } else {
+    /* the server sent the whole file at once (no pieces) */
+    buf = await first.arrayBuffer(); meanCount(name, buf.byteLength, buf.byteLength);
+  }
+  if (cache) try { await cache.put(url, new Response(buf, { headers: { "Content-Type": "application/octet-stream" } })); } catch (_) {}
+  return buf;
+}
 function meanLoadSteps() {
   return (async () => {
     try {
@@ -1377,9 +1419,16 @@ function meanLoadSteps() {
       T.env.backends.onnx.wasm.wasmPaths = base + "lib/";
       T.env.backends.onnx.wasm.numThreads = 1;
       MEAN.step = "the word cutter";
-      MEAN.tok = await T.AutoTokenizer.from_pretrained("model", { progress_callback: meanProgress });
+      MEAN.tok = await T.AutoTokenizer.from_pretrained("model");
       MEAN.step = "the model";
-      MEAN.model = await T.AutoModel.from_pretrained("model", { dtype: "q8", progress_callback: meanProgress });
+      const model = await meanGet(base + "model/onnx/model_quantized.onnx", "model");
+      MEAN.step = "the AI engine";
+      const wasm = await meanGet(base + "lib/ort-wasm-simd-threaded.wasm", "engine");
+      const ort = await import(base + "lib/ort.wasm.min.mjs");
+      ort.env.wasm.wasmBinary = wasm; ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = base + "lib/";
+      MEAN.step = "starting the model";
+      MEAN.ort = ort;
+      MEAN.session = await ort.InferenceSession.create(new Uint8Array(model), { executionProviders: ["wasm"] });
       const q = new Int8Array(bin); const P = new Float32Array(q.length);
       for (let i = 0; i < q.length; i++) P[i] = q[i] / 127;
       MEAN.step = "a first test sentence";
@@ -1398,7 +1447,9 @@ async function meanEmbed(lines) {
   for (let i = 0; i < lines.length; i += 8) {
     const part = lines.slice(i, i + 8).map((t) => c.prefix + t);
     const inp = MEAN.tok(part, { padding: true, truncation: true, max_length: c.max_tokens });
-    const o = await MEAN.model(inp);
+    const ort = MEAN.ort;
+    const o = await MEAN.session.run({ input_ids: new ort.Tensor("int64", inp.input_ids.data, inp.input_ids.dims),
+                                       attention_mask: new ort.Tensor("int64", inp.attention_mask.data, inp.attention_mask.dims) });
     const H = o.last_hidden_state, [b, s, d] = H.dims, X = H.data, M = inp.attention_mask.data;
     for (let r = 0; r < b; r++) {
       const v = new Float32Array(d); let n = 0;
