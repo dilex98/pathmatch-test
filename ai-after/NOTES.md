@@ -342,3 +342,11 @@ tools/meaning_ensemble.py; report in meaning-ensemble/report.json. Rules were pi
   - Note: two different files are named "Sample CV 1"; the Dec 5 numbers come from 8c1bfe73 (the other gives 54.1).
 - **Real iPhone (Safari, iOS 18.7):** postings load, the top 10 shows, "Read twice: by words and by meaning".
 - **Seen in this check, for later:** CV 1's top 10 is mostly Job Bank occupation profiles with "Employer not named", with near-duplicates (automation technician twice; aircraft maintenance technician and aircraft mechanic). Some title suggestions are off for the person (CV 4, a production coordinator: "Construction and estimating").
+
+## Score weights: a literature-derived AHP (Dec 28) - NOT applied to the score yet
+- **Why:** Prof. Ali asked for 70/20/10 to be justified by people who hire. No panel yet, so tools/weights_ahp.py builds the comparisons from published employer studies. No figure is an expert's answer given to us, and it must not be presented as an expert survey.
+- **Result:** Skills / Education / Credentials = 51 / 37 / 12, CR 0.001 (the aggregate is consistent; the sources themselves disagree: S:E runs from 0.44 to 4.0). Rounded: 50 / 35 / 15.
+- **Checks:** log least squares, equal weights, Saaty rounding, leave-one-out, other mappings: skills 46-57, education 30-41, credentials 11-15. By study type it moves more (choice experiments only: 38/48/14; surveys only: 51/25/24). Bootstrap 95%: S 39-63, E 23-51, C 6-22; skills reached 70 in 0 of 10,000 resamples.
+- **Main judgement call:** relevant experience is counted under Skills.
+- **Effect on the four CVs with 50/35/15** (private copy): top 10 kept 8, 7, 9, 5; averages 51.4/45.9/38.6/49.6 -> 62.7/55.6/53.3/56.4. CV 4 loses supply-chain jobs for quality-control ones; CV 2 loses co-ops.
+- **Before applying it:** the education part checks degree level and a broad field only; the studies' education weight is largely about the field of study matching the job.
