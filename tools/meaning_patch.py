@@ -79,7 +79,23 @@ def apply(site):
          '      :LOAD_STEP==="read"\n'
          '      ?"The postings could not be read on this device ("+why+"). It may be short of memory: close other tabs and reload. If it happens again, please send us a screenshot of this message."\n'
          '      :"The postings were downloaded but could not be prepared on this device ("+why+"). Please send us a screenshot of this message.";'),
-        ("let SERVER_AT=null;\nasync function loadServer(){", "let SERVER_AT=null,LOAD_STEP=\"\";\nasync function loadServer(){"),
+        # Dec 27: with no postings loaded, the top 10 said "None of the 0 postings fits all of your choices", which
+        # hides the real reason. It now shows the loading state or the error, with a reload button.
+        ('  if(!t.out.length){\n    $("tlead").textContent=`None of the ${nf(JOBS.length)} postings fits all of your choices.`;',
+         '  if(!JOBS.some(j=>!j.mine)){\n'
+         '    const why=($("liveNote")||{}).textContent||"";\n'
+         '    const failed=/could not|could not be/i.test(why);\n'
+         '    $("tlead").textContent=failed?"The postings did not load, so there is no top 10 yet.":"Loading the postings\u2026";\n'
+         '    v.innerHTML=`<div class="empty">${esc(failed?why:"The list of postings is still loading. On a phone this can take up to a minute.")}${failed?`<br><button class="btn" style="margin-top:10px" onclick="location.reload()">Reload the page</button>`:""}</div>`;\n'
+         '    $("tactions").hidden=true;$("tgaps").hidden=true;$("tmarket").hidden=true;\n'
+         '    return;\n'
+         '  }\n'
+         '  if(!t.out.length){\n    $("tlead").textContent=`None of the ${nf(JOBS.length)} postings fits all of your choices.`;'),
+        ('    $("herostat").textContent="The postings could not be loaded.";\n  }',
+         '    $("herostat").textContent="The postings could not be loaded.";\n    if(typeof renderMatches==="function")try{renderMatches();}catch(_){}\n  }'),
+        ("let SERVER_AT=null;\nasync function loadServer(){", "let SERVER_AT=null,LOAD_STEP=\"\",LIST_READY=false;\nasync function loadServer(){"),
+        ("    heroStat();fillDetails();paintProfile();\n    run();\n  }catch(e){",
+         "    heroStat();fillDetails();paintProfile();\n    run();\n    LIST_READY=true;   /* meaning_block.js waits for this before loading the meaning model */\n  }catch(e){"),
         ("  let h=`<h3 style=\"margin:14px 0 4px\">Skills our AI found in your own words</h3>`;",
          "  let h=`<h3 style=\"margin:14px 0 4px\">Skills our AI found in your own words</h3>`+meanStatus();"),
         ("Read on your device by our own AI, trained on 20,000 job-posting sentences.",

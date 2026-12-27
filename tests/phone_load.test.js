@@ -12,7 +12,7 @@ const dir = path.join(__dirname, "..", process.argv[2] || "ai-after");
 const PORT = 8000 + (process.pid % 900);
 let pass = 0, fail = 0;
 const ok = (w, c, g) => { if (c) { pass++; console.log("  ok   " + w); } else { fail++; console.log("  FAIL " + w + (g !== undefined ? "   got: " + JSON.stringify(g).slice(0, 400) : "")); } };
-const CV = "Sam Placeholder\nsam@example.com\n\nEXPERIENCE\nWarehouse Associate    March 2022 - Present\n• Received and checked incoming deliveries against the paperwork.\n";
+const CV = "Sam Placeholder\nsam@example.com\n\nEXPERIENCE\nWarehouse Associate    March 2022 - Present\n• Received and checked incoming deliveries against the paperwork.\n• Operated a forklift and kept inventory counts accurate in SAP.\n• Prepared shipping documents and coordinated with carriers for on-time delivery.\n• Used Excel to track stock levels and report discrepancies to the supervisor.\n\nSKILLS\nInventory management, shipping and receiving, forklift operation, Microsoft Excel, SAP, customer service\n";
 async function open(browser, routeFn, init) {
   const ctx = await browser.newContext({ ...devices["iPhone 14"] });
   const page = await ctx.newPage();
@@ -32,8 +32,8 @@ const note = (page) => page.evaluate(() => (document.getElementById("liveNote") 
     let { ctx, page } = await open(browser);
     await page.waitForFunction(() => typeof DICT !== "undefined" && DICT && AI.strict, null, { timeout: 120000 });
     await page.evaluate((t) => { showPage("details"); $("paste").value = t; $("go").click(); }, CV);
-    await page.waitForFunction(() => JOBS.length > 1000 || /could not|could not be/i.test((document.getElementById("liveNote") || {}).textContent), null, { timeout: 300000 });
-    const jobsAt = await page.evaluate(() => performance.now());
+    await page.waitForFunction(() => LIST_READY || /could not|could not be/i.test((document.getElementById("liveNote") || {}).textContent), null, { timeout: 300000, polling: 50 });
+    const jobsAt = await page.evaluate(() => performance.now()) - 200;   /* the check runs every 50 ms; allow for the round trip */
     ok("the postings are listed", (await page.evaluate(() => JOBS.length)) > 1000, await note(page));
     await page.waitForFunction(() => typeof MEAN !== "undefined" && MEAN.t0 !== undefined, null, { timeout: 180000 }).catch(() => {});
     const t0 = await page.evaluate(() => (typeof MEAN !== "undefined" ? MEAN.t0 : null));
@@ -47,6 +47,14 @@ const note = (page) => page.evaluate(() => (document.getElementById("liveNote") 
     const n2 = await note(page);
     ok("the message says the postings could not be downloaded, with the reason", /Could not download the postings \(.+\)/.test(n2), n2);
     ok("it tried twice before giving up", hits >= 2, hits);
+    console.log("L4. The top 10 says why there is nothing, instead of \u201cNone of the 0 postings fits\u201d");
+    await page.waitForFunction(() => typeof DICT !== "undefined" && DICT && AI.strict, null, { timeout: 120000 });
+    await page.evaluate((t) => { showPage("details"); $("paste").value = t; $("go").click(); }, CV);
+    await page.waitForTimeout(1500);
+    await page.evaluate(() => { showPage("matches"); renderMatches(); });
+    const top = await page.evaluate(() => ({ lead: $("tlead").textContent, view: $("topview").innerText, reload: !!$("topview").querySelector("button") }));
+    ok("the top 10 says the postings did not load", /did not load/.test(top.lead) && !/None of the 0/.test(top.lead), top);
+    ok("it shows the reason and a reload button", /Could not download/.test(top.view) && top.reload, top);
     await ctx.close();
 
     console.log("L3. Something fails after the download");

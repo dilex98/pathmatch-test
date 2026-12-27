@@ -76,7 +76,10 @@ function jobsReady() {
   return new Promise((res) => {
     const t0 = Date.now();
     (function wait() {
-      if ((typeof JOBS !== "undefined" && JOBS.length > 1000) || Date.now() - t0 > 120000) return res();
+      /* the MAIN list (jobs.json), read AND prepared (LIST_READY); the smaller Job Bank list can arrive first */
+      const inList = typeof LIST_READY !== "undefined" && LIST_READY;
+      const gaveUp = /could not/i.test((document.getElementById("liveNote") || {}).textContent || "");
+      if (inList || gaveUp || Date.now() - t0 > 120000) return res();
       setTimeout(wait, 500);
     })();
   });

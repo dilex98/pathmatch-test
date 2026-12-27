@@ -324,3 +324,5 @@ tools/meaning_ensemble.py; report in meaning-ensemble/report.json. Rules were pi
   - The list is downloaded with one retry.
   - The message now says which step failed and why: could not download (reason) / could not be read on this device, maybe memory (reason) / downloaded but could not be prepared (error).
 - **Check:** tests/phone_load.test.js (6, iPhone screen). The old page fails 5.
+- **Later the same day:** the top 10 said "None of the 0 postings fits all of your choices" when nothing had loaded. It now says the postings are loading, or did not load with the reason and a Reload button.
+- **jobsReady fix:** the earlier version counted the small Job Bank list (which can arrive first), so the meaning model could still start early. It now waits for the main list to be read AND prepared (LIST_READY). phone_load: 8 checks.
