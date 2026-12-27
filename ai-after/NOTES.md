@@ -310,3 +310,17 @@ tools/meaning_ensemble.py; report in meaning-ensemble/report.json. Rules were pi
 - **Cause:** each answer (Gap → Close/Match, Close → Match, Undo, Remove) rebuilds the posting's keyword table, and its scroll box (.mapscroll) started again at the top.
 - **Fix (tools/claims_block.js, refreshKeepPlace):** before the rebuild, remember how far each scroll box in the card was scrolled and where the answered row sat on the screen; put both back after.
 - **Check:** claims C8, at computer and phone size. The old page fails it (table back to scroll 0); the new one keeps the row within 4 px. All 59 claims checks pass.
+
+## Phone: postings did not appear (Dec 27)
+- **What Dilex saw:** on an iPhone, in the Claude app's browser, with a CV already saved, "Loading postings…", then "Could not reach the server, so no postings are shown".
+- **What we know:**
+  - That message covered ANY error while the list was downloaded, read or prepared, not only the network.
+  - With a CV saved, the meaning model (~40 MB and its engine) started loading at the same moment as the 25 MB job list (2.2 s vs 3.0 s in the test). On a phone, that is a likely memory peak.
+  - The page needs ~245 MB of script memory once the postings are in (the same page without the AI: ~188 MB).
+  - Not the cause: Safari's missing features (none used), and lookbehind in patterns (the live site already uses it, and the phone read the CV).
+  - Not tested here: real Safari/WebKit (it cannot be downloaded in the work environment).
+- **Fix:**
+  - The meaning model waits until the postings are in (meaning_block.js, jobsReady), so the two never load at once.
+  - The list is downloaded with one retry.
+  - The message now says which step failed and why: could not download (reason) / could not be read on this device, maybe memory (reason) / downloaded but could not be prepared (error).
+- **Check:** tests/phone_load.test.js (6, iPhone screen). The old page fails 5.

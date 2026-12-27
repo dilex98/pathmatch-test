@@ -1,0 +1,65 @@
+/* phone_load.test.js - the postings load on a phone, and when they cannot, the page says why (Dec 27: Dilex's phone
+ * showed "Could not reach the server" and no postings). iPhone screen, real browser.
+ * Run: node tests/phone_load.test.js [folder]   (default ai-after). Fails on the page before Dec 27.
+ *   L1 with a CV already saved, the postings load, and the meaning model starts only after them (never both at once)
+ *   L2 if the list cannot be downloaded (twice), the message says "could not download" and gives the reason
+ *   L3 if something fails after the download, the message says so and shows the error, not "could not reach the server"
+ */
+const path = require("path");
+const { spawn } = require("child_process");
+const { chromium, devices } = require("playwright");
+const dir = path.join(__dirname, "..", process.argv[2] || "ai-after");
+const PORT = 8000 + (process.pid % 900);
+let pass = 0, fail = 0;
+const ok = (w, c, g) => { if (c) { pass++; console.log("  ok   " + w); } else { fail++; console.log("  FAIL " + w + (g !== undefined ? "   got: " + JSON.stringify(g).slice(0, 400) : "")); } };
+const CV = "Sam Placeholder\nsam@example.com\n\nEXPERIENCE\nWarehouse Associate    March 2022 - Present\n• Received and checked incoming deliveries against the paperwork.\n";
+async function open(browser, routeFn, init) {
+  const ctx = await browser.newContext({ ...devices["iPhone 14"] });
+  const page = await ctx.newPage();
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+  if (routeFn) await page.route("**/jobs.json*", routeFn);
+  if (init) await page.addInitScript(init);
+  await page.goto(`http://127.0.0.1:${PORT}/index.html`);
+  return { ctx, page };
+}
+const note = (page) => page.evaluate(() => (document.getElementById("liveNote") || {}).textContent || "");
+(async () => {
+  const srv = spawn("python3", ["-m", "http.server", String(PORT), "--bind", "127.0.0.1"], { cwd: dir, stdio: "ignore" });
+  await new Promise((r) => setTimeout(r, 800));
+  const browser = await chromium.launch();
+  try {
+    console.log("L1. Postings load; the meaning model waits for them");
+    let { ctx, page } = await open(browser);
+    await page.waitForFunction(() => typeof DICT !== "undefined" && DICT && AI.strict, null, { timeout: 120000 });
+    await page.evaluate((t) => { showPage("details"); $("paste").value = t; $("go").click(); }, CV);
+    await page.waitForFunction(() => JOBS.length > 1000 || /could not|could not be/i.test((document.getElementById("liveNote") || {}).textContent), null, { timeout: 300000 });
+    const jobsAt = await page.evaluate(() => performance.now());
+    ok("the postings are listed", (await page.evaluate(() => JOBS.length)) > 1000, await note(page));
+    await page.waitForFunction(() => typeof MEAN !== "undefined" && MEAN.t0 !== undefined, null, { timeout: 180000 }).catch(() => {});
+    const t0 = await page.evaluate(() => (typeof MEAN !== "undefined" ? MEAN.t0 : null));
+    ok("the meaning model started only once the postings were in", t0 !== null && t0 >= jobsAt - 600, [t0, jobsAt]);
+    await ctx.close();
+
+    console.log("L2. The list cannot be downloaded");
+    let hits = 0;
+    ({ ctx, page } = await open(browser, (r) => { hits++; r.abort("connectionreset"); }));
+    await page.waitForFunction(() => /download/i.test((document.getElementById("liveNote") || {}).textContent), null, { timeout: 60000 }).catch(() => {});
+    const n2 = await note(page);
+    ok("the message says the postings could not be downloaded, with the reason", /Could not download the postings \(.+\)/.test(n2), n2);
+    ok("it tried twice before giving up", hits >= 2, hits);
+    await ctx.close();
+
+    console.log("L3. Something fails after the download");
+    ({ ctx, page } = await open(browser, null, () => { window.__breakClassify = true; }));
+    await page.waitForFunction(() => typeof classify === "function", null, { timeout: 60000 });
+    await page.evaluate(() => { const c = classify; window.classify = classify = function () { throw new Error("test failure while preparing"); }; });
+    await page.evaluate(() => { SERVER_AT = null; loadServer(); });
+    await page.waitForFunction(() => /prepared/i.test((document.getElementById("liveNote") || {}).textContent), null, { timeout: 120000 }).catch(() => {});
+    const n3 = await note(page);
+    ok("the message says the postings could not be prepared, and shows the error", /could not be prepared on this device \(.*test failure while preparing.*\)/.test(n3), n3);
+    ok("it no longer blames the server", !/Could not reach the server/.test(n3), n3);
+    await ctx.close();
+  } finally { await browser.close(); srv.kill(); }
+  console.log(`\n${pass} passed, ${fail} failed`);
+  process.exit(fail ? 1 : 0);
+})();

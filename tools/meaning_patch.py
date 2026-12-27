@@ -56,6 +56,30 @@ def apply(site):
          "    for(const s of AI.strict.read(line))"),
         ('DICT.setReader(s=>AI.strict.read(s).map(x=>x.n));JOBS.forEach(j=>{delete j._map;});',
          'DICT.setReader(postRead);JOBS.forEach(j=>{delete j._map;});loadPostReads();'),
+        # Dec 27: a phone showed "Could not reach the server" for an error that may not be the network. The list is
+        # downloaded with one retry, and the message now says which step failed and why.
+        ('    const r=await fetch("jobs.json",{cache:"no-cache"});   // asks the server if it changed (a 304 costs nothing)\n'
+         '    if(!r.ok)throw new Error("HTTP "+r.status);\n'
+         '    const d=await r.json();',
+         '    LOAD_STEP="download";\n'
+         '    let d;\n'
+         '    for(let tries=0;;tries++){\n'
+         '      try{const r=await fetch("jobs.json",{cache:"no-cache"});   // asks the server if it changed (a 304 costs nothing)\n'
+         '        if(!r.ok)throw new Error("HTTP "+r.status);\n'
+         '        LOAD_STEP="read";d=await r.json();break;}\n'
+         '      catch(e){if(tries>=1)throw e;LOAD_STEP="download";await new Promise(z=>setTimeout(z,3000));}\n'
+         '    }\n'
+         '    LOAD_STEP="prepare";'),
+        ('  }catch(e){\n    note.textContent="Could not reach the server, so no postings are shown. Reload the page to try again.";',
+         '  }catch(e){\n'
+         '    const why=((e&&(e.name||""))+(e&&e.message?": "+e.message:"")).slice(0,160)||"unknown error";\n'
+         '    console.error("postings:",LOAD_STEP,e);\n'
+         '    note.textContent=LOAD_STEP==="download"\n'
+         '      ?"Could not download the postings ("+why+"). Check the connection and reload the page."\n'
+         '      :LOAD_STEP==="read"\n'
+         '      ?"The postings could not be read on this device ("+why+"). It may be short of memory: close other tabs and reload. If it happens again, please send us a screenshot of this message."\n'
+         '      :"The postings were downloaded but could not be prepared on this device ("+why+"). Please send us a screenshot of this message.";'),
+        ("let SERVER_AT=null;\nasync function loadServer(){", "let SERVER_AT=null,LOAD_STEP=\"\";\nasync function loadServer(){"),
         ("  let h=`<h3 style=\"margin:14px 0 4px\">Skills our AI found in your own words</h3>`;",
          "  let h=`<h3 style=\"margin:14px 0 4px\">Skills our AI found in your own words</h3>`+meanStatus();"),
         ("Read on your device by our own AI, trained on 20,000 job-posting sentences.",

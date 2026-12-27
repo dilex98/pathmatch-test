@@ -69,9 +69,22 @@ function meanVote(v) {
   return sc;
 }
 /* read a CV's lines by meaning (once each), then read the CV again so the combined rules apply */
+/* Dec 27 (a phone showed "could not reach the server"): on a phone, the meaning model (~40 MB and its engine) must not
+   load while the 25 MB job list is still being read: together they can be more memory than the phone gives a page.
+   So it waits until the postings are in (or two minutes, whichever comes first). */
+function jobsReady() {
+  return new Promise((res) => {
+    const t0 = Date.now();
+    (function wait() {
+      if ((typeof JOBS !== "undefined" && JOBS.length > 1000) || Date.now() - t0 > 120000) return res();
+      setTimeout(wait, 500);
+    })();
+  });
+}
 async function meanScan(base) {
   if (MEAN.pending.has(base)) return;
   MEAN.pending.add(base);
+  await jobsReady();
   const ok = await meanLoad();
   if (!ok) { if (typeof paintAiPanel === "function") paintAiPanel(); return; }
   const lines = [...new Set(aiLines(base))].filter((l) => !MEAN.cache.has(l));
