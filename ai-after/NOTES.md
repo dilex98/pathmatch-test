@@ -343,10 +343,12 @@ tools/meaning_ensemble.py; report in meaning-ensemble/report.json. Rules were pi
 - **Real iPhone (Safari, iOS 18.7):** postings load, the top 10 shows, "Read twice: by words and by meaning".
 - **Seen in this check, for later:** CV 1's top 10 is mostly Job Bank occupation profiles with "Employer not named", with near-duplicates (automation technician twice; aircraft maintenance technician and aircraft mechanic). Some title suggestions are off for the person (CV 4, a production coordinator: "Construction and estimating").
 
-## Score weights: a literature-derived AHP (Dec 28) - NOT applied to the score yet
+## Score weights: a literature-derived AHP (Dec 28, corrected) - NOT applied to the score yet
 - **Why:** Prof. Ali asked for 70/20/10 to be justified by people who hire. No panel yet, so tools/weights_ahp.py builds the comparisons from published employer studies. No figure is an expert's answer given to us, and it must not be presented as an expert survey.
-- **Result:** Skills / Education / Credentials = 51 / 37 / 12, CR 0.001 (the aggregate is consistent; the sources themselves disagree: S:E runs from 0.44 to 4.0). Rounded: 50 / 35 / 15.
-- **Checks:** log least squares, equal weights, Saaty rounding, leave-one-out, other mappings: skills 46-57, education 30-41, credentials 11-15. By study type it moves more (choice experiments only: 38/48/14; surveys only: 51/25/24). Bootstrap 95%: S 39-63, E 23-51, C 6-22; skills reached 70 in 0 of 10,000 resamples.
-- **Main judgement call:** relevant experience is counted under Skills.
-- **Effect on the four CVs with 50/35/15** (private copy): top 10 kept 8, 7, 9, 5; averages 51.4/45.9/38.6/49.6 -> 62.7/55.6/53.3/56.4. CV 4 loses supply-chain jobs for quality-control ones; CV 2 loses co-ops.
-- **Before applying it:** the education part checks degree level and a broad field only; the studies' education weight is largely about the field of study matching the job.
+- **Result:** Skills / Education / Credentials = 61 / 31 / 8 -> proposed 60 / 30 / 10. With every source: 53 / 37 / 11 (nearest 55 / 35 / 10). Report both.
+- **What the second check corrected:** the first result (51/37/12, rounded 50/35/15) counted studies of YEARS of relevant experience (SHRM and EU experiments, one AHP) as skills, against the tool's own rule; our score gives no points for years. Two sources were added (WEF 2025, a Turkish AHP with 4 raters). The correction was made after seeing the first result.
+- **Checks on 61/31/8:** CR 0.010; equal weights 59/32/9; leave one out: skills 57-62, education 28-34, credentials 7-10; bootstrap 95%: S 53-64, E 24-41, C 5-18; skills never reached 70 in 10,000 resamples.
+- **Weak points:** leaving out the years studies also removes the only two human choice experiments; what is left is mostly surveys and small AHPs. SHRM's 37/35 were read from an unclear chart. Sackett 2022 gives no new figure for education (0.10 is the 1998 one).
+- **Effect on the four CVs, 60/30/10** (private copy): top 10 kept 7, 9, 8, 8; averages 51.4/45.9/38.6/49.6 -> 58.1/50.2/47.0/52.7. The rise is education points, not better matches.
+- **Reach:** 16,155 of 80,291 postings (20%) ask for a degree. Elsewhere the education part is left out.
+- **Before applying it:** the education part checks degree level and a broad field only; the field of study should be compared more precisely.

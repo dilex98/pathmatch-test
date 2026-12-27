@@ -9,6 +9,9 @@ Mapping (decided before computing): Skills = job skills AND relevant experience,
 experience lines; years of experience alone, salary, grades, health, personality, interview = left out (not scored).
 q = quality: 3 choice experiment or meta-analysis, 2 AHP with a real panel of recruiters, 1 opinion survey, or AHP in
 one firm / unknown raters.
+Second check (Dec 28): two of the first sources, and one AHP, measured the AMOUNT of relevant experience (years), which our
+score does not count. By the rule above they should have been left out. MAIN now leaves them out (YEARS_ONLY); the result
+with every source is printed too. This correction was made after seeing the first result, so report both.
 Run: python3 tools/weights_ahp.py
 """
 import itertools, json
@@ -25,7 +28,11 @@ SRC = [  # id, S, E, C (None = not covered), q, group
  ("Vietnam logistics AHP (3 raters)",             0.432, 0.187, None, 1, "ahp"),   # skills / knowledge, which includes education
  ("Indonesia firm AHP a (raters unknown)",        0.2740+0.1459, 0.4694, 0.0352, 1, "ahp"),
  ("Indonesia firm AHP b (raters unknown)",        0.30+0.15, None, 0.25, 1, "ahp"),
+ ("WEF Future of Jobs 2025, fig 4.12 (1000+)",    81.0, 43.0, 14.0, 1, "survey"),  # work experience / degree / short courses+certificates
+ ("Turkey AHP, full-time staff (4 raters)",       0.3505, 0.2372, 0.0421, 2, "ahp"),  # professional experience / education / certifications
 ]
+YEARS_ONLY = {0, 1, 9}  # positions in SRC
+STRICT = [s for i, s in enumerate(SRC) if i not in YEARS_ONLY]
 PAIRS = [(0, 1), (0, 2), (1, 2)]
 
 def solve(src, qual=True, saaty=False):
@@ -58,8 +65,13 @@ if __name__ == "__main__":
     print("Ratios per source (S:E, S:C, E:C)")
     for s in SRC:
         v = s[1:4]; print(f"  {s[0]:48}", "  ".join(f"{v[i]/v[j]:5.2f}" if v[i] and v[j] else "  -  " for i, j in PAIRS))
+    assert np.allclose(solve([("a",.6,.3,None,3,""),("b",.6,None,.1,1,""),("c",None,.3,.1,2,"")]), [.6,.3,.1])  # finds known weights
+    w, cr = eig(matrix(STRICT))
+    print(f"\nMAIN (years-only studies left out): least squares {f(solve(STRICT))} | eigenvector {f(w)}  CR {cr:.3f} | equal {f(solve(STRICT, qual=False))}")
+    for k in range(len(STRICT)): print(f"     without {STRICT[k][0]:48}", f(solve(STRICT[:k] + STRICT[k+1:])))
+    print("\nEVERY SOURCE, with checks 1-8")
     M = matrix(SRC); w, cr = eig(M)
-    print("\nCombined matrix\n", M.round(2)); print(f"MAIN eigenvector {f(w)}   CR {cr:.3f}")
+    print("\nCombined matrix\n", M.round(2)); print(f"eigenvector {f(w)}   CR {cr:.3f}")
     print("1  log least squares     ", f(solve(SRC)))
     print("2  equal weight per source", f(solve(SRC, qual=False)))
     print("3  rounded to Saaty 1-9  ", f(solve(SRC, saaty=True)))
