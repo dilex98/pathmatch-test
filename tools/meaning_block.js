@@ -11,11 +11,42 @@
    leaves it. Until it is ready, or if it cannot run, the word readers work alone exactly as before. */
 const MEAN = { state: "off", cache: new Map(), conf: null, P: null, tok: null, model: null, err: "", pending: new Set() };
 const MEAN_DIR = "meaning/";
+/* Dec 27: on an iPhone it stayed on "loading" with no sign of life. The status line now shows the step, the MB
+   received and the seconds, and after MEAN_GIVE_UP_S it stops waiting and says at which step it was stuck. */
+const MEAN_GIVE_UP_S = 180;
+function meanTick() {
+  const el = document.getElementById("meanstatus");
+  if (!el || MEAN.state !== "loading") return;
+  const s = Math.round((performance.now() - MEAN.t0) / 1000);
+  const mb = MEAN.got ? ` \u00b7 ${(MEAN.got / 1e6).toFixed(0)} of ${((MEAN.total || 0) / 1e6).toFixed(0) || "?"} MB` : "";
+  el.textContent = `Our meaning model is loading (first time only, about 45 MB). Until then the word reader works alone. (${MEAN.step || "starting"}${mb} \u00b7 ${s} s)`;
+}
 function meanLoad() {
   if (MEAN.ready) return MEAN.ready;
   MEAN.state = "loading";
   MEAN.t0 = performance.now();
-  MEAN.ready = (async () => {
+  MEAN.tick = setInterval(meanTick, 1000);
+  const giveUp = new Promise((_, no) => setTimeout(() => no(new Error(`no answer after ${MEAN_GIVE_UP_S} s`)), MEAN_GIVE_UP_S * 1000));
+  MEAN.ready = Promise.race([meanLoadSteps(), giveUp]).then(() => { clearInterval(MEAN.tick); return true; }, (e) => {
+    clearInterval(MEAN.tick);
+    MEAN.state = "failed"; MEAN.err = String((e && (e.name ? e.name + ": " : "") + (e.message || "")) || e).slice(0, 200);
+    console.warn("meaning model unavailable; the word readers work alone:", e);
+    if (typeof paintAiPanel === "function") try { paintAiPanel(); } catch (_) {}
+    return false;
+  });
+  return MEAN.ready;
+}
+/* each file counts towards "MB received" (transformers.js reports its downloads) */
+const meanProgress = (p) => {
+  if (!p || !p.file) return;
+  MEAN.files = MEAN.files || {};
+  if (p.total) MEAN.files[p.file] = [p.loaded || 0, p.total];
+  else if (p.status === "done" && MEAN.files[p.file]) MEAN.files[p.file][0] = MEAN.files[p.file][1];
+  const v = Object.values(MEAN.files);
+  MEAN.got = v.reduce((a, x) => a + x[0], 0); MEAN.total = v.reduce((a, x) => a + x[1], 0);
+};
+function meanLoadSteps() {
+  return (async () => {
     try {
       const base = new URL(MEAN_DIR, location.href).href;
       MEAN.step = "skill meanings";
@@ -28,9 +59,9 @@ function meanLoad() {
       T.env.backends.onnx.wasm.wasmPaths = base + "lib/";
       T.env.backends.onnx.wasm.numThreads = 1;
       MEAN.step = "the word cutter";
-      MEAN.tok = await T.AutoTokenizer.from_pretrained("model");
+      MEAN.tok = await T.AutoTokenizer.from_pretrained("model", { progress_callback: meanProgress });
       MEAN.step = "the model";
-      MEAN.model = await T.AutoModel.from_pretrained("model", { dtype: "q8" });
+      MEAN.model = await T.AutoModel.from_pretrained("model", { dtype: "q8", progress_callback: meanProgress });
       const q = new Int8Array(bin); const P = new Float32Array(q.length);
       for (let i = 0; i < q.length; i++) P[i] = q[i] / 127;
       MEAN.step = "a first test sentence";
@@ -39,12 +70,9 @@ function meanLoad() {
       MEAN.state = "ready"; MEAN.loadMs = Math.round(performance.now() - MEAN.t0);
       return true;
     } catch (e) {
-      MEAN.state = "failed"; MEAN.err = String((e && (e.name ? e.name + ": " : "") + (e.message || "")) || e).slice(0, 200);
-      console.warn("meaning model unavailable; the word readers work alone:", e);
-      return false;
+      throw e;
     }
   })();
-  return MEAN.ready;
 }
 /* one reading (384 numbers, length 1) per line: mean of the model's output over the line's pieces, as in training */
 async function meanEmbed(lines) {

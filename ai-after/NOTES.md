@@ -327,3 +327,4 @@ tools/meaning_ensemble.py; report in meaning-ensemble/report.json. Rules were pi
 - **Later the same day:** the top 10 said "None of the 0 postings fits all of your choices" when nothing had loaded. It now says the postings are loading, or did not load with the reason and a Reload button.
 - **jobsReady fix:** the earlier version counted the small Job Bank list (which can arrive first), so the meaning model could still start early. It now waits for the main list to be read AND prepared (LIST_READY). phone_load: 8 checks.
 - **Confirmed on Dilex's iPhone (Dec 27, 11:58):** after these fixes the postings load (80,291) and the top 10 appears. The likely cause was the two big downloads at once (memory).
+- **Dec 27, evening:** on the iPhone the meaning model then stayed on "loading" with no error. The status line now shows the step, the MB received and the seconds; after 180 s it gives up and names the step (MEAN_GIVE_UP_S).
