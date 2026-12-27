@@ -18,21 +18,28 @@ function meanLoad() {
   MEAN.ready = (async () => {
     try {
       const base = new URL(MEAN_DIR, location.href).href;
+      MEAN.step = "skill meanings";
       const [conf, bin] = await Promise.all([fetch(base + "meanings.json").then((r) => r.json()),
                                              fetch(base + "meanings.bin").then((r) => r.arrayBuffer())]);
+      MEAN.step = "the AI library";
       const T = await import(base + "lib/transformers.web.min.js");
       T.env.allowRemoteModels = false; T.env.allowLocalModels = true; T.env.localModelPath = base;
       T.env.useBrowserCache = true;
       T.env.backends.onnx.wasm.wasmPaths = base + "lib/";
       T.env.backends.onnx.wasm.numThreads = 1;
+      MEAN.step = "the word cutter";
       MEAN.tok = await T.AutoTokenizer.from_pretrained("model");
+      MEAN.step = "the model";
       MEAN.model = await T.AutoModel.from_pretrained("model", { dtype: "q8" });
       const q = new Int8Array(bin); const P = new Float32Array(q.length);
       for (let i = 0; i < q.length; i++) P[i] = q[i] / 127;
-      MEAN.P = P; MEAN.conf = conf; MEAN.state = "ready"; MEAN.loadMs = Math.round(performance.now() - MEAN.t0);
+      MEAN.step = "a first test sentence";
+      MEAN.conf = conf; MEAN.P = P;
+      await meanEmbed(["Planned the weekly production schedule."]);
+      MEAN.state = "ready"; MEAN.loadMs = Math.round(performance.now() - MEAN.t0);
       return true;
     } catch (e) {
-      MEAN.state = "failed"; MEAN.err = String((e && e.message) || e);
+      MEAN.state = "failed"; MEAN.err = String((e && (e.name ? e.name + ": " : "") + (e.message || "")) || e).slice(0, 200);
       console.warn("meaning model unavailable; the word readers work alone:", e);
       return false;
     }
@@ -125,7 +132,8 @@ function aiCombine(line) {
 function meanStatus() {
   if (MEAN.state === "ready") return `<p class="note" id="meanstatus">✓ Read twice: by words and by meaning (our meaning model, on your device).</p>`;
   if (MEAN.state === "loading") return `<p class="note" id="meanstatus">Our meaning model is loading (first time only, about 45 MB). Until then the word reader works alone.</p>`;
-  if (MEAN.state === "failed") return `<p class="note" id="meanstatus">The meaning model could not run in this browser; the word reader works alone.</p>`;
+  /* Dec 27: on an iPhone it failed with no reason shown; now the step and the browser's own error are shown */
+  if (MEAN.state === "failed") return `<p class="note" id="meanstatus">The meaning model could not run in this browser; the word reader works alone. <span class="meanwhy">(Step: ${esc(MEAN.step || "start")}. ${esc(MEAN.err || "no reason given")}. ${esc(navigator.userAgent.replace(/^Mozilla\/5\.0 /, "").slice(0, 120))})</span></p>`;
   return "";
 }
 
