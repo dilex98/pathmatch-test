@@ -332,3 +332,13 @@ tools/meaning_ensemble.py; report in meaning-ensemble/report.json. Rules were pi
   - **Fix:** the page fetches the model and the engine itself, in 4 MB pieces (Range requests), each piece tried up to 5 times, and keeps them in the phone's Cache API afterwards. The model is then started with onnxruntime-web directly (the same engine as before, so the readings are the same; transformers.js is still used for cutting words into pieces).
   - **Check:** tests/meaning_download.test.js (6). A piece-serving server breaks three pieces and one whole download. The old page fails like the iPhone ("network error" at "the model"); the new one is ready, reads like Python, and loads from the phone's store on the second visit.
 - **Confirmed on Dilex's iPhone (Dec 27, 23:26):** "✓ Read twice: by words and by meaning"; the combined finds show (Shipping and receiving, Project communication). Phone test done.
+
+## Full check of the final version before the PR (Dec 27, night)
+- **Every test suite**, on the exact version that would go live: 25 suites, 0 failures.
+  - JavaScript (24): ai 35, ai_regress 31, claims 59, creds 40, edu 20, family 13, gaps 40, headings 18, implied 22, implied_page 12, meaning_download 6, meaning_page 14, meaning_postings 7, negatives 20, phone_load 8, posting_ai 22, read 31, reader 8, score 34, stage 31, targeted 9, unknown 11, words 87, infer 18 (on its own folder, infer-after).
+  - Python labelling tests: 22.
+- **The four sample CVs**, measured privately (the tool was rebuilt after the work environment was reset). Top-20 averages 51.4 / 45.9 / 38.6 / 49.6: exactly the Dec 5 numbers, so today's phone and download changes changed no result.
+  - Every CV was read by both engines (meaning model "ready"), with no page errors.
+  - Note: two different files are named "Sample CV 1"; the Dec 5 numbers come from 8c1bfe73 (the other gives 54.1).
+- **Real iPhone (Safari, iOS 18.7):** postings load, the top 10 shows, "Read twice: by words and by meaning".
+- **Seen in this check, for later:** CV 1's top 10 is mostly Job Bank occupation profiles with "Employer not named", with near-duplicates (automation technician twice; aircraft maintenance technician and aircraft mechanic). Some title suggestions are off for the person (CV 4, a production coordinator: "Construction and estimating").
