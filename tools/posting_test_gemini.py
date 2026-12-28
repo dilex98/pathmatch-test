@@ -28,6 +28,19 @@ For each posting give:
 Answer with JSON only: {"items":[{"id","job","skills":[{"n","line","quote","level"}],"years","years_line","education","fields","education_line","licences"}]}, one item per posting."""
 
 
+CHECK = """You check the skills a program found in public Canadian job postings (English or French) for a job-matching tool.
+FIRST read the whole posting to understand what kind of job it is. THEN judge every skill of its FOUND list, one by one, using the whole posting:
+- keep = true when the person hired really uses this skill or must have it (or it is a stated asset);
+- keep = false when the word is used in another sense, belongs to the company description, benefits, another team, a degree list or how to apply,
+  is only loosely related, or is a personal trait.
+Do not remove a skill only because it is minor or because another one is close to it: a real one stays.
+THEN go through the posting line by line and add the hard skills that are clearly asked for or used and are missing from FOUND. "n" must be a name
+from SKILLS, spelled exactly as listed, with "line" (the line number), "quote" (1 to 8 words copied exactly from that line). When unsure, do not add.
+For kept and added skills give "level": "required", "task" or "asset".
+Answer with JSON only: {"items":[{"id","job":"kind of job in 3 to 8 English words","found":[{"n","keep":true,"level"}],"add":[{"n","line","quote","level"}]}]}.
+"found" must hold every name of FOUND exactly once."""
+
+
 def check(r, a, names, look):
     kept, drop = [], []
     for s in a.get("skills") or []:
@@ -51,7 +64,9 @@ def main():
     ap.add_argument("--model", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--sample", default="posting-test/sample.jsonl"); ap.add_argument("--batch", type=int, default=4)
     ap.add_argument("--pause", type=float, default=8); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--check", default="", help="file with our agent's finds: Gemini judges them and adds what is missing")
     a = ap.parse_args()
+    ours = {x["id"]: x for x in map(json.loads, open(a.check, encoding="utf-8"))} if a.check else {}
     d = json.loads(Path("ai-after/skills.json").read_text(encoding="utf-8"))
     names = {s["n"] for s in L.teachable(d)}; look = L.dictionary_lookup(d)
     rows = [json.loads(x) for x in open(a.sample, encoding="utf-8")]
@@ -61,9 +76,9 @@ def main():
     print(f"{len(names)} skill names; {len(todo)} postings to read with {a.model}", flush=True)
     key = os.environ.get("GEMINI_LABEL_KEY", "").strip(); used = {"in": 0, "out": 0}; t0 = time.time()
     if not a.dry and not key: print("no key"); return 1
-    head = RULES + "\n\nSKILLS:\n" + " | ".join(sorted(names)) + "\n\nPOSTINGS:\n"
+    head = (CHECK if a.check else RULES) + "\n\nSKILLS:\n" + " | ".join(sorted(names)) + "\n\nPOSTINGS:\n"
     def run(b):
-        p = head + "\n\n".join(f"id: {r['id']}\ntitle: {r['title']}\n" + "\n".join(f"[{i}] {l}" for i, l in enumerate(r["lines"])) for r in b)
+        p = head + "\n\n".join(f"id: {r['id']}\ntitle: {r['title']}\n" + ("FOUND: " + " | ".join(s["n"] for s in ours[r["id"]]["skills"]) + "\n" if a.check else "") + "\n".join(f"[{i}] {l}" for i, l in enumerate(r["lines"])) for r in b)
         if a.dry: print(len(p), "characters"); return
         try: _, ans, u = L.ask(key, [a.model], p, lambda m: print(m, flush=True))
         except L.Unreadable:
@@ -77,6 +92,12 @@ def main():
             for r in b:
                 x = items.get(r["id"])
                 if not x: print("  no answer for", r["id"]); continue
+                if a.check:
+                    v = {str(y.get("n")): y for y in x.get("found") or [] if isinstance(y, dict)}
+                    add, dr = check(r, {"skills": x.get("add")}, names, look); mine = {s["n"] for s in ours[r["id"]]["skills"]}
+                    f.write(json.dumps({"id": r["id"], "model": a.model, "job": x.get("job"), "keep": [n for n in mine if n in v and v[n].get("keep") is True], "drop": [n for n in mine if n in v and v[n].get("keep") is False],
+                                        "unjudged": [n for n in mine if n not in v], "add": [z for z in add if z["n"] not in mine], "dropped": dr}, ensure_ascii=False) + "\n")
+                    continue
                 k, dr = check(r, x, names, look)
                 f.write(json.dumps({"id": r["id"], "model": a.model, "job": x.get("job"), "skills": k, "dropped": dr, **{q: x.get(q) for q in ("years", "years_line", "education", "fields", "education_line", "licences")}}, ensure_ascii=False) + "\n")
     for i in range(0, len(todo), a.batch):

@@ -13,6 +13,10 @@ jobs:
   read:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [gemini-3.5-flash-lite, gemini-3.1-flash-lite]
     env:
       GEMINI_LABEL_KEY: ${{ secrets.GEMINI_LABEL_KEY }}
     steps:
@@ -20,11 +24,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Which models are open to us
-        run: python3 -c "import sys,os;sys.path.insert(0,'tools');import label_sentences as L;print(L.models(os.environ['GEMINI_LABEL_KEY']))" | tee posting-test/models.txt
-      - run: python3 tools/posting_test_gemini.py --model gemini-3.5-flash-lite --out posting-test/g35lite.jsonl | tee posting-test/log-g35lite.txt
-      - if: always()
-        run: python3 tools/posting_test_gemini.py --model gemini-3.1-flash-lite --out posting-test/g31lite.jsonl | tee posting-test/log-g31lite.txt
+      - run: python3 tools/posting_test_gemini.py --check posting-test/ours.jsonl --batch 1 --pause 3 --model ${{ matrix.model }} --out posting-test/check-${{ matrix.model }}.jsonl | tee posting-test/log-check-${{ matrix.model }}.txt
       - name: Save
         if: always()
         run: |
