@@ -362,3 +362,13 @@ tools/meaning_ensemble.py; report in meaning-ensemble/report.json. Rules were pi
 - **Four CVs, old copy -> now:** top 10 kept 5, 8, 1, 6; named employers 2/9/1/7 -> 5/10/8/9; averages 51.4/45.9/38.6/49.6 -> 51.5/48.4/45.7/61.9. Weights alone (70/20/10 -> 60/30/10, same reader): 9, 9, 7, 10 kept. So the reader changed the lists, not the weights.
 - **Weak point:** for a CV with few skills (CV 3), education gives most of the points.
 - **Not proven better yet:** a blind rating by people decides that.
+
+## Test: Gemini and whole postings (Dec 28) - a test only, nothing on the page changed
+- **What was sent:** 200 public career-page postings (200 employers, 50 French, 18 fields; no Adzuna/Jooble), contact lines removed. No CV. Files in posting-test/. $0.
+- **Judged blind by Claude, not by a person:** 219 finds in round 1, 145 fresh ones in round 2. A skill is right when the person hired uses it or must have it.
+- **Round 1, Gemini alone** (whole posting, 4 per request) against the PathMatch AI inference agent (dictionary + AI): agent 15.5 skills a posting, 64% right, 84% of all right skills found; Gemini 3.5 Flash Lite 4.4 a posting, 87% right, 32% found; 3.1 Flash Lite 4.1, 86%, 30%.
+- **Round 2, Gemini 3.1 Flash Lite as checker** (one posting per request: judges each find of the agent, adds what is missing): 65% right -> 82% (95% range of the gain: +15 to +20 points), and 12% more right skills. Of the finds it removed 41 of 45 were wrong; of its additions 42 of 50 were right.
+- **Our 64% is lower than the 82% quoted before:** that figure is the AI part against Gemini's labels; this one is everything the agent reads in a posting, mostly the dictionary, judged by hand on whole postings.
+- **Typical agent mistakes:** "Extended health care" (a benefit) read as Healthcare and clinical; "par le code" as Python; "subject to change" as Change management; employer descriptions; personal traits.
+- **Education and years:** agent and Gemini agree on education in 167 of 199 and on years in 166 of 199 postings. Read the differences before choosing.
+- **Cost:** 1.74 million tokens in for 200 postings, 16 minutes. The free daily limit for all postings is not measured yet.
