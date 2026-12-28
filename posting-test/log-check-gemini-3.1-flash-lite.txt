@@ -1,0 +1,2 @@
+1973 skill names; 200 postings to read with gemini-3.1-flash-lite
+tokens in 1743181, out 123581; 964 s
