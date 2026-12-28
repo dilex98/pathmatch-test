@@ -1,0 +1,14 @@
+1973 skill names; 200 postings to read with gemini-3.5-flash-lite
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  unreadable answer from gemini-3.5-flash-lite (JSONDecodeError), retrying
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  unreadable answer from gemini-3.5-flash-lite (JSONDecodeError), retrying
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  gemini-3.5-flash-lite busy (503), waiting 30 s
+  unreadable answer from gemini-3.5-flash-lite (JSONDecodeError), retrying
+  unreadable answer from gemini-3.5-flash-lite (JSONDecodeError), retrying
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  unreadable answer from gemini-3.5-flash-lite (JSONDecodeError), retrying
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+tokens in 592293, out 58570; 766 s
