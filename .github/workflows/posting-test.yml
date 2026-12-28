@@ -1,0 +1,33 @@
+name: Posting test (Gemini reads whole postings)
+
+# 200 public career-page postings (posting-test/sample.jsonl), contact lines removed. No CV. Runs when request.json changes.
+on:
+  push:
+    paths: ["posting-test/request.json"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: posting-test
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GEMINI_LABEL_KEY: ${{ secrets.GEMINI_LABEL_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Which models are open to us
+        run: python3 -c "import sys,os;sys.path.insert(0,'tools');import label_sentences as L;print(L.models(os.environ['GEMINI_LABEL_KEY']))" | tee posting-test/models.txt
+      - run: python3 tools/posting_test_gemini.py --model gemini-3.5-flash-lite --out posting-test/g35lite.jsonl | tee posting-test/log-g35lite.txt
+      - if: always()
+        run: python3 tools/posting_test_gemini.py --model gemini-3.1-flash-lite --out posting-test/g31lite.jsonl | tee posting-test/log-g31lite.txt
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "path-match-bot"; git config user.email "path-match-bot@users.noreply.github.com"
+          git add posting-test && git commit -qm "Posting test: Gemini's readings" || exit 0
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done; exit 1

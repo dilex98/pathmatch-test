@@ -41,6 +41,7 @@ from pathlib import Path
 
 API = "https://generativelanguage.googleapis.com/v1beta"
 N_CANDIDATES = 30
+MAX_OUT = 8192
 # Government labels that sit in the dictionary but are not skills a CV states: abilities ("General Learning
 # Ability"), work activities ("Establishing and Maintaining Interpersonal Relationships"), knowledge areas and
 # personal attributes. The trial showed the teacher picking them for vague sentences; they are never offered.
@@ -168,7 +169,7 @@ class Quota(Exception):
 def call(key, model, prompt):
     body = json.dumps({"contents": [{"role": "user", "parts": [{"text": prompt}]}],
                        "generationConfig": {"temperature": 0, "responseMimeType": "application/json",
-                                            "maxOutputTokens": 8192}}).encode()
+                                            "maxOutputTokens": MAX_OUT}}).encode()
     req = urllib.request.Request(f"{API}/models/{model}:generateContent", data=body, method="POST",
                                  headers={"Content-Type": "application/json", "x-goog-api-key": key})
     with urllib.request.urlopen(req, timeout=120) as r:
