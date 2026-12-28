@@ -1,0 +1,104 @@
+1973 skill names; 200 postings to read with gemini-3.5-flash-lite
+  no answer for be8524f8e8
+  no answer for f787253ab4
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  no answer for be2c8dc119
+  no answer for 1d04592a54
+  no answer for bc5dadd759
+  no answer for 9c554bbb82
+  no answer for e72639a5db
+  no answer for 6b7d07f1bf
+  no answer for fa979bbaf7
+  no answer for 6053a83abf
+  no answer for 89f2f8fa26
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  no answer for 35d2d0abcf
+  no answer for 85587ab8e0
+  no answer for bcbe699efd
+  no answer for ccb770a6eb
+  no answer for 9bae0f0452
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  no answer for 704603547c
+  no answer for 8efd217fea
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  no answer for a87710833b
+  no answer for c8e8d8f8b2
+  no answer for 566adb0916
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  unreadable answer from gemini-3.5-flash-lite (JSONDecodeError), retrying
+  unreadable answer from gemini-3.5-flash-lite (JSONDecodeError), retrying
+  no answer for 6e7ba3d221
+  no answer for a3939ad791
+  no answer for 27780461f5
+  no answer for 39082760c1
+  no answer for c1922823c7
+  no answer for d618c3db84
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  gemini-3.5-flash-lite busy (503), waiting 30 s
+  gemini-3.5-flash-lite busy (503), waiting 60 s
+  no answer for bc8b07d2c0
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  gemini-3.5-flash-lite busy (503), waiting 30 s
+  no answer for 14e47d1126
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  no answer for d41b012780
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  no answer for 6628b85c2c
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  no answer for dfbd1aeee7
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  gemini-3.5-flash-lite busy (503), waiting 30 s
+  gemini-3.5-flash-lite busy (503), waiting 60 s
+  no answer for d77b57da5c
+  no answer for 2f4cc91ab4
+  no answer for ec20dcd735
+  no answer for d949d4f790
+  no answer for c2c6de45c5
+  no answer for 41e3647aab
+  no answer for 06e4a836a3
+  no answer for 3691ac84f2
+  no answer for 530dc6c655
+  no answer for 8c6fbfa8aa
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  no answer for 8f906a3ee3
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  no answer for bb69134e7d
+  no answer for 64175bfcf2
+  no answer for f40687e3d1
+  no answer for 36c65ce5d5
+  per-minute limit on gemini-3.5-flash-lite, waiting 65 s
+  no answer for 0705123266
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  no answer for 351637b684
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  no answer for e0bd0e40e8
+  no answer for 987aa37970
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  no answer for 49774106e2
+  no answer for a770ccd0c1
+  no answer for 9054570548
+  no answer for 213f6eb075
+  no answer for 92397c82f2
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  no answer for 2b6821e551
+  no answer for bd0056350f
+  no answer for ccdb4e4895
+  no answer for 9661f82c21
+  no answer for 23b36d9d5b
+  no answer for 6f5b5f788d
+  no answer for f1fe0dd428
+  no answer for c60e4268c0
+  no answer for 03f8c2da1f
+  gemini-3.5-flash-lite busy (503), waiting 15 s
+  no answer for 57561c5c25
+  no answer for 8895e04331
+  no answer for 2886af10d7
+  no answer for 5259e33a83
+  no answer for b30fd2049d
+tokens in 1743181, out 95246; 1758 s
