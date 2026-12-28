@@ -1,0 +1,45 @@
+name: Check postings with Gemini
+
+# Gemini checks what the PathMatch AI inference agent found in each PUBLIC career-page posting (no Adzuna/Jooble, contact lines removed, no CV).
+# Carries on where it stopped; ends within minutes when the free allowance is used up or nothing is left.
+on:
+  schedule:
+    - cron: "37 8 * * *"
+    - cron: "37 20 * * *"
+  push:
+    paths: ["posting-check/request.json"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: posting-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GEMINI_LABEL_KEY: ${{ secrets.GEMINI_LABEL_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: What our agent finds (kept between runs)
+        id: pool
+        uses: actions/cache@v4
+        with:
+          path: pool.jsonl
+          key: check-pool-${{ hashFiles('ai-after/jobs.json', 'ai-after/skills.json', 'ai-after/matcher.js', 'posting-check/first.json', 'tools/posting_check_build.cjs') }}
+      - if: steps.pool.outputs.cache-hit != 'true'
+        run: node tools/posting_check_build.cjs ai-after pool.jsonl posting-check/first.json
+      - run: python3 tools/posting_check_gemini.py --max-minutes 20 && bash tools/save_checks.sh
+      - run: python3 tools/posting_check_gemini.py --max-minutes 75 && bash tools/save_checks.sh
+      - run: python3 tools/posting_check_gemini.py --max-minutes 75 && bash tools/save_checks.sh
+      - run: python3 tools/posting_check_gemini.py --max-minutes 75 && bash tools/save_checks.sh
+      - run: python3 tools/posting_check_gemini.py --max-minutes 65
+      - if: always()
+        run: bash tools/save_checks.sh

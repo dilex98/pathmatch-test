@@ -372,3 +372,13 @@ tools/meaning_ensemble.py; report in meaning-ensemble/report.json. Rules were pi
 - **Typical agent mistakes:** "Extended health care" (a benefit) read as Healthcare and clinical; "par le code" as Python; "subject to change" as Change management; employer descriptions; personal traits.
 - **Education and years:** agent and Gemini agree on education in 167 of 199 and on years in 166 of 199 postings. Read the differences before choosing.
 - **Cost:** 1.74 million tokens in for 200 postings, 16 minutes. The free daily limit for all postings is not measured yet.
+
+## Years of experience read again (Dec 28, in the test copy)
+- The old reader turned line breaks into spaces before reading, and missed "4–7 years", "one to three years", "dix (10) années", "12 months", "7+ years in B2B marketing". Agreement with Gemini on 200 postings: 167 -> 196 (the reader was tuned on these 200, so expect a little less elsewhere).
+- 1,768 more postings give a number of years. The level (who sees the posting) changed for 771 of 16,693, mostly mid-level -> senior (376).
+- A weak title ("Associate", "Assistant", "Clerk") now gives way to the years asked, the rule Job Bank postings already followed.
+- tools/years_block.js, years_patch.py; **after every refresh of jobs.json run `node tools/years_build.cjs <site>`** (like study_build.cjs). tests/years.test.js: 23 checks, 9 fail on the old copy.
+
+## Gemini checks all career-page postings (started Dec 28, in progress)
+- .github/workflows/posting-check.yml: 12,591 different postings (779 repeats read once), twice a day until done; answers in posting-check/checks.jsonl. Same prompt, model (3.1 Flash Lite) and one posting per request as the test. The other model (3.5) answered only 130 of 200 and dropped more right skills.
+- Not used by the page yet. Next: apply the removals and additions to the stored skills AND to the table on the card, then compare the four top 10s.

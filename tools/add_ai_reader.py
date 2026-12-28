@@ -121,6 +121,9 @@ function xWho(h,n){
     # field of study in the education part, and the 60/30/10 weights (then run tools/study_build.cjs on the folder)
     import study_patch
     study_patch.apply(site)
+    # the years of experience asked (then run tools/years_build.cjs on the folder)
+    import years_patch
+    years_patch.apply(site)
     print("AI reader added to", site)
 
 
