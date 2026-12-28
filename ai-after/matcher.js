@@ -761,13 +761,29 @@
       return true;
     }
 
-    function profile(title, body, max) {
+    /* Gemini's check of a posting (checks_patch.py): wrong skills out, missing ones in, each with the words that prove it */
+    function applyCheck(job, text, ck) {
+      if (!ck) return job;
+      const nl = text.indexOf("\n"), body = nl < 0 ? "" : text.slice(nl);      /* the proof must be in the text: quoting the title proves nothing */
+      for (const n of ck.d || []) delete job[n];
+      for (const [n, q] of ck.a || []) {
+        if (job[n]) continue;
+        const words = String(q).split(/[^\p{L}\p{N}+#]+/u).filter(Boolean);
+        if (!words.length) continue;
+        const m = new RegExp(words.map((w) => w.replace(/[+]/g, "\\+")).join("[^\\p{L}\\p{N}\\n]+"), "iu").exec(body);
+        if (!m) continue;
+        const a = nl + m.index, b = a + m[0].length, ls = text.lastIndexOf("\n", a) + 1, e = text.indexOf("\n", b), le = e < 0 ? text.length : e;
+        job[n] = { first: a, count: 1, spans: [[a, b]], line: fold(text.slice(ls, le)), ai: true, gem: true };
+      }
+      return job;
+    }
+    function profile(title, body, max, ck) {
       max = max || 40;
       title = cleanTitle(title);
       body = trimPosting(body || "");
       const text = body ? title + "\n" + body : title;
       const tl = String(title).length;
-      const job = find(text), secs = sections(text), rows = [];
+      const job = applyCheck(find(text), text, ck), secs = sections(text), rows = [];
       let kt = 0;
       for (const n in job) {
         const e = job[n];
@@ -854,7 +870,7 @@
       });
     }
 
-    return { setReader, profile, cleanTitle, profileStatus, usefulKw, termWords, find, findCv, report, flags, sections, tagOf, terms, indexCv, matchTerms, termsOn, stopWords: [...stop].sort(), weakWords: [...weak].sort(), meta: dict.meta || {}, size: skills.length, soft: dict.soft || [] };
+    return { setReader, applyCheck, profile, cleanTitle, profileStatus, usefulKw, termWords, find, findCv, report, flags, sections, tagOf, terms, indexCv, matchTerms, termsOn, stopWords: [...stop].sort(), weakWords: [...weak].sort(), meta: dict.meta || {}, size: skills.length, soft: dict.soft || [] };
   }
 
   /* The text as safe HTML, with <mark class="..."> around each mark {a, b, cls, title}. Where marks overlap, the one

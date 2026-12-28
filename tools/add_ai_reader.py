@@ -124,6 +124,9 @@ function xWho(h,n){
     # the years of experience asked (then run tools/years_build.cjs on the folder)
     import years_patch
     years_patch.apply(site)
+    # Gemini's checks of the postings (then run tools/posting_check_apply.cjs on the folder)
+    import checks_patch
+    checks_patch.apply(site)
     print("AI reader added to", site)
 
 

@@ -1864,7 +1864,7 @@ const TAGNAME={T:"Title",R:"Required",K:"Task",N:"",P:"Preferred"};
 function ensureKw(j){
   if(j.kw)return j.kw;
   if(!DICT)return null;
-  const p=DICT.profile(j.title,bodyOf(j),40);
+  const p=DICT.profile(j.title,bodyOf(j),40,j.ck);
   j.kw=p.kw;j.kt=p.kt;
   return j.kw;
 }
@@ -1893,7 +1893,7 @@ function mapData(j){
   if(j._map&&j._map.cv===CV&&j._map.dict===DICT)return j._map;
   const body=bodyOf(j);
   const text=body?j.title+"\n"+body:j.title,cvf=cvFound();
-  const job=DICT.find(text),r=DICT.report(text,cvf,job),secs=DICT.sections(text),fl=DICT.flags(text);
+  const job=DICT.applyCheck(DICT.find(text),text,j.ck),r=DICT.report(text,cvf,job),secs=DICT.sections(text),fl=DICT.flags(text);
   const links={};r.links.forEach(l=>{(links[l.job]=links[l.job]||[]).push(l);});
   const tl=j.title.length;
   const rows=Object.keys(job).filter(n=>!job[n].ai||(job[n].first>=tl&&["Required","Task","Preferred"].includes(DICT.tagOf(job[n],secs)))).map(n=>{
@@ -2125,7 +2125,7 @@ function mapPanel(j){
   const flHtml=m.fl.length?m.fl.map(f=>`<div class="pair">${esc(f.name)}</div>`).join(""):'<span class="note">None found in the text.</span>';
   const kindOf=x=>x.kind==="skill"?"Skill":"Phrase";
   const rows=m.rows.filter(x=>x.counted).map(x=>{
-    const inPost=snip(m.text,x.e.spans[0])+(x.e.count>1?` <i class="note">×${x.e.count}</i>`:"")+(x.e.ai?` <i class="note">· read by our AI</i>`:"");
+    const inPost=snip(m.text,x.e.spans[0])+(x.e.count>1?` <i class="note">×${x.e.count}</i>`:"")+(x.e.gem?` <i class="note">· added by Gemini\u2019s check</i>`:x.e.ai?` <i class="note">· read by our AI</i>`:"");
     let onCv,res;
     if(x.mine){onCv=`<i>You said ${x.st==="M"?"you have this":"you have some of this"}.</i> <span class="note">Not written on your CV.</span>`;res=x.st==="M"?'<span class="pill g" title="Your answer.">Match</span>':'<span class="pill w" title="Your answer. Counts half.">Close</span>';}
     else if(x.st==="M"){
@@ -3785,7 +3785,7 @@ async function loadServer(){
     for(const x of d.jobs){
       const k=norm(x.company)+"|"+norm(x.title)+(x.province?"|"+x.province:"");
       if(m.has(k))continue;
-      m.set(k,{company:x.company,title:x.title,loc:x.loc,date:x.date,type:x.type||"",sources:x.sources,desc:x.desc||"",id:x.id||"",dl:x.dl!=null?x.dl:(x.desc||"").length,ea:x.ea||0,es:x.es||null,mh:x.mh||null,lv:x.lv||null,lg:x.lg||null,df:x.df||null,province:x.province||"",kw:x.kw||null,kt:x.kt||0,
+      m.set(k,{company:x.company,title:x.title,loc:x.loc,date:x.date,type:x.type||"",sources:x.sources,desc:x.desc||"",id:x.id||"",dl:x.dl!=null?x.dl:(x.desc||"").length,ea:x.ea||0,es:x.es||null,mh:x.mh||null,ck:x.ck||null,lv:x.lv||null,lg:x.lg||null,df:x.df||null,province:x.province||"",kw:x.kw||null,kt:x.kt||0,
         ageH:x.postedAt?(Date.now()-Date.parse(x.postedAt))/36e5:x.ageH!=null?x.ageH+(Date.now()-at)/36e5:null,snap:!!d.mock,partial:!!x.partial,noc:x.noc||null,op:x.op||0});
     }
     const before=new Set(JOBS.map(jkey)),wasFresh=new Set(JOBS.filter(j=>j.fresh).map(jkey));
