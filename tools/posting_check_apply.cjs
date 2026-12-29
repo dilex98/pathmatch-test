@@ -12,11 +12,21 @@ for (const f of fs.readdirSync(path.join(dir, "d"))) Object.assign(T, JSON.parse
 for (const l of fs.readFileSync(src, "utf8").trim().split("\n")) { const c = JSON.parse(l); for (const i of c.ids) C.set(i, c); }
 /* a language must be proved by a language word ("French" was once "proved" by a job title written in French) */
 const LANG = /^(French|English|Bilingual.*|Spanish|.*languages?.*)$/i, LWORD = /fran[cç]|french|anglais|english|biling|espagnol|spanish|lang/i, sound = ([n, , q]) => !LANG.test(n) || LWORD.test(q);
+/* a field of study is scored under Education, not as a skill ("degree in business administration" was added as Business administration) */
+const DEG = /\b(degree|bachelor'?s?|master'?s degree|diploma|dipl[oô]me|bacc(?:alaur[ée]at)?\b|licence en|DEC en|DEP en|university education|field of study)/i;
+const lineOf = (t, q) => { const i = t.toLowerCase().indexOf(String(q).toLowerCase()); if (i < 0) return ""; const a = t.lastIndexOf("\n", i) + 1, b = t.indexOf("\n", i); return t.slice(a, b < 0 ? t.length : b); };
+/* what the job title itself names is never removed ("Account Coordinator - SEM (Paid Search)" lost paid media) */
+const inTitle = (title) => new Set(Object.keys(eng.find(title)));
+let nDeg = 0, nTit = 0;
 let n = 0, before = 0, after = 0, out = 0, inn = 0; const S = (kw) => kw.filter((x) => x[1] === "s").length;
 for (const j of J.jobs) {
   const c = C.get(j.id), had = !!j.ck; delete j.ck;
   if (!T[j.id] || (!c && !had)) continue;
-  const ck = c && (c.drop.length || c.add.some(sound)) ? { d: c.drop, a: c.add.filter(sound).map((x) => [x[0], x[2]]) } : null;
+  let ck = null;
+  if (c) {
+    const tt = inTitle(j.title || ""), d = c.drop.filter((x) => !tt.has(x) || (nTit++, false)), a = c.add.filter(sound).filter((x) => !DEG.test(lineOf(T[j.id], x[2])) || (nDeg++, false));
+    if (d.length || a.length) ck = { d, a: a.map((x) => [x[0], x[2]]) };
+  }
   if (ck) j.ck = ck;
   const old = new Set((j.kw || []).filter((x) => x[1] === "s").map((x) => x.slice(3))), p = eng.profile(j.title || "", T[j.id], 40, ck);
   before += old.size; after += S(p.kw); const now = new Set(p.kw.filter((x) => x[1] === "s").map((x) => x.slice(3)));
@@ -25,3 +35,4 @@ for (const j of J.jobs) {
 }
 fs.writeFileSync(jp, JSON.stringify(J));
 console.log(`${n} postings carry a check. Counted skills per posting ${(before / n).toFixed(1)} -> ${(after / n).toFixed(1)} (${out} out, ${inn} in).`);
+console.log(`Left out: ${nTit} removals of a skill named in the job title, ${nDeg} additions that come from a degree line.`);
