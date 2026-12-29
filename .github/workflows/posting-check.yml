@@ -4,8 +4,12 @@ name: Check postings with Gemini
 # Carries on where it stopped; ends within minutes when the free allowance is used up or nothing is left.
 on:
   schedule:
+    # several tries: GitHub starts scheduled runs late or not at all (Dec 29); one that finds the allowance used up ends in minutes
     - cron: "37 8 * * *"
-    - cron: "37 20 * * *"
+    - cron: "7 11 * * *"
+    - cron: "37 14 * * *"
+    - cron: "7 18 * * *"
+    - cron: "37 22 * * *"
   push:
     paths: ["posting-check/request.json"]
   workflow_dispatch: {}
@@ -36,12 +40,6 @@ jobs:
           key: check-pool-${{ hashFiles('ai-after/jobs.json', 'ai-after/skills.json', 'ai-after/matcher.js', 'posting-check/first.json', 'tools/posting_check_build.cjs') }}
       - if: steps.pool.outputs.cache-hit != 'true'
         run: node tools/posting_check_build.cjs ai-after pool.jsonl posting-check/first.json
-      # Dec 29: one posting per request uses up the free allowance after about 500. Are 4 per request as good? (the 200 test postings again)
-      - name: Test, 4 postings per request
-        run: |
-          python3 tools/posting_test_gemini.py --check posting-test/ours.jsonl --batch 4 --pause 4 --model gemini-3.1-flash-lite --out posting-test/check-b4.jsonl | tee -a posting-test/log-check-b4.txt
-          git config user.name "path-match-bot"; git config user.email "path-match-bot@users.noreply.github.com"
-          git add posting-test; git diff --cached --quiet || git commit -qm "Test: 4 postings per request"
       - run: python3 tools/posting_check_gemini.py --max-minutes 20 && bash tools/save_checks.sh
       - run: python3 tools/posting_check_gemini.py --max-minutes 75 && bash tools/save_checks.sh
       - run: python3 tools/posting_check_gemini.py --max-minutes 75 && bash tools/save_checks.sh
