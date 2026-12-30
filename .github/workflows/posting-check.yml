@@ -26,6 +26,8 @@ jobs:
       GEMINI_LABEL_KEY: ${{ secrets.GEMINI_LABEL_KEY }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main        # the newest answers, also when this run had to wait for another one
       - uses: actions/setup-node@v4
         with:
           node-version: 20
