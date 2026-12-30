@@ -35,6 +35,7 @@ import re
 import sys
 import time
 import unicodedata
+import http.client
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -226,6 +227,11 @@ def ask(key, model_list, prompt, log):
                     time.sleep(wait)
                     continue
                 raise RuntimeError(f"{model}: HTTP {e.code} {msg}")
+            except (TimeoutError, ConnectionError, urllib.error.URLError, http.client.HTTPException) as e:      # no answer in time (Dec 30: two runs ended on this)
+                only_unreadable = False
+                log(f"  no answer from {model} ({e.__class__.__name__}), waiting 20 s")
+                time.sleep(20)
+                continue
             except (json.JSONDecodeError, KeyError, IndexError) as e:
                 log(f"  unreadable answer from {model} ({e.__class__.__name__}), retrying")
                 time.sleep(5)
