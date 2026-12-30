@@ -1763,3 +1763,25 @@
 {"k":"118053ea474176a3","ids":["f17036821d"],"drop":["Team management"],"add":[["Emergency nursing","required","Département : Urgence"],["Health professional licences","required","Membre en règle de l’ Ordre"]]}
 {"k":"118055a4a1eb4027","ids":["ad0fea92f9"],"drop":[],"add":[["Infrastructure","required","joining our Infrastructure team"]]}
 {"k":"118281f6cba6aefd","ids":["cdd8bd61e7"],"drop":["Environmental sustainability","Learning agility"],"add":[["Mobile frameworks","required","Expérience en développement mobile"]]}
+{"k":"11891ac01fd94877","ids":["f9348ec1e4"],"drop":["Integrity"],"add":[["Driving licences","required","valid Canadian driver’s license"]]}
+{"k":"11894a95ce096e38","ids":["02f0dcfc04"],"drop":["Electrical engineering","Computer hardware","Mechanical systems design","Little's law and flow","Mechanical engineering","Digital Literacy","Machine elements","CNC and machining"],"add":[]}
+{"k":"1191e0ea1fe2e079","ids":["c1c4669424"],"drop":["Team management","Recruitment","Electrical engineering","Food safety and hospitality","Sales","Construction safety"],"add":[["Driving licences","required","permis de conduire provincial valide"]]}
+{"k":"11a322df9514da85","ids":["3eae489573"],"drop":["Early childhood education","Training and teaching","Print design","Manufacturing cost","HR metrics","Proactivity","Results orientation","Procurement","Accountability","Strategic thinking","Meets deadlines"],"add":[]}
+{"k":"11a450ca31112d69","ids":["2784f9d53a"],"drop":["Machine safeguarding"],"add":[["Loss prevention and investigations","required","experience in Loss Prevention / Risk"]]}
+{"k":"11a658235ef2f08f","ids":["b6c08456ae"],"drop":["Resourcefulness","Proactivity","Environmental sustainability","Electromagnetic compatibility"],"add":[["Cloud databases","required","Knowledge of Azure Storage"]]}
+{"k":"11acc5d10193bf96","ids":["388446d211"],"drop":["Family business","Franchising","Diplomacy and tact","Accounts payable and receivable"],"add":[["Automotive repair","required","Connaissance dans l'automobile"],["Driving licences","required","Détenir un permis de conduire valide"]]}
+{"k":"11bed3284e3eb9b7","ids":["e55fbb8983"],"drop":["Healthcare and clinical","Market research","Sales","Accounting","Recruitment"],"add":[["Professional engineer","required","Professional engineering license (Required)"]]}
+{"k":"11c2976ca162af24","ids":["122f3d17cd"],"drop":[],"add":[]}
+{"k":"11c8feb46e2d2f52","ids":["02bfc6d3d0"],"drop":["Ecology field work","Shared services","Proactivity"],"add":[["Financial analysis","required","holistic financial services practice"]]}
+{"k":"11c9b65343b6972e","ids":["eacdd42d5e"],"drop":[],"add":[["AI agents","required","use AI tools to improve manual"],["Executive presentations","required","preparing senior executive materials"]]}
+{"k":"11d1191dbed65ea6","ids":["263c5f3130"],"drop":[],"add":[]}
+{"k":"11d8d248ffff6ed6","ids":["981d7479c4"],"drop":[],"add":[["AI coding assistants","required","Use AI tools as a consistent"],["Budgeting","required","Manage significant, multi-million dollar budgets"]]}
+{"k":"11dfdafa21f39bfb","ids":["6f22eaa82d"],"drop":["Hydraulics engineering","Chiropractic and massage"],"add":[["Driving licences","required","Permis de conduire valide, classe 3"]]}
+{"k":"11e211097dc8a141","ids":["c91d7e523c"],"drop":["Workforce scheduling","Recruitment"],"add":[["Emergency medical response","required","Intervenir de façon autonome lors des urgences"]]}
+{"k":"11e29860e9174845","ids":["659eaf4e9c"],"drop":[],"add":[["Crisis communication","required","Évaluer le risque suicidaire et homicidaire"]]}
+{"k":"11e5e96a4f343c21","ids":["aac3a7b569"],"drop":[],"add":[]}
+{"k":"11e65e616116f6d1","ids":["74758cd660"],"drop":["French","Recruitment"],"add":[]}
+{"k":"11e6dd7ecb071a6a","ids":["a736b02ac5"],"drop":["Agile and Scrum","Microsoft Office","Programming"],"add":[["Technical writing","required","Develop training materials"]]}
+{"k":"11e9aa5a7078aa50","ids":["51568b1bc4"],"drop":["Sales management"],"add":[["Coaching certifications","required","plus ongoing coaching"]]}
+{"k":"11ed768c3470d85f","ids":["9e0209fa0a"],"drop":["Social media and content","Marketing"],"add":[["Event project management","required","Event planning and management"]]}
+{"k":"11f0a3491631bb1f","ids":["fe252a98d9"],"drop":["Project management","Employee and labour relations","UI design","Microsoft Office","Social and community services","Fitness and sport coaching","Digital Literacy"],"add":[["Event coordination (hospitality)","asset","event coordination and volunteer management"]]}
