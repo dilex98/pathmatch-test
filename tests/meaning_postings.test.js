@@ -47,9 +47,9 @@ const SAMPLES = ["Coordonner la réception des marchandises  et   l'inventaire."
     const J = JSON.parse(fs.readFileSync(path.join(dir, "jobs.json"), "utf8")).jobs;
     const TEXT = {};
     for (const f of fs.readdirSync(path.join(dir, "d"))) Object.assign(TEXT, JSON.parse(fs.readFileSync(path.join(dir, "d", f), "utf8")));
-    const sample = J.filter((j) => TEXT[j.id]).filter((_, i) => i % 400 === 0).slice(0, 40).map((j) => ({ id: j.id, title: j.title || "", text: TEXT[j.id], kw: j.kw }));
+    const sample = J.filter((j) => TEXT[j.id]).filter((_, i) => i % 400 === 0).slice(0, 40).map((j) => ({ id: j.id, title: j.title || "", text: TEXT[j.id], kw: j.kw, ck: j.ck || null }));
     const res = await page.evaluate((S) => S.map((j) => {
-      const kw = DICT.profile(j.title, j.text, 40).kw;
+      const kw = DICT.profile(j.title, j.text, 40, j.ck).kw;
       const a = JSON.stringify([...kw].sort()), b = JSON.stringify([...j.kw].sort());
       return [j.id, a === b];
     }), sample);

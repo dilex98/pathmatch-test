@@ -36,9 +36,9 @@ const withText = J.filter((j) => TEXT[j.id]);
 let same = 0, diff = null, withAi = 0;
 const plain = M.engine(dict);
 for (let i = 0; i < withText.length; i += Math.floor(withText.length / 300)) {
-  const j = withText[i], kw = eng.profile(j.title || "", TEXT[j.id], 40).kw;
+  const j = withText[i], kw = eng.profile(j.title || "", TEXT[j.id], 40, j.ck).kw;
   if (JSON.stringify(kw) === JSON.stringify(j.kw)) same++; else if (!diff) diff = { id: j.id, stored: j.kw.slice(0, 8), now: kw.slice(0, 8) };
-  const p = new Set(plain.profile(j.title || "", TEXT[j.id], 40).kw);
+  const p = new Set(plain.profile(j.title || "", TEXT[j.id], 40, j.ck).kw);
   if (kw.some((c) => !p.has(c) && c[1] === "s")) withAi++;
 }
 ok(`300 postings: the stored keywords are what profile() gives with the AI on (${same} identical)`, !diff, diff);

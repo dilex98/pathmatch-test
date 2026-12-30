@@ -389,3 +389,11 @@ tools/meaning_ensemble.py; report in meaning-ensemble/report.json. Rules were pi
 - Next run first repeats the 200 test postings with 4 per request (posting-test/check-b4.jsonl). If it judges as well as one per request, the pace becomes about 4 times faster.
 - **4 postings per request (Dec 29, the 200 test postings again):** same verdict as one per request on 90.6% of the finds. On the 109 labels that do not depend on either: wrong skills removed 13 of 31 against 14, right skills lost 3 of 78 against 4. On the second sample (drawn from the one-per-request answers, so it favours them): 75% right against 82%. It removes 2.6 a posting against 3.6. Decision: the priority postings one per request, the others four.
 - The scheduled run of Dec 29 08:37 UTC never started (GitHub); five start times a day now.
+
+## Gemini's removals applied to the first 1,455 postings (Dec 30, test copy)
+- All 951 priority postings are checked. Applied: **removals only** (3,078 skills out). Hand check of 75 fresh changes (Claude, not blind): removals 25 of 30 right, additions 32 of 45, so additions stay in checks.jsonl but are not used (`--add` puts them back; the top 10s are the same either way).
+- Never removed: what the job title names (65 cases), Microsoft Office and Excel (Gemini removed them where the posting asks for them).
+- Most removed: Sales, Accountability, Proactivity, Recruitment, Works under pressure, Accounting, IT support, Healthcare and clinical (74 to 141 times each): company descriptions, hiring text, degree lists and traits.
+- Four CVs, before -> after: top 10 kept 10, 8, 8, 8; averages 51.5/48.4/45.6/62.2 -> 52.0/50.3/45.6/61.4. The lists hardly move; the gain is fewer false gaps. CV 4 gains a "Health and Safety Advisor", which does not fit.
+- Re-run `node tools/posting_check_apply.cjs ai-after` as more checks arrive. **After a refresh of jobs.json, in this order:** ai_postings.cjs, study_build.cjs, years_build.cjs, posting_check_apply.cjs.
+- Gemini jobs now retry when Google does not answer in time (two runs had stopped on it).
