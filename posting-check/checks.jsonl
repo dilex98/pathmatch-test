@@ -3507,3 +3507,11 @@
 {"k":"160bee6e5bcdd381","ids":["c3aaabc160"],"drop":["DevOps and cloud"],"add":[]}
 {"k":"161206ea9fad2af3","ids":["6ccaf0dc7f"],"drop":["Software development","Proactivity","Testing and validation","Crane and rigging","Mathematical modeling","Design and creative tools","Networking"],"add":[]}
 {"k":"1617083096380a8f","ids":["48020bc35f"],"drop":["Procurement","Accounting","Accounting standards","Compensation and benefits","IT support"],"add":[]}
+{"k":"161e3094c80e99bc","ids":["19b819cf85","71164cb6fd"],"drop":["Integrity","Personal financial planning","Investment management","Sales","Automation"],"add":[["Customer success","required","Provide exceptional customer experience"],["Email platforms","required","Respond to inquiries via telephone, email"]]}
+{"k":"161e7b99f261e0a7","ids":["bfe804992c"],"drop":["Patient education","Compensation and benefits"],"add":[["Business strategy","required","Writing and implementing territory business plans"]]}
+{"k":"162ff112c921844f","ids":["f89b6ae8ac"],"drop":["Hotel operations","Human resources"],"add":[["Office coordination","required","Enable efficiency in the administration of employee"]]}
+{"k":"1635d4346d11a42f","ids":["939204237b"],"drop":["Municipal services","SD-WAN and network services","Heavy civil construction"],"add":[["Cloud architecture","required","conçois l'architecture pour l'intégration des technologies"]]}
+{"k":"1667c0052292a8b6","ids":["cb4b0035a8"],"drop":["Research and development","Accountability","Military service"],"add":[["Driving licences","required","Valid driver’s licence"]]}
+{"k":"166d97b42a5c3d30","ids":["b5ba8f8bc9"],"drop":["Accountability","Food safety and hospitality","Healthcare and clinical","Enthusiasm"],"add":[]}
+{"k":"1673ceaed2d9c53d","ids":["54d00da2eb"],"drop":["Avionics systems integration"],"add":[["Technical writing","required","Clear technical documentation"]]}
+{"k":"1681d16087b54281","ids":["826b5a3451"],"drop":[],"add":[["Data analysis","required","integrating AI and data-enabled analysis"],["Technical writing","required","strong written/verbal communication"]]}
