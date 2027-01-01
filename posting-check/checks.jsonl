@@ -3527,3 +3527,871 @@
 {"k":"39a9f1e20aefebe7","ids":["8e038ee2cf"],"drop":["Food safety and hospitality","Sales"],"add":[["Retail customer service","task","Ensuring a high level of customer service"],["Loss prevention and investigations","task","Ensuring Loss prevention best practices"]]}
 {"k":"39aa6fc316419654","ids":["db792c98c1"],"drop":[],"add":[]}
 {"k":"39ad1e169dbf190a","ids":["934493dd3b"],"drop":["Compensation and benefits"],"add":[]}
+{"k":"39b3af71ca141b61","ids":["7f0d63a439"],"drop":[],"add":[]}
+{"k":"39d31c494340feb9","ids":["85d84efc02","baf58f183d"],"drop":["Software development","Civil and structural engineering"],"add":[["Technical writing","required","Produire la documentation technique et fonctionnelle"]]}
+{"k":"39dd299c6ef58862","ids":["e828925020"],"drop":["Social and community services","Financial analysis","Hypothesis-driven improvement","Persuasion and influence"],"add":[]}
+{"k":"39df016f4d17ccd5","ids":["aa55253025"],"drop":[],"add":[]}
+{"k":"39e042fbfd4deb74","ids":["af26adf11d"],"drop":["Cybersecurity","Team management","Sales","Security testing tools","Electrical engineering","Patrol and surveillance"],"add":[]}
+{"k":"39f1fa747dd579b4","ids":["29252f9c90"],"drop":["Sales","C and C++"],"add":[["Microsoft Office","required","Well versed with Microsoft technologies"]]}
+{"k":"39f8db6b21c0dec3","ids":["7318c9e66c"],"drop":["JavaScript and TypeScript","Security guard services","Market research","Materials engineering","Civil and structural engineering","Budgeting"],"add":[]}
+{"k":"39fb4f376a4be7d2","ids":["4d46073068"],"drop":["Google Workspace"],"add":[["Data analysis","required","Analyser des données quantitatives et qualitatives"],["Marketing budget","required","Gérer un budget d’essais en croissance"]]}
+{"k":"3a00142b26b62fd5","ids":["8a01d589b2"],"drop":[],"add":[["Go","required","Ruby, JavaScript, Scala, and Go"],["AI agents","required","leverage AI tools to accelerate development"]]}
+{"k":"3a05d28d8cafacc9","ids":["8639f9aa0a"],"drop":["Disability support"],"add":[["Ordre professionnel","required","Membre en règle de l' OIIQ"]]}
+{"k":"3a06a9fed811e61a","ids":["bed970a959"],"drop":["Metrology and inspection","Tendering"],"add":[["Ordre professionnel","required","membre en règle de l’Ordre"]]}
+{"k":"3a15b1fe2cdb8c01","ids":["91b640081a"],"drop":[],"add":[]}
+{"k":"3a1c77006c95c0aa","ids":["e65ee8b7c5"],"drop":["Management consulting","IT support","Month-end close","Personal financial planning"],"add":[["Driving licences","required","Valid NB driver’s license"]]}
+{"k":"3a2357c37c68ca96","ids":["923b864eef"],"drop":["Freelance and gig work","Textile and apparel production"],"add":[["Customer acquisition strategy","required","digital acquisition, retention"],["Customer journey mapping","required","Understand the full customer journey"]]}
+{"k":"3a25d8eaf700e300","ids":["a01ee2dc1a"],"drop":["Healthcare and clinical","IT service management","Supply chain","Mechanical commissioning","Restaurant management","C and C++"],"add":[["Cloud architecture","required","infrastructure infonuagique sur AWS"],["Container and Kubernetes security","required","Kubernetes à grande échelle"]]}
+{"k":"3a2692a3afe31317","ids":["ad522d3630"],"drop":["Performing arts","Marketing","Commission and incentives","Compensation and benefits","Sales","Tax"],"add":[["Cybersecurity","required","Artificial Intelligence, Cybersecurity, Data Engineering"]]}
+{"k":"3a26968f266a5f16","ids":["5d3731ebc7"],"drop":["Learning agility","Beverage production","Sales","Compliance","Maintenance and reliability"],"add":[["Kitchen management","task","l’ensemble des opérations culinaires"]]}
+{"k":"3a270c666e589198","ids":["de79edd4f6"],"drop":["HR metrics","Financial regulation"],"add":[]}
+{"k":"3a289a08f9eb3078","ids":["9d257addbd"],"drop":["Month-end close","Compliance","Sales"],"add":[["Financial statements analysis","required","prepare working papers and financial statements"],["Corporate training","task","Engage in training staff"]]}
+{"k":"3a296c39701391f6","ids":["1363410855","67768a4cb4"],"drop":["DevOps and cloud"],"add":[]}
+{"k":"3a36c2ec2c5bffff","ids":["a16c67c68f"],"drop":["Management consulting","Pavement engineering","Ecology field work","Healthcare and clinical","Market research","Project execution and monitoring"],"add":[["Driving licences","required","Valid driver’s license"]]}
+{"k":"3a45ccd6f7c9fb7e","ids":["35b309d45b","743278ad3a"],"drop":["DevOps and cloud"],"add":[]}
+{"k":"3a5e4c9bbe41ac83","ids":["4a8ba794e8"],"drop":["IT support","Maintenance and reliability","Wearables and health data","DevOps and cloud","Testing and validation"],"add":[]}
+{"k":"3a60d9c565f08858","ids":["366c7427de"],"drop":["Computer hardware","Firmware development","Data scraping APIs","Works under pressure","Enthusiasm"],"add":[]}
+{"k":"3a68358c209fa2f0","ids":["36614eb147"],"drop":["Food safety and hospitality","Marketing"],"add":[]}
+{"k":"3a6a2a2659d01792","ids":["a38e91bb2b"],"drop":["Food safety and hospitality","Labour market analysis"],"add":[]}
+{"k":"3a72d80455db16b3","ids":["6934b41b05"],"drop":["Dashboards","IT project delivery","Product design","Firmware development","Proactivity","Microsoft Office","Facilitation"],"add":[]}
+{"k":"3a75956b275db61e","ids":["1187b2a7af"],"drop":["Building services (MEP)"],"add":[]}
+{"k":"3a7b8b8a2bed31dd","ids":["0b837080df"],"drop":["Diplomacy and tact"],"add":[["Driving licences","required","Permis de conduire classe 5 valide"]]}
+{"k":"3a7c1eaa8d6f8d81","ids":["01ec09e809","4e78cf9bde"],"drop":["Civil and structural engineering"],"add":[]}
+{"k":"3a7d91ec684d4840","ids":["1e610d4d5d"],"drop":["Compensation and benefits","Branding"],"add":[["Credit analysis and lending","task","operational, credit effectiveness, and compliance"]]}
+{"k":"3a85e4ecb8452862","ids":["a85d193ebd"],"drop":["Healthcare and clinical","Agile and Scrum","Digital identity and fraud"],"add":[]}
+{"k":"3a8858c0bc79669e","ids":["7e0942535c"],"drop":["Higher education teaching","Training and teaching"],"add":[["Technical writing","required","Documenter les solutions techniques"]]}
+{"k":"3a8e84688c2c29af","ids":["2b02ca464a"],"drop":[],"add":[]}
+{"k":"3a924315a5f7f68d","ids":["00d1c6ec61"],"drop":["Design research","Agile and Scrum","Works under pressure","Distribution","Recruitment"],"add":[]}
+{"k":"3a9ba5fbf2297371","ids":["54a5c405a5"],"drop":["Marketing","Accounting","Explaining complex ideas"],"add":[]}
+{"k":"3a9e52c3e39c9d8c","ids":["41121c282d"],"drop":["Budgeting","Endurance sports"],"add":[["Go","required","Proficiency in Go or Python"]]}
+{"k":"3a9f351e3d934f81","ids":["c90060d947"],"drop":["Social media and content"],"add":[["Technical writing","required","contributing to code reviews and documentation"]]}
+{"k":"3aa5036da0428b73","ids":["91bb9ff290"],"drop":["Accountability","Team management","Recruitment"],"add":[["Health professional licences","required","Registered with the College of Nurses"]]}
+{"k":"3ab1b7911ddc6228","ids":["8895e04331"],"drop":["Resource planning","Health and safety","Capacity and utilization analysis","Privileged access management"],"add":[["Technical writing","task","Rédiger les procédures et directives"]]}
+{"k":"3ab5de9743cd1837","ids":["693c7c75a1"],"drop":["Reception","Sales presentations and demos","Help desk ticketing","Databases","SQL","Networking"],"add":[]}
+{"k":"3ab6befa19429ffb","ids":["3462efb0a1","6e730fac0d"],"drop":["Learning agility","Software development","Email platforms","Low-code / no-code","Change management","Excel","Freelance and gig work","Accounts payable and receivable"],"add":[]}
+{"k":"3abaa250e9ca3484","ids":["733a0888fa"],"drop":["Dashboards","JavaScript and TypeScript","Accounts payable and receivable","Hours of service and logbooks","Proactivity","Project management","Recruitment"],"add":[]}
+{"k":"3ac45125655b8dbd","ids":["01aaaa494e"],"drop":["Rehabilitation engineering","Recruitment"],"add":[["Driving licences","required","Permis de conduire valide"]]}
+{"k":"3ad19bcad98e2943","ids":["4c862a6023"],"drop":["Networking","Financial analysis","Recruitment","Privacy and data protection"],"add":[]}
+{"k":"3adb216d85eab18b","ids":["919e1cf498"],"drop":["Message queues","Banking","Compensation and benefits","Training and development","Data mining","Requirements analysis"],"add":[]}
+{"k":"3ade5601f1f26303","ids":["a5671b3d4b"],"drop":["Human resources","Manufacturing experience","Recruitment","Onboarding"],"add":[]}
+{"k":"3adeda0b99eb6eab","ids":["1b356c5d9e"],"drop":["Store opening and closing","Agile and Scrum","Avionics systems integration","Works under pressure","Compensation and benefits","Internal mobility"],"add":[]}
+{"k":"3ae28543657a2429","ids":["7dbf8f800c"],"drop":["Music","Construction and estimating"],"add":[]}
+{"k":"3ae34eb589234255","ids":["80ecb4d3eb"],"drop":["Chemical plant operations","Aerospace engineering","Industrial controls and PLC","Digital Literacy","Enthusiasm"],"add":[]}
+{"k":"3aeb0d00291e2a37","ids":["4fcd7152b3","a49d60ec77"],"drop":["Procurement","Marketing","Investment management","Sales","Automation"],"add":[["Business administration","required","Bachelor’s degree in business administration"]]}
+{"k":"3af93a077ebd1fcb","ids":["27a9fdbe5b"],"drop":["Digital transformation","Dashboards","Data scraping APIs","Testing and validation","Industrial controls and PLC"],"add":[]}
+{"k":"3afd18bf67a7f63c","ids":["0f71a2d750"],"drop":[],"add":[]}
+{"k":"3afd9e3938186a6a","ids":["d652a9b06d"],"drop":["Financial analysis","Law enforcement","DevOps and cloud","Commercial contracts","Marketing","Print design","Sales","Shared services","Work organization"],"add":[["Medicine","required","Doctor of Medicine (MD) or equivalent"]]}
+{"k":"3b049836c9768e81","ids":["8bab937ee9"],"drop":["Healthcare and clinical","Facilitation","Accounting"],"add":[["Credit analysis and lending","required","exercising credit judgement"]]}
+{"k":"3b06da778567c357","ids":["222334678b"],"drop":["Indigenous languages","Language levels (CEFR)","Punctuality"],"add":[]}
+{"k":"3b14c1d5dd98969f","ids":["175629210c"],"drop":["Punctuality"],"add":[["Ordre professionnel","required","Membre en règle de l'OIIQ"]]}
+{"k":"3b1a16bde15fe7d5","ids":["267bf5629f","f87deaf918"],"drop":["Programming","Tooling"],"add":[["Technical writing","required","Produire la documentation technique"]]}
+{"k":"3b21fa6be8eb0ec2","ids":["14ac7c0f41"],"drop":[],"add":[["Technical writing","task","present ideas clearly to stakeholders"]]}
+{"k":"3b229de799e1608a","ids":["1d6adb57d9"],"drop":["Plumbing and pipefitting","Data entry"],"add":[]}
+{"k":"3b272fcbc2a912db","ids":["1d579dc232"],"drop":["Testing and validation","Building permits"],"add":[["Corporate finance","required","fixed income markets"]]}
+{"k":"3b28945ed393d198","ids":["1be5f7b903"],"drop":["Food security programs","Recruitment"],"add":[["Retail customer service","required","Conseiller et fidéliser la clientèle"]]}
+{"k":"3b2e6bc2925b09b5","ids":["c686d88b81"],"drop":[],"add":[["Firmware development","required","driver stacks, and firmware"],["Container and Kubernetes security","required","container orchestration tools (e.g., Kubernetes"]]}
+{"k":"3b3663411a2bcdb0","ids":["ebe740db98"],"drop":["Data center operations"],"add":[["CAD","required","connect Aran to customers' CAD/BIM"],["Construction management software","required","document and project-management systems"]]}
+{"k":"3b3b77da9ae91771","ids":["f5f314ab05"],"drop":[],"add":[]}
+{"k":"3b3f5cc76198d014","ids":["ca1e303201"],"drop":["Credit analysis and lending","CRM tools","Recruitment"],"add":[["Insurance","required","join our Commercial Insurance team"]]}
+{"k":"3b4135845f3a5095","ids":["602f5b1bf8"],"drop":["Metrology and inspection","IT service management"],"add":[["Environmental management systems","required","environmental management programs"]]}
+{"k":"3b45755794d123a9","ids":["02785c226f"],"drop":["Fitness and sport coaching"],"add":[]}
+{"k":"3b4a618f0f6b36eb","ids":["83f320d098"],"drop":["Fintech","Accounts payable and receivable","Customer complaints in store","Financial analysis","Accounting"],"add":[["API design and documentation","required","REST APIs, JSON/XML"]]}
+{"k":"3b50254e98828208","ids":["532a02f14b"],"drop":["Character design"],"add":[["Creative writing","required","Translate scripts"]]}
+{"k":"3b578aeea78e9ec5","ids":["c96651a9be"],"drop":["Career development"],"add":[["Customer success","task","offrant une expérience client exceptionnelle"],["Networking","required","développer et maintenir un réseau d’affaires"]]}
+{"k":"3b5824c867fb1c91","ids":["270ad21e03"],"drop":["Product design","Assembly","Environmental sustainability","Compliance","Student assessment"],"add":[["Coaching certifications","required","Provide direct leadership, direction, coaching"]]}
+{"k":"3b5a503baac0d56c","ids":["d886ca8575"],"drop":["Software development","Retail operations","Compensation and benefits"],"add":[["Coaching certifications","required","Train, mentor, and provide ongoing feedback"],["Customer acquisition strategy","task","drive customer acquisition by coaching"]]}
+{"k":"3b5ce52ebd098a71","ids":["04e2c20457"],"drop":["Language levels (CEFR)","Software development","DevOps and cloud"],"add":[["Help desk ticketing","required","outil de billetterie C2"],["Troubleshooting","required","diagnostiquer, appliquer la solution"]]}
+{"k":"3b69a63bdd010dcc","ids":["64f02d5795"],"drop":["Design of experiments (mechanical)"],"add":[["Technical writing","required","Define and contribute to circuit requirement specifications"]]}
+{"k":"3b6d7b2ebac15e20","ids":["d4178ec3ef"],"drop":["Testing and validation","Corporate finance analysis","Diplomacy and tact","Curiosity","Results orientation"],"add":[["Policy research and analysis","required","analysant les cadres, les normes et les"]]}
+{"k":"3b6dbaeb4ef572f6","ids":["1dfc465158"],"drop":["C and C++","DevOps and cloud","Version control"],"add":[["API design and documentation","required","Strong proficiency in C#, .NET, APIs, and"]]}
+{"k":"3b760d223f718029","ids":["890daf9da0"],"drop":["Fine arts","Branding","Project execution and monitoring","CAD","Management"],"add":[["Digital art","required","Modéliser et sculpter les personnages"]]}
+{"k":"3b7b133f2e773fca","ids":["02bb6b415c"],"drop":["Recruitment","Building operations management","Proactivity","Procurement","Personal financial planning","Financial analysis","Fundraising for startups","Machine setup","Healthcare and clinical","Wealth and private banking","Testing and validation"],"add":[["Customer needs analysis","required","lead consultative discovery and video pitch"]]}
+{"k":"3b7b50556a93fb57","ids":["62ce43fea0"],"drop":["Networking","Privacy and data protection"],"add":[["Reception","required","Maintaining the front desk and reception"]]}
+{"k":"3b7bae5f5df0d603","ids":["f3bb74145d"],"drop":["Proactivity","Accountability","C and C++"],"add":[["Cybersecurity","required","deep security expertise with hands-on engineering"],["Authentication protocols","required","including authentication, authorization, and secure machine-to-machine"]]}
+{"k":"3b7fa0699ad437e5","ids":["6e96688eaa"],"drop":[],"add":[["Customer needs analysis","required","Analyser les besoins actuels et futurs"]]}
+{"k":"3b8026e1a3e96634","ids":["be2c8dc119"],"drop":["Integrity","Persuasion and influence","Logistics"],"add":[["Customer analytics","required","social analytics tools, social listening platforms"],["Technical writing","required","Develop comprehensive social playbooks"]]}
+{"k":"3b806efb45b99b50","ids":["48167bb69f"],"drop":["Grinding and finishing","Food security programs"],"add":[["Nutrition and dietetics","required","respect des exigences nutritionnelles"]]}
+{"k":"3b813860ac87a955","ids":["d60e3e60a7"],"drop":["Procurement"],"add":[["CRM tools","required","CRM systems such as Salesforce or HubSpot"]]}
+{"k":"3b82409f33232e9c","ids":["69a8e02139"],"drop":["Truck driving"],"add":[["Emergency medical response","asset","Medical evacuation experience (an asset)"]]}
+{"k":"3b8afe99b7d6acaa","ids":["b0c0d9f307"],"drop":["Version control","Cybersecurity","Software development"],"add":[["Project management","required","Project manage every campaign"]]}
+{"k":"3b8f7a2fc4998f2a","ids":["873a3a7f55"],"drop":["Version control","Microsoft 365 administration","ISO standards","Diversity, equity and inclusion","ERP"],"add":[]}
+{"k":"3b95077fe34e8732","ids":["435834de63"],"drop":[],"add":[["Driving licences","required","Véhicule requis"],["Ordre professionnel","required","Membre en règle de l' OIIQ"]]}
+{"k":"3b9c27ed189e7386","ids":["e4c8d16bcd"],"drop":["Software development"],"add":[]}
+{"k":"3b9fdfebda8d9e71","ids":["0e907a5328"],"drop":["Construction real estate projects","Performing arts","Software development","Empathy","Market research","Curiosity","Enthusiasm","Horticulture"],"add":[["Driving licences","required","Permis de conduire valide"]]}
+{"k":"3ba33c7b5ed73500","ids":["4674772128"],"drop":["DevOps and cloud"],"add":[["Management","required","managing engineers"],["Monitoring and observability","required","observability, reliability, and on-call"]]}
+{"k":"3ba80cc80d94addc","ids":["9748cc12a8"],"drop":["Proactivity","Programming","Tooling","Candidate experience"],"add":[["Technical writing","required","strong written communicator"]]}
+{"k":"3baaac77b733ccac","ids":["40fa35e99e"],"drop":["Sales"],"add":[["Insurance","required","Conseil d'assurances"]]}
+{"k":"3bc2d5ebbc1e37fc","ids":["63011e251d"],"drop":[],"add":[]}
+{"k":"3bccb10052a19382","ids":["d9478c1469"],"drop":[],"add":[["Threat intelligence","required","security organization on threat modeling"]]}
+{"k":"3bccf839247ac4cf","ids":["0ac9bd3415"],"drop":["Sales","Food safety and hospitality","Labour market analysis"],"add":[]}
+{"k":"3bd679eb29b2593c","ids":["429a6a1afa"],"drop":[],"add":[["Phone handling","required","warm, confident, and engaging phone presence"]]}
+{"k":"3be3b673fb2930b2","ids":["08cdac059a","aadbb0e81e"],"drop":["Mining engineering","Ecology field work","Metrology and inspection","Ecology and biodiversity","Digital Literacy"],"add":[["Electrical maintenance","required","Basic knowledge in Carpentry, Electrical, Plumbing"],["Driving licences","required","Valid Driver's License"],["Emergency medical response","required","Level 1 First Aid Certification"],["Hazardous materials","required","Transportation of Dangerous Goods"]]}
+{"k":"3be894bffbec7d4e","ids":["652b1b7482"],"drop":["Healthcare administration","Seniors services"],"add":[["Driving licences","required","Valid Ontario driver's license"],["Emergency medical response","required","Current CPR and First Aid Certificate"]]}
+{"k":"3be8d2d88864df10","ids":["215a1e2bcb"],"drop":["Accounts payable and receivable","Programming","SQL","Software development"],"add":[["ITIL certification","required","Knowledge of ITIL practices"]]}
+{"k":"3bea401ae286fcb0","ids":["754319837b"],"drop":["Revenue streams","Procurement","Social media and content","Agile and Scrum","Google Workspace","Language levels (CEFR)"],"add":[]}
+{"k":"3bf54a996fb54e48","ids":["c029719ac3"],"drop":["IT vendor management","Recruitment","Machine learning and AI"],"add":[["Electrical maintenance","required","(i.e. HVAC, plumbing, electrical)"]]}
+{"k":"3c0645344702805a","ids":["b4fd0fe91a"],"drop":["Sales"],"add":[["Container and Kubernetes security","asset","orchestration technologies (Docker, Kubernetes)"],["Machine learning and AI","required","Voice AI system"]]}
+{"k":"3c0a237d96f02ba2","ids":["80f6b63f0f"],"drop":["Environmental sustainability","Performing arts"],"add":[]}
+{"k":"3c10853f51ea1085","ids":["e49f10c63f"],"drop":["Procurement"],"add":[]}
+{"k":"3c168101b9b3b43c","ids":["67d423b76d"],"drop":["Retail operations","DevOps and cloud"],"add":[]}
+{"k":"3c1a0c3fc5686d7a","ids":["f2dce4047a"],"drop":["Accounting","Market research","Excel","Higher education teaching","Research and development","Social and community services","Labour market analysis","Microsoft Office","Digital Literacy"],"add":[["Business administration","required","discipline related to business administration"]]}
+{"k":"3c1e65309e84192b","ids":["898ad85d29"],"drop":["Marketing","Employee and labour relations","Diversity and inclusion","Recruitment","Public health"],"add":[["Business strategy","required","Management stratégique"]]}
+{"k":"3c1f501d05f369ec","ids":["d7563d6ba1"],"drop":["Production line startup","Tailoring and alterations","Yield and scrap reduction","Diversity and inclusion","Rehabilitation engineering","Design theory","Optics and photonics","Project execution and monitoring","Accounts payable and receivable","Municipal services","Sales"],"add":[["Accessibility testing","required","Lead usability and UX acceptance testing"]]}
+{"k":"3c2617a40d81db1e","ids":["24f2c8be66"],"drop":["Market research"],"add":[]}
+{"k":"3c272c9170375063","ids":["5780761c53"],"drop":["Category and assortment","Indigenous languages","Healthcare and clinical","Health and wellness programs","Environmental sustainability","Punctuality","Mortgages","Organizational transformation","Diversity and inclusion","Recruitment"],"add":[]}
+{"k":"3c39142ee0b68629","ids":["baa0e3214d"],"drop":[],"add":[["Networking","required","infrastructures réseau"],["Cybersecurity","required","principes de sécurité informatique"]]}
+{"k":"3c3af8d1feb58b31","ids":["71e70394c6"],"drop":[],"add":[["Email platforms","required","hands-on Klaviyo experience"]]}
+{"k":"3c5222aeeab6badc","ids":["6076da25db"],"drop":[],"add":[]}
+{"k":"3c53eb4a0d2874ab","ids":["827d4d03cd"],"drop":["IT documentation","Accounts payable and receivable","Programming","Legal tech","Project execution and monitoring","Maintenance and reliability","Management","Compensation and benefits","Evaluation"],"add":[]}
+{"k":"3c5b4237da998944","ids":["824b4a7e8b"],"drop":["Chiropractic and massage"],"add":[["Driving licences","required","Permis de conduire valide"]]}
+{"k":"3c64f9cfbbd3e5f4","ids":["575749b64a"],"drop":[],"add":[["Insurance","task","insurance, and optional products"]]}
+{"k":"3c6951f1358ef610","ids":["a57b08d5c2"],"drop":[],"add":[["React","required","TypeScript, React, Node.js"],["DevOps and cloud","asset","CI/CD, fiabilité des sites"]]}
+{"k":"3c6b7b69b83f51bd","ids":["7fed51625f"],"drop":["Procurement","Accountability","Resourcefulness"],"add":[]}
+{"k":"3c6b9cf897f01a1b","ids":["b0233a8be7"],"drop":["Executive presentations","Computer hardware","Recruitment","Onboarding"],"add":[["Business strategy","required","senior strategic partner"],["Change management","task","major GTM initiatives and transformations"]]}
+{"k":"3c6d137a0dfc446a","ids":["20d3e645c1"],"drop":["Accounts payable and receivable","Budgeting","Networking","Assembly","Cybersecurity"],"add":[["Technical writing","required","produce a decision memo"]]}
+{"k":"3c7127a4eb5d7ca5","ids":["3b3299e1ae"],"drop":["Social media and content","Programming","Meets deadlines"],"add":[["Insurance","task","insurance policies relating to strata corporation"]]}
+{"k":"3c75a0fd0aad2365","ids":["57e6580ba3"],"drop":["Team management","Digital Literacy"],"add":[["Crisis communication","required","trauma-informed service strategies"]]}
+{"k":"3c782bc1b396cb88","ids":["a1a9dc8ed5"],"drop":[],"add":[["Retail customer service","required","customer service experience"]]}
+{"k":"3c86410eb1eaaadf","ids":["2973060bf3","6fe76001cb"],"drop":["Health and safety"],"add":[["Technical writing","task","Produire des documents d’architecture"],["API design and documentation","required","composantes techniques (API, microservices"]]}
+{"k":"3c86733c6e672a9a","ids":["847d55b136","e61500fea3"],"drop":[],"add":[["Backup tools","task","Gérer les sauvegardes et restaurations"]]}
+{"k":"3c9036d67147717a","ids":["12c0fa47e7"],"drop":["Portfolio prioritization","Accountability","Works under pressure","Office equipment","Budgeting"],"add":[]}
+{"k":"3c9918db1c177d51","ids":["ae68870a89"],"drop":["Learning agility","Maintenance and reliability","Project execution and monitoring","Proactivity"],"add":[]}
+{"k":"3c9a8ba9d7761c7f","ids":["9dfcba0d3f"],"drop":["Sales","Accountability","Recruitment","Onboarding"],"add":[["Technical writing","required","Turn legal analysis into short, actionable guidance"]]}
+{"k":"3ca147965acbd4a0","ids":["e416ea8ce2"],"drop":["Facilitation","Logistics","Credit analysis and lending","Marketing","Procurement","Project portfolio management","Growth strategy","Insurance underwriting","Works under pressure","Meets deadlines"],"add":[]}
+{"k":"3ca1c67ca01a91ca","ids":["fab1517d5c"],"drop":[],"add":[]}
+{"k":"3cac1f798e157627","ids":["e546a5db3d"],"drop":[],"add":[["Health and safety","required","Coordonnateur en santé et en sécurité"],["Safety audits and inspections","task","visites d’inspection"],["OHS legislation","required","attestation délivrée par la CNESST"]]}
+{"k":"3cad172214106683","ids":["71405c7e16"],"drop":["Marketing"],"add":[["Compensation and benefits","required","own compensation design and execution"],["Equity research","required","Strong working knowledge of equity compensation"]]}
+{"k":"3cc18eb9d3075454","ids":["8e390f0b12"],"drop":["Hotel operations","Earthworks"],"add":[["Google Workspace","required","Proficiency in Gmail, Google Sheets"],["Driving licences","required","Valid G2 License"]]}
+{"k":"3cc96a39dd4888a8","ids":["1cf8413d94"],"drop":["Design and creative tools","Recruitment","Building permits"],"add":[["Technical writing","required","support documentation for end-users"]]}
+{"k":"3ccb85bb83673e5e","ids":["ca62e486f2"],"drop":["Statistical process control","Cultural awareness","Legal tech","Discretion and confidentiality"],"add":[["Stationary engineering","required","4th Class Power Engineering Diploma"]]}
+{"k":"3cd227c1fbac56d6","ids":["efe72e983a"],"drop":["Programming","Anomaly detection"],"add":[]}
+{"k":"3cd3f28454e48130","ids":["876a2bccc0"],"drop":["Civil and structural engineering"],"add":[]}
+{"k":"3cd633c2dddad05a","ids":["34b14c414d"],"drop":[],"add":[]}
+{"k":"3cd9d66e93682b88","ids":["8b235a5caa"],"drop":["Accounts payable and receivable","E-procurement tools","Human resources"],"add":[["Governance, risk and compliance tools","required","planning, governance, and operational control"]]}
+{"k":"3cd9d9ccb70777d5","ids":["efe8f4db50"],"drop":["Candidate experience","Building automation"],"add":[]}
+{"k":"3cdb6531d7eaaf24","ids":["2d98f7c32e"],"drop":["Budgeting","Integrity","Recruitment","Patience"],"add":[["Claims management","required","claim settlement of predominately complex personal"]]}
+{"k":"3cdd0c78a3aa5cc3","ids":["d399a30690"],"drop":["Construction and estimating"],"add":[]}
+{"k":"3ce0144732161e17","ids":["9b224bfba8"],"drop":["Budgeting","Quality management"],"add":[["Databases","required","drives Data Engineering and Data Apps"]]}
+{"k":"3ce320647c643023","ids":["d6b6a3ac06"],"drop":["IT support","Shared services","Control plans"],"add":[]}
+{"k":"3ce58dedae09a362","ids":["f0ba50322e"],"drop":[],"add":[]}
+{"k":"3ce65765e3cd5bc2","ids":["427b62cd90","5fa31bdb28","69e44596b1","95d98e4637","9f626ab1ef","a2a8e74704","b94601ecb7","d25e4adf80","d9a65f8440"],"drop":["Data entry"],"add":[]}
+{"k":"3cef4c900449fcaf","ids":["09931f6332"],"drop":["Human resources","Organizational transformation","Meeting coordination","Productivity improvement"],"add":[["Technical writing","required","Rédiger des résolutions de tous types"]]}
+{"k":"3cef64dc5296cec3","ids":["13c3f72c0e"],"drop":["Food safety and hospitality"],"add":[["Sales","required","Process sales transactions accurately and efficiently"]]}
+{"k":"3cfb520811161563","ids":["745780993d"],"drop":["Growth strategy","Databases","Programming"],"add":[]}
+{"k":"3d00d5c6a940ca6f","ids":["d14bc5d648"],"drop":[],"add":[]}
+{"k":"3d01a113569bbf83","ids":["68cac27268"],"drop":["Results orientation"],"add":[]}
+{"k":"3d076e545df0cd54","ids":["d32bdced74"],"drop":["IT service management","Capacity analysis"],"add":[["Training and development","task","Capacité d'accompagnement, de conseil et de formation"]]}
+{"k":"3d114c50e884619c","ids":["fc5ceb293b"],"drop":["Electrical engineering"],"add":[["Technical writing","task","Coordonner la production de la documentation technique"]]}
+{"k":"3d1308341c425638","ids":["f116d9fbbf"],"drop":["Marketing","IT support","Print design"],"add":[["Driving licences","required","Must have a valid driver's license"]]}
+{"k":"3d148072404e0a11","ids":["dbb4a38222"],"drop":["Microsoft Office","Bottleneck analysis","Software development","Human resources","Emergency medical response","Programming","Budgeting","Change management"],"add":[]}
+{"k":"3d150c37b8acc295","ids":["cf395340f4"],"drop":["Seniors services","Disability support","Databases","Recruitment","Progressive web apps","Employee and labour relations","Public health"],"add":[["Driving licences","required","Valid Ontario driver’s license"]]}
+{"k":"3d1f053adc8017de","ids":["fa7c4de962"],"drop":[],"add":[]}
+{"k":"3d337dc8d83e0fc7","ids":["21d1e3cfd3"],"drop":["Freelancer and provider management","Project reporting","Employee and labour relations","Progressive web apps","Project management certificates (university)","Proactivity"],"add":[]}
+{"k":"3d36733082ed900c","ids":["a2fb89dc20"],"drop":["Procurement","Works under pressure","DevOps and cloud","Safety certifications"],"add":[]}
+{"k":"3d413560c85f70e4","ids":["64e14ec5f8"],"drop":["C and C++","Business analysis","Privacy and data protection"],"add":[["API design and documentation","required","Create and consume RESTful APIs"]]}
+{"k":"3d4380146dc09e0f","ids":["539ddf994a"],"drop":["Entrepreneurial spirit","Publishing","English"],"add":[["Technical writing","required","articles, presentations, key messages, briefing materials"]]}
+{"k":"3d4460274f5a8af1","ids":["6bca165c02"],"drop":["Software development","Earthworks","Change management"],"add":[["Creative writing","required","story writing, persuasive writing, narrative writing"]]}
+{"k":"3d5bae4b476dc4ff","ids":["80bd197c0e"],"drop":["Marketing","Recruitment","Farm management","Statistical process control","Swift","Queueing theory","Embedded Linux","Healthcare and clinical"],"add":[]}
+{"k":"3d6f625c95f3b0d6","ids":["3a64051eee"],"drop":["Educational counselling","Electronics","Robotics"],"add":[]}
+{"k":"3d7c20784742d0bf","ids":["ca4493a411"],"drop":["Networking","Outsourcing","Product design","Project management","Proactivity"],"add":[["Embedded systems","required","embedded software testing"]]}
+{"k":"3d7cf86b1df3cfc9","ids":["2939fef546"],"drop":["Recruitment","DevOps and cloud"],"add":[]}
+{"k":"3d7f5af15af904c6","ids":["c337bfe37a"],"drop":["Grinding and finishing"],"add":[["Hospitality management","required","honing your hospitality and sales building"],["Team management","required","mentoring a dynamic and fearless team"]]}
+{"k":"3d805e7ea484e5aa","ids":["9071f0b5e4"],"drop":["C and C++","Results orientation","Newcomer integration","Dashboards","Compensation and benefits","Training and development"],"add":[["API design and documentation","required","Design and build APIs"],["Cloud certifications","asset","Certification in OpenShift or Microsoft Azure"],["Container and Kubernetes security","required","containerization using Docker and Kubernetes"]]}
+{"k":"3d843ea521e1ea6f","ids":["dcf62e0b07"],"drop":["Databases"],"add":[["B2B sales","required","selling into enterprise accounts"],["Cloud architecture","required","articulate intricate cloud technologies"]]}
+{"k":"3d84a63493518a40","ids":["92aec4acc0"],"drop":["Bilingual (EN/FR)"],"add":[["Ordre professionnel","required","membre en règle de l'Ordre"]]}
+{"k":"3d8ed85f53304900","ids":["760b26a9e4"],"drop":["Programming","Corporate finance analysis","Recruitment","Digital Literacy"],"add":[["Professional engineer","required","Professional Engineer licensed in the Province"]]}
+{"k":"3d9182fc2f57b115","ids":["041d0d429f"],"drop":["Research and development","Bioinformatics","Team management","Startup ecosystem","Microsoft Office","Portfolio prioritization","Workforce scheduling","Composite fabrication"],"add":[]}
+{"k":"3d97eca7b30506de","ids":["aca92252b8"],"drop":[],"add":[]}
+{"k":"3d9ec5e1d980160e","ids":["960ec8c3ee"],"drop":["Sales","Accountability","Machine learning and AI","Management information systems","Software development","Learning agility"],"add":[["Cybersecurity","required","cloud, application, and cybersecurity trends"],["Customer success","required","drives customer success"]]}
+{"k":"3da6206b8b2963b8","ids":["c8af7e3f06"],"drop":["Software development","Retail operations"],"add":[]}
+{"k":"3daa4c5f717abc7f","ids":["2fa03719a4"],"drop":["Excel","Law enforcement","Tailoring and alterations"],"add":[["Technical writing","required","Translate complex chemistry, assays"]]}
+{"k":"3daf3c14e199b825","ids":["9ffd08c557"],"drop":[],"add":[["Coaching certifications","required","Build The Next Generation Of Youth Coaching"]]}
+{"k":"3db23d7772cb1cba","ids":["5781993d39"],"drop":["Sales","Procurement","Digital Literacy","Microsoft Office"],"add":[["Customer success","required","championing our customer experience strategy"],["Email platforms","required","effective working skills of MS Word, Excel and e-mail"]]}
+{"k":"3db7a093e5dfd986","ids":["2c8470602c"],"drop":["Sales"],"add":[["Legal administrative support","required","soutenir les avocats et les professionnels"],["Document control (quality)","required","gestion et le classement de la documentation"]]}
+{"k":"3dbac5b3ab4d4cc1","ids":["2de3515c04"],"drop":["Social media and content","Data entry","Electronics assembly","Embedded protocols","Tailoring and alterations","Building permits"],"add":[["Corporate finance","required","Working in Finance as part of the"],["Financial statements analysis","required","operating segment reporting in external financial statements"]]}
+{"k":"3dbf85fc6a71f0a7","ids":["54173bb177"],"drop":["Bank operations","Authentication protocols","Banking","Inventory control","Security operations analyst skills"],"add":[["API design and documentation","required","Assist with API mapping, data flows"],["Cloud architecture","required","documenting AS‑IS and TO‑BE technical architectures"]]}
+{"k":"3dc3e503e871ec61","ids":["6483082438"],"drop":["Shared services","Chemical and life-science processes","Team management","Research and development","Career development","Training and development"],"add":[]}
+{"k":"3dcb9c3633f10e56","ids":["5496e32b8b"],"drop":[],"add":[["Microsoft Office","required","environnements serveurs Microsoft"],["Cybersecurity","required","sécurisation des environnements serveurs"],["IT support","required","Active Directory"]]}
+{"k":"3dcd30ecdcc03a53","ids":["7003eb20a0"],"drop":["Little's law and flow"],"add":[]}
+{"k":"3dd3e9f0460bb8dd","ids":["bf3c43ee2d"],"drop":[],"add":[["Python","required","Snowpark (Python)"],["Machine learning and AI","required","artificial intelligence and machine learning"],["Cloud architecture","required","major cloud platform"]]}
+{"k":"3dd681207f52b8e8","ids":["4957f06194"],"drop":[],"add":[["Health professional licences","required","membre en règle de l'OIIQ"]]}
+{"k":"3dd881df1b790538","ids":["4552a7a1fd"],"drop":["Lighting design"],"add":[["Computer hardware","task","mobile platform and chipsets"]]}
+{"k":"3ddfda24c1e35a86","ids":["a4c5e2655d"],"drop":["Sales","Digital transformation","Machine learning and AI","Marketing","Diversity and inclusion","Credit analysis and lending","Proactivity","Environmental sustainability","Management","Language levels (CEFR)","Financial analysis","Manufacturing experience","Wealth and private banking"],"add":[["Administrative procedures","required","administrative experience"]]}
+{"k":"3def54e2ca412a33","ids":["9e3d9b0a57"],"drop":["Cryptocurrency and digital assets","Franchising"],"add":[["Packaging design","required","packaging"]]}
+{"k":"3dfc0e472a913bbd","ids":["91c5136c1a"],"drop":["Music","Construction and estimating"],"add":[]}
+{"k":"3e03b46f856e26c5","ids":["12ef3f014e"],"drop":["Social media and content","Compilers and languages","Project governance","DevOps and cloud","Endpoint security"],"add":[]}
+{"k":"3e0537c0d788ed7a","ids":["08efa244e7","774cf7f90c"],"drop":["Agile and Scrum"],"add":[["Risk management","required","analyse de risques et opportunités"]]}
+{"k":"3e10ad6f3215d2a3","ids":["e28e6be3ff"],"drop":["Procurement","Financial analysis","Team management","Live production","Project execution and monitoring"],"add":[]}
+{"k":"3e13611d96b42d3b","ids":["c02f77063d"],"drop":["Sales","Software development","Works under pressure","Project governance"],"add":[["Change management","required","consultative transformation roadmap"],["Data analysis","required","surface durable patterns"]]}
+{"k":"3e269d8c453bbfc0","ids":["01a7d3bf4a"],"drop":["Integrity","Procurement","Marketing","Quality management","Discretion and confidentiality"],"add":[]}
+{"k":"3e2c6b26613d52f7","ids":["885cb478bd"],"drop":["General management","Program and service delivery","Budgeting","Demand forecasting","Excel","Management","Networking","Dashboards"],"add":[["Cost control and variance","required","document relevant cost drivers"]]}
+{"k":"3e30023a24c5675b","ids":["9ad428546a"],"drop":["Design and creative tools","Marketing","Agile and Scrum","Process optimization","Metrology and inspection"],"add":[["Product design","required","building digital products in product design"],["API design and documentation","required","Work with APIs"]]}
+{"k":"3e3a9c1817a84223","ids":["2de67570fc"],"drop":["Proactivity","Financial analysis","Results orientation"],"add":[["Business strategy","required","A creative, strategic thinker"]]}
+{"k":"3e41e4dd74be82a9","ids":["c4dd771aa6"],"drop":["Persuasion and influence","Works under pressure","Meets deadlines","Change management","Software development"],"add":[["Community building","task","Support with community management"]]}
+{"k":"3e45af5b5555eae5","ids":["bcd3572750"],"drop":[],"add":[["Quality control","required","support QA"]]}
+{"k":"3e61b13d239f6ca6","ids":["060fc87574"],"drop":["Human resources","Adult education","Personal financial planning"],"add":[]}
+{"k":"3e6404a02e3c9644","ids":["5ee5085156"],"drop":["Networking"],"add":[["API design and documentation","required","Integrate RESTful APIs, OData services"]]}
+{"k":"3e776479868ad347","ids":["6b0eede999"],"drop":["Networking","Sales associate"],"add":[["Coaching certifications","required","Aptitudes reconnues en coaching"]]}
+{"k":"3e7c79478028cf7c","ids":["1fe7e91422"],"drop":["Accounting","IT support","Marketing","Financial analysis","Market research","IT service management","Building permits"],"add":[["Crisis communication","required","Respond promptly and assist as needed"]]}
+{"k":"3e7c9e398485fbd8","ids":["b3428ae33c"],"drop":["Bilingual (EN/FR)","Healthcare and clinical"],"add":[["Data entry","required","data structuring, data migration"]]}
+{"k":"3e80be8f07fdaee5","ids":["b99d52b12e"],"drop":["Market and demand analysis"],"add":[["Tax","asset","CPA designation is considered a strong asset"]]}
+{"k":"3e86fc950efd37c1","ids":["e940ba6b5d"],"drop":["Budgeting"],"add":[["Systems engineering","required","defining integrated solution architectures"],["Engineering project management","required","Ensure compliance with Thales project"]]}
+{"k":"3e8c48d78a19f01e","ids":["6eb334658b"],"drop":[],"add":[]}
+{"k":"3ea64a24c5df2118","ids":["73a51b3a52"],"drop":[],"add":[]}
+{"k":"3ea84d9945a9bcfd","ids":["2abb43c4e9"],"drop":["Digital transformation","Learning agility","Sales management","Labour market analysis","Payroll","Retail operations","Commission and incentives","Compensation and benefits"],"add":[]}
+{"k":"3eb80bbcf6e25e24","ids":["9b1c820c26"],"drop":["Research and development","Onboarding"],"add":[["Ordre professionnel","required","Membre en règle de l'OIIQ"]]}
+{"k":"3ebde083b1b04c3f","ids":["1f7f68d48c"],"drop":["Networking","Marketing","Demand forecasting","Commission and incentives","Data analysis","Recruitment","Privacy and data protection"],"add":[["Forecasting models","task","pipeline excellence with accurate forecasting"]]}
+{"k":"3ecc1db7f0c8797f","ids":["4ec239ce07"],"drop":[],"add":[]}
+{"k":"3ed23f48f92f2baa","ids":["1f784773c4"],"drop":[],"add":[["Automotive repair","required","repair, and maintain light vehicles"],["Driving licences","required","Valid Alberta Class 5 driver’s license"]]}
+{"k":"3ed6bcf17da00f29","ids":["3261a86fd5"],"drop":["Mechanical design","Accounting","Building systems maintenance","B2B sales"],"add":[["Product design","required","how design and engineering work together"]]}
+{"k":"3ee5399d99958dc7","ids":["6464eef2d3"],"drop":["Food safety and hospitality"],"add":[["Sales","task","Retail and service commissions"]]}
+{"k":"3ee59edc94620eb4","ids":["d85c796db6"],"drop":["Ecology field work","Assembly","Programming","Electrical engineering"],"add":[]}
+{"k":"3eed1254fdb5a889","ids":["82946284fd"],"drop":["Procurement","Grinding and finishing"],"add":[["Technical writing","required","build engagement resources"]]}
+{"k":"3ef3a5f8bb8988dd","ids":["a5e62a5fa7"],"drop":["Team management","Customer journey mapping","Grading and feedback","Sales management"],"add":[["Cybersecurity","required","security principles"]]}
+{"k":"3ef6b213e2fa173c","ids":["d3742113ad"],"drop":["Sales","Demand forecasting"],"add":[]}
+{"k":"3efa0b33c19996bf","ids":["04d0acc673","a1044c2b43"],"drop":["Mechanical design","B2C sales"],"add":[["Technical writing","required","documents d'architecture"]]}
+{"k":"3efcb165e4edf223","ids":["125c6e2151"],"drop":["Oil and gas","Diversity and inclusion","Meets deadlines"],"add":[["Technical writing","required","preparing and delivering orals presentations"]]}
+{"k":"3f0a6026b324cf1e","ids":["ef81be2fb8"],"drop":["Learning agility"],"add":[["Cash office","asset","handling cash, credit card and debit"]]}
+{"k":"3f0ac1be7116116f","ids":["7022f63449"],"drop":[],"add":[]}
+{"k":"3f0f00062ec9811d","ids":["e755257906"],"drop":["Language levels (CEFR)","Chemical and life-science processes"],"add":[["Technical writing","required","documentation standards, and repeatable practices"]]}
+{"k":"3f0f5cea0155b608","ids":["b57b7768fa"],"drop":["Warehouse operations","Healthcare administration"],"add":[["Cloud architecture","required","plateformes analytiques pour les produits logiciels"]]}
+{"k":"3f0fbc9ab920f43e","ids":["11d022f814"],"drop":["Programming","Manufacturing processes"],"add":[["Financial statements analysis","required","reconciliations, accruals, and basic financial statements"]]}
+{"k":"3f13708f99347d10","ids":["48c4471eb3"],"drop":["Shared services","Mechanical commissioning","Mechanical design","Taxation","Oil and gas","Software development","Polymer characterization","Recruitment"],"add":[["IT support","required","Active Directory (Group Policy, RADIUS, LDAP)"]]}
+{"k":"3f1b1e3abd6c9f8e","ids":["42b894790f"],"drop":["Industrial controls and PLC","Dashboards","Dispatching","Grocery and pharmacy retail","KPIs","Childcare and nanny services","Growth strategy","Sales","Tooling","Accountability","Data scraping APIs","Data analysis","Metrology and inspection","Persuasion and influence","Compensation and benefits"],"add":[["API design and documentation","required","backend services and APIs"],["AI coding assistants","asset","modern AI-augmented development workflows (Cursor"]]}
+{"k":"3f1e40aacefa6393","ids":["4327c8c6fc","73bd5bd319","967db516ca","dc5ad532de"],"drop":["Character design","Component libraries","Baking and pastry","CAD","Social media and content","Control systems","Agile and Scrum","Visio","Technical drawings","Programming","Maintenance and reliability","Market research","Accounting","Valuation methods"],"add":[["Technical writing","required","templates, documentation, example assets"]]}
+{"k":"3f21a0a6ef9431c6","ids":["006b2d1ac9"],"drop":["Works under pressure","Compliance","Sales","Control plans","Commercial contracts","Marketing","Tendering","Chemical and life-science processes","Product design"],"add":[["Python","required","outils tels que NONMEM, Pirana et R"]]}
+{"k":"3f324c79b3930cd1","ids":["03377f625a"],"drop":["Retail operations","Works under pressure"],"add":[]}
+{"k":"3f3c3e69ee052270","ids":["6b86ae5115"],"drop":["Recruitment","Family business","Construction estimating software","Metrology and inspection","Green building","Healthcare and clinical","Training and development","Fitness and sport coaching"],"add":[]}
+{"k":"3f3df0b9c2ee61c2","ids":["5bbfefa8be"],"drop":["Cybersecurity","Security guard services","Marketing","Recruitment"],"add":[["Driving licences","required","Valid Canadian Passport"],["Healthcare and clinical","required","Marine Advanced First Aid and CPR"]]}
+{"k":"3f41cc4479e7dc84","ids":["3bc27685b4"],"drop":["Small business management","Marketing"],"add":[["Driving licences","required","Valid driver’s license"]]}
+{"k":"3f4f90d53d4c2eb3","ids":["8a99b7cb99"],"drop":[],"add":[]}
+{"k":"3f50ff8c5b4ddc0b","ids":["545cd91aa9"],"drop":["Logistics","Equipment installation"],"add":[["Driving licences","required","Permis de conduire valide"],["Ordre professionnel","required","Ordre des infirmières et infirmiers"]]}
+{"k":"3f5453c1f2099190","ids":["8154670797"],"drop":["Personal financial planning","Marketplace platforms"],"add":[]}
+{"k":"3f545df0879de03a","ids":["366bb2b502"],"drop":["Sales","Works under pressure","Industrial controls and PLC","KPIs","Aerospace experience","Design project management","Enthusiasm","Management","Budgeting"],"add":[["Systems engineering","task","Software Engineers, System Engineers and other"],["Technical writing","required","report writing, design justification documentation"]]}
+{"k":"3f55c5539f0b465a","ids":["8e84d00ea6","a22defd088"],"drop":["Health and safety"],"add":[["Business analysis","required","analyse et optimisation des processus métiers"]]}
+{"k":"3f5a0d086039f6f7","ids":["8e1e2ab599"],"drop":["Sales","Instructional design"],"add":[]}
+{"k":"3f65b080be9df557","ids":["0bdfbd2605"],"drop":["Accountability","Budgeting","Product design","Works under pressure","Recruitment","Social selling","Commission and incentives","Production line startup"],"add":[["Coaching certifications","required","Lead, mentor, and develop"]]}
+{"k":"3f6d8e5250de5f34","ids":["e9ba371889"],"drop":["Retail operations","Marketing","Environmental sustainability","Procurement","Financial analysis"],"add":[["Strategic planning facilitation","required","Shape strategy: Influence how Sierra approaches"],["Executive presentations","required","gravitas to be treated as a peer"]]}
+{"k":"3f6e3ca849608621","ids":["18fb536ad9"],"drop":["Privacy and data protection","Machine learning and AI","Programming"],"add":[["Customer communication tools","required","responding to phone, mail and electronic enquiries"]]}
+{"k":"3f71cd928cbf0ebf","ids":["616eb15254"],"drop":["Hotel operations","Databases","Payroll","Credit analysis and lending","Demand forecasting"],"add":[]}
+{"k":"3f7c3f3f11d00b4f","ids":["ba1ce2809b"],"drop":["Market research","Marketing"],"add":[["Driving licences","required","Must have a valid driver’s license"],["Customer success","task","ensuring customer adoption and satisfaction"]]}
+{"k":"3f809735061ea449","ids":["8e11903121"],"drop":["Workforce scheduling","Emotional intelligence","Empathy","Recruitment"],"add":[["Medicine","task","Administrer la médication psychotrope"]]}
+{"k":"3f8500d6b0ef9b3d","ids":["0ed8dc1a80"],"drop":["Financial analysis","Agile and Scrum","Cloud architecture"],"add":[["IT project management","task","6+ Months"]]}
+{"k":"3f87e6590be8b77d","ids":["abc5ec1205"],"drop":["Proactivity"],"add":[["Bilingual (EN/FR)","required","Vous êtes bilingue français-anglais"],["Coaching certifications","task","coaching, du mentorat"]]}
+{"k":"3f8e3f4ad12deab4","ids":["7f189d366c"],"drop":["Learning programs","Robotics","UI design","UX design","Manufacturing experience","Version control","Data storytelling and reporting","Databases","Quality management in projects","Electronics"],"add":[["Embedded systems","required","hardware, firmware, mobile apps"]]}
+{"k":"3f95c1af23e8400f","ids":["0e04430374"],"drop":["Accounting","Indigenous languages","Indigenous relations","Healthcare and clinical","Testing and validation","Compliance","JavaScript and TypeScript","Production reporting","SQL","Control systems","Industrial controls and PLC","Design and creative tools","Database management"],"add":[]}
+{"k":"3f980b4882641053","ids":["9e7e0a0bb8"],"drop":["DevOps and cloud","Systems engineering","Project execution and monitoring","Programming","Software development"],"add":[["Electrical estimating","required","conduit and equipment sizing"]]}
+{"k":"3fa02479c8f49fc9","ids":["4aa68785a0"],"drop":[],"add":[["Social and community services","required","plans d’intervention individualisés"]]}
+{"k":"3fa4f23a8a33aa9d","ids":["0c204d6037"],"drop":[],"add":[["Driving licences","required","Minimum G2 License"]]}
+{"k":"3fac4cc4cc905055","ids":["ffa5d0c616"],"drop":[],"add":[["Sales","task","recommending loans and insurance products"],["Insurance","task","recommending loans and insurance products"]]}
+{"k":"3fb8321603d80ee8","ids":["0bbd5f7893"],"drop":["Hotel operations","Logistics"],"add":[]}
+{"k":"3fb90dcb8949a928","ids":["6b7d07f1bf"],"drop":["Budgeting","Compliance"],"add":[["Financial analysis","task","reserve analysis, financial forecast"]]}
+{"k":"3fb9e984db1a1eba","ids":["25cbfb709c"],"drop":["Recruitment","Landscape architecture"],"add":[["Snow and road maintenance","task","Snow and ice control"]]}
+{"k":"3fba99afe1d38970","ids":["28665aa320"],"drop":["Resource planning","Agile and Scrum","Building permits"],"add":[]}
+{"k":"3fc6b7933edcf2bd","ids":["89ce7fd427"],"drop":["Earthworks","Employee and labour relations","Market research","Human resources","Teaching assistance"],"add":[["Technical writing","task","marking and grading and course administration"]]}
+{"k":"3fc6cf67dfdc487a","ids":["eff8467947"],"drop":["Cybersecurity","Emergency medical services","Mechanical commissioning","Machine learning and AI"],"add":[["Electrical engineering","required","degree in the field of Electrical Engineering"]]}
+{"k":"3fcb23db160b2d2c","ids":["dd889fd23a"],"drop":["Sales","Logistics coordination"],"add":[]}
+{"k":"3fcf36e573d1c973","ids":["8f4aacaf71"],"drop":["Business analysis","Mechanical engineering","Healthcare and clinical"],"add":[["Forklift operation","required","Fork Lift Certified"]]}
+{"k":"3fe66f931f645dd3","ids":["fddfc57a66"],"drop":["Mechanical systems design"],"add":[]}
+{"k":"3feb7a762f80dd6e","ids":["9496e75046"],"drop":["Credit analysis and lending","Financial analysis","Testing and validation"],"add":[]}
+{"k":"3ffa29f8942ef468","ids":["1b8e40fe06"],"drop":["Logistics coordination","Social media and content"],"add":[["Management","required","Infirmier(ère) clinicien(ne) assistant(e) supérieur(e) immédiat(e)"]]}
+{"k":"3ffcb8fd8b2a0d64","ids":["1785bdcfc0"],"drop":[],"add":[["Risk management","required","Risk-first mindset"]]}
+{"k":"3ffea8a18b253d71","ids":["4488b899b3"],"drop":["Social media and content","Operational excellence"],"add":[["Management","required","Build and lead a world-class team"]]}
+{"k":"40069cbb23eb72f2","ids":["f9a5979d51"],"drop":["Data entry","SQL","Networking","Publishing"],"add":[]}
+{"k":"400a3888e30bcea3","ids":["ef4487d311"],"drop":[],"add":[["Technical writing","required","Process analysis, redesign, and documentation experience"],["ITIL certification","asset","Knowledge of ITIL principles"]]}
+{"k":"400ec86caa9d9e49","ids":["cf86878756"],"drop":["Sales","Human factors engineering","Agile and Scrum","Tailoring and alterations","Yield and scrap reduction","Social media and content","Budgeting"],"add":[]}
+{"k":"400f5ee8b7178b38","ids":["7214094385"],"drop":["Vehicle testing"],"add":[["Ordre professionnel","required","membre en règle de l' OTSTCFQ"]]}
+{"k":"4014fb800de32096","ids":["3754844abe"],"drop":["Procurement","Learning programs"],"add":[]}
+{"k":"40239a6a48641528","ids":["bc68025ac2"],"drop":["SEO and paid media","Branding","Data storytelling and reporting","Proactivity","Persuasion and influence","Strategic thinking"],"add":[["Management","required","15 years of management experience"],["Corporate finance","required","understanding of Insurance and Wealth industry"]]}
+{"k":"4028a0afd221e1b1","ids":["56ac388a23"],"drop":["DevOps and cloud","Networking","Accountability"],"add":[["Safety audits and inspections","task","annual fire drill"],["Security operations tools","task","manages the security cameras"]]}
+{"k":"402b1c97cdca03f0","ids":["0670d637c3"],"drop":["Works under pressure"],"add":[]}
+{"k":"402da246413d18ac","ids":["9c83480ed5"],"drop":["Resilience","Works under pressure","Spend analysis","Startup ecosystem"],"add":[["B2B sales","required","SaaS, fintech, or B2B sales experience"]]}
+{"k":"40485ea12b719177","ids":["4cb4ffe4e5"],"drop":["Production line startup"],"add":[]}
+{"k":"404d30b8c7a59935","ids":["6bbcb63f86"],"drop":["Team management","Presentation design"],"add":[["Software development","required","experience building digital products"]]}
+{"k":"404f73aae4305f07","ids":["96040ef11b"],"drop":["Recruitment"],"add":[]}
+{"k":"404fcdfd94993da6","ids":["f715f12b08"],"drop":["Management"],"add":[]}
+{"k":"4054528c64ba5d92","ids":["224a4c1fa6"],"drop":[],"add":[["Ordre professionnel","required","Membre en règle de l'OIIQ"]]}
+{"k":"40556181d1de1e08","ids":["266d88c27a"],"drop":["Food safety and hospitality"],"add":[["Cash office","task","Handle cash and change securely"]]}
+{"k":"40587c6f4f08b6a4","ids":["d8660760f4","edeb1bbaf5"],"drop":["Mechanical commissioning","Mechanical design","Finite element analysis","IT support","IT vendor management"],"add":[["Professional engineer","required","Professional Engineer (P.Eng.)"]]}
+{"k":"405b132473a68378","ids":["58daa8ba9d"],"drop":[],"add":[["Driving licences","required","Valid driver's license"]]}
+{"k":"4063dc2b9d15ffdf","ids":["163ede50ba"],"drop":[],"add":[["Cleaning and sanitation","required","Cleaning and sanitizing that includes washrooms"]]}
+{"k":"4064566f12273521","ids":["2ac90c14f1"],"drop":["Shared services","Proactivity","Financial analysis"],"add":[["Coaching certifications","required","develop and coach developing advisors"]]}
+{"k":"406630052db0b705","ids":["2f687a6632","42f8ebf456"],"drop":[],"add":[]}
+{"k":"406721630e44668e","ids":["b663724a11"],"drop":["Financial analysis","Software development"],"add":[["Construction safety","asset","Knowledge across the 16 construction divisions"]]}
+{"k":"4073984fbf701654","ids":["44f11453ed"],"drop":["Indigenous languages","Entrepreneurial spirit","Software development","Product design","Pharmaceutical sales"],"add":[["Driving licences","required","Permis de conduire valide requis"]]}
+{"k":"40746879dd8dd71a","ids":["be19fe88f4"],"drop":["DevOps and cloud"],"add":[]}
+{"k":"407a0d241fe3491f","ids":["653c1cdbd0"],"drop":["Indigenous languages","Tourism"],"add":[]}
+{"k":"4081cf047782e047","ids":["727b8c0303"],"drop":[],"add":[]}
+{"k":"40848d2f0be620fa","ids":["010af60128"],"drop":["Payment and banking platforms","Recruitment","Management of Personnel Resources","Risk management","Tourism","Electronics","Indigenous languages","Employee and labour relations","Management"],"add":[]}
+{"k":"408a7fc27dbd60e6","ids":["312c90c317"],"drop":["IT vendor management"],"add":[["Automotive repair","required","Knowledge of the autobody repair process"]]}
+{"k":"408b123b822c2779","ids":["a10217c3be"],"drop":["Maintenance and reliability","Digital Literacy","PPE"],"add":[]}
+{"k":"409ce2116fbeb164","ids":["1ee5990d2f"],"drop":["Proactivity","Financial analysis","Budgeting","Market research","Marketing","Results orientation","Accountability","Works under pressure","Career development","Revenue streams","Commission and incentives"],"add":[]}
+{"k":"40b5d55236e3e9c8","ids":["bbd57e193d"],"drop":[],"add":[["Business strategy","required","product vision and strategy"]]}
+{"k":"40c17af889de730b","ids":["a721b94182"],"drop":["Team management"],"add":[["Driving licences","required","Valid Ontario driver’s license"]]}
+{"k":"40c28cc144c2a07d","ids":["0618f2b812"],"drop":["Cybersecurity","Configuration management"],"add":[["Electrical engineering","required","Master’s or PhD in EE"]]}
+{"k":"40c440121a0b03d6","ids":["89940ef9e5"],"drop":["Grinding and finishing"],"add":[["Cleaning and sanitation","required","Cleaning and sanitizing"]]}
+{"k":"40c5e4e0a643fc25","ids":["96b8196daf"],"drop":["Ecology field work","Automation","Maintenance and reliability"],"add":[["Driving licences","required","Must have a valid Driver Licence"]]}
+{"k":"40c69c23f9f55a01","ids":["b2b1401fae"],"drop":["Accounting","Financial analysis","Cultural awareness"],"add":[["CRM tools","required","Experience with CRM integration"]]}
+{"k":"40c6a7e7fc63a832","ids":["7c6ce20000"],"drop":["Electromagnetic compatibility","Programming"],"add":[["Networking","required","connaissance des principes réseau"]]}
+{"k":"40c7f35c797851a4","ids":["c43aed3f05"],"drop":["Research and development","DevOps and cloud","IT documentation","Databases","KPIs","Compensation and benefits","Healthcare and clinical","Social entrepreneurship"],"add":[["Go","asset","familiarity with Go or Typescript"]]}
+{"k":"40d0593709b3c785","ids":["e72639a5db"],"drop":["Recruitment"],"add":[["Technical writing","required","prepares training materials"],["Customer success","required","ensure effectiveness of training"]]}
+{"k":"40d7e257fc752aec","ids":["9852db0bfc"],"drop":["Integrity","Inventory control","Market research"],"add":[["Customer success","required","own everything after the first order"],["Data analysis","required","read cohort, lifetime value and churn"]]}
+{"k":"40da2cfed83b72d9","ids":["5174165c5a"],"drop":["Works under pressure","Proactivity","Management of Personnel Resources","Construction and estimating","Branding","Results orientation"],"add":[["Sales","required","Professional Services Sales"],["Customer success","required","ensuring customer satisfaction"]]}
+{"k":"40e697fea6280a00","ids":["b40e0c8e48"],"drop":["Statistical analysis","Privacy and data protection"],"add":[]}
+{"k":"40effdecb68a3dc4","ids":["603f307362"],"drop":["Multivariate analysis","UX design","Machine learning and AI","Recruitment"],"add":[]}
+{"k":"40f949203d996599","ids":["7cca64afed"],"drop":["Search and rescue","Demand forecasting","Financial analysis"],"add":[]}
+{"k":"40faab1b04956cd9","ids":["4e513a320d"],"drop":["Financial analysis","Credit analysis and lending","Maintenance and reliability","CRM tools","Compensation and benefits","Recruitment"],"add":[]}
+{"k":"40fdffa4f9f6ee0c","ids":["3b0f9570d5"],"drop":["Sales","Marketing","Financial analysis"],"add":[["Data analysis","required","Strong analytical and commercial skills"]]}
+{"k":"40ff653cabb31fed","ids":["51e6239502"],"drop":["Family business","Performing arts","Accounts payable and receivable","Retail buying","Procurement","Sales","Curiosity","Change management"],"add":[]}
+{"k":"410393f6bb4fb805","ids":["421800d44b"],"drop":["Accounting","Accountability","Performing arts","Compensation and benefits","Market research"],"add":[["Product design","required","5+ years of relevant product management experience"]]}
+{"k":"4104a59d63d4d4f8","ids":["5189dc6e01"],"drop":[],"add":[["Ordre professionnel","required","Membre en règle de l'OPPQ"]]}
+{"k":"4107c20cb15181bd","ids":["1a69b064c9"],"drop":["Frontend tooling"],"add":[["French","required","Infirmier(ère) / Infirmier(ère) Clinicien(ne)"]]}
+{"k":"410e35aa659ff875","ids":["8657fc038f"],"drop":["Recruitment","Martial arts and combat sports","Construction and estimating"],"add":[]}
+{"k":"4127882682be900b","ids":["8fda5dd84e"],"drop":[],"add":[]}
+{"k":"41293ab3c2b2be40","ids":["fbaacf8f86"],"drop":[],"add":[["API design and documentation","required","API testing."]]}
+{"k":"4136cd3387cebc19","ids":["34cabbc933"],"drop":["Proactivity","Software development"],"add":[["Regression analysis","required","significance testing, regression analysis, and distribution"],["Technical writing","required","translate data into clear takeaways"]]}
+{"k":"413ba5dedb529b5f","ids":["057baaa136"],"drop":["Recruitment","Outsourcing","Social media and content","Character design","Materials engineering"],"add":[]}
+{"k":"4142f8a6d36ad1b9","ids":["9c0a857cee"],"drop":[],"add":[]}
+{"k":"4148087c22b82580","ids":["b5685bf155"],"drop":[],"add":[["Report writing (security)","required","en faire mention dans le rapport"]]}
+{"k":"41509ce7fc30ed34","ids":["24bfc43e5f"],"drop":["Human resources","Learning programs","Software development","Adult education","Personal financial planning"],"add":[["Technical writing","task","Documentation and localization"]]}
+{"k":"415a1e30bdb649cc","ids":["8a9735553e"],"drop":["Commercial contracts","Computer hardware","Electrical engineering"],"add":[]}
+{"k":"415b1be40f16e7d9","ids":["1d3e441a8f","36f42af481"],"drop":[],"add":[["Systems engineering","required","Concevoir les architectures technologiques"],["Systems Analysis","required","Assurer l’intégration des systèmes"]]}
+{"k":"41607298193cf243","ids":["63c82030df"],"drop":["Automation","Change and culture","Valuation methods"],"add":[]}
+{"k":"416641a189f3f9ec","ids":["ef7f5797ba"],"drop":["Cybersecurity"],"add":[["Engineering degrees","required","program or associate degree in engineering technology"]]}
+{"k":"416f4841b88e027c","ids":["242591ae67"],"drop":["Electronics assembly","Welding","Mechanical engineering","Recruitment","Commercial contracts"],"add":[]}
+{"k":"41707c2fb1298e79","ids":["4eefb57cc6"],"drop":["Digital transformation"],"add":[]}
+{"k":"417a705be4277a79","ids":["d439b5e825"],"drop":["Hotel operations","Sales","Marketing","Customer complaints","Freelance and gig work"],"add":[]}
+{"k":"417b834aa55ce4f2","ids":["b5be0c5f72"],"drop":[],"add":[["Patient education","required","patient assessment and teaching skills"]]}
+{"k":"41869c4b0797d572","ids":["998321b729"],"drop":["Budgeting"],"add":[["Economic analysis (public)","required","written economic analysis for our clients"],["Forecasting models","required","generate forecasts for key Latin American"]]}
+{"k":"4187aed7dd933590","ids":["cc2397518d"],"drop":["Accounting"],"add":[["AI agents","asset","using AI tools and agents"]]}
+{"k":"418abd9a8cd58a99","ids":["2def3cb771"],"drop":["Landscape architecture","Recruitment","Environmental impact assessment","Immigration and work permits (HR)","Labour market analysis","Sales"],"add":[["Horticulture","required","watering, fertilizing, pruning, and pest control"]]}
+{"k":"418c01ce4d9dc3be","ids":["bbaa87688b"],"drop":[],"add":[["Technical writing","required","rédaction de documentation de processus"]]}
+{"k":"41a4a537b6fc7ac8","ids":["a639aa89db"],"drop":["Forklift operation"],"add":[]}
+{"k":"41a99f2b322a84b0","ids":["c46419730f"],"drop":["Sealing and lubrication","Testing and validation","Quality Control Testing"],"add":[["Cost control and variance","required","scheduling, cost control, and contractor management"]]}
+{"k":"41a9d1aab5318d9f","ids":["ce32403844"],"drop":["Marketing"],"add":[]}
+{"k":"41ad3f4a3428393e","ids":["f050509f9e"],"drop":["Logistics","Sales"],"add":[["Food safety and hospitality","required","experience in Food & Beverage/Hospitality"]]}
+{"k":"41b41df6d908c120","ids":["33c0617714"],"drop":[],"add":[["Business strategy","required","launch and grow the Stranger Soccer"]]}
+{"k":"41bd602e15dc149f","ids":["d7e1832821"],"drop":["Retail customer service"],"add":[["Electrical maintenance","asset","plumbing, electrical, HVAC and/or mechanical experience"]]}
+{"k":"41c812f0163acfd2","ids":["4ed1700507"],"drop":["Building maintenance","Agile and Scrum","Program and service delivery","Diversity and inclusion"],"add":[]}
+{"k":"41cd52b714acb0c6","ids":["e8cd50a7bc"],"drop":["Proactivity"],"add":[]}
+{"k":"41d0a03349c65a00","ids":["c7079ed696"],"drop":["Version control","Marketing","Procurement"],"add":[["Market research","required","market mapping, competitive intelligence"]]}
+{"k":"41daaf3fa5ef49e4","ids":["5037f4e63d"],"drop":[],"add":[]}
+{"k":"41db890eea75e490","ids":["2b1659f361"],"drop":["Game development","Agile and Scrum","Social media and content","IT project delivery","Program and service delivery","Diversity and inclusion","Recruitment"],"add":[]}
+{"k":"41de041fed58414f","ids":["cfcd2cc0e8"],"drop":["Sales","Social media and content","Integrity","Inventory control","Market research"],"add":[["Customer success","required","Head of Retention & Customer Experience"],["Data analysis","required","read cohort, lifetime value and churn"]]}
+{"k":"41e66399c5e94c91","ids":["fa39d1638a"],"drop":["Hydraulics and pneumatics"],"add":[["Hand and power tools","required","operate hand/powers tools (drills, pneumatic guns"]]}
+{"k":"41e704ca2a8fce14","ids":["e426e3dd58"],"drop":["Earthworks"],"add":[["Driving licences","required","Valid driver’s license and outstanding driving"],["Mechanical engineering technician","asset","Technical School in Mechanical, Electronics, or Electrical"]]}
+{"k":"41f41b1af23ccdee","ids":["948a2a3d14"],"drop":["Payroll clerk duties","Hotel operations","Accountability","Learning agility","Accounting"],"add":[]}
+{"k":"41f61a5ec39e26db","ids":["5bbd1ebb69"],"drop":["Product design","Risk management","Statistical analysis","Building maintenance","Data analysis"],"add":[["Disaster recovery planning","asset","disaster recovery/business continuity"]]}
+{"k":"41f71f6cf701d360","ids":["e26a6f6e28"],"drop":["IT support","Management"],"add":[["Business process automation","required","including business processes"]]}
+{"k":"41fe8dc84f26bf79","ids":["e94f92fdb2"],"drop":["Marketing","Human resources","Social media and content","Software development","Google Workspace","Management","Adult education","Personal financial planning"],"add":[]}
+{"k":"4200a8f6821823dd","ids":["145a02fc60"],"drop":[],"add":[["Medicine","required","infirmier(ère) en médecine"]]}
+{"k":"4200d3c8a6056430","ids":["382381c3ca"],"drop":[],"add":[["Recruitment","required","responsible for attracting, retaining, and developing"],["Training and development","required","developing a high performing team"]]}
+{"k":"4202c5e5f1661ee4","ids":["6661dbd4f6"],"drop":["Social media and content","Accountability","Learning agility"],"add":[["Contracts and legal","required","Managing contracts, monitoring performance"]]}
+{"k":"4206b89c15f926fe","ids":["a050075471"],"drop":["Procurement","Metrology and inspection","Financial analysis","OT / ICS security"],"add":[["SaaS product development","required","Experience selling SaaS or technology solutions"]]}
+{"k":"420d2add86a2155a","ids":["68b9f7af21"],"drop":["Route and delivery planning","Incident on-call operations","Version control","Management","C and C++"],"add":[["Technical writing","required","Create and maintain clear technical documentation"]]}
+{"k":"4210a253ad6ac6ce","ids":["b972b43c2c"],"drop":["Retail operations"],"add":[]}
+{"k":"4215d42526cf0dd7","ids":["507348f21c"],"drop":["Compliance"],"add":[["Payments integration","required","end-to-end payment flows"]]}
+{"k":"421999a86b249493","ids":["4e09a1efbb"],"drop":["Metrology and inspection","Revenue and yield management","Healthcare and clinical"],"add":[["Employment services","required","Loi sur les normes d’emploi"]]}
+{"k":"421bdfa4e8409ddd","ids":["ecbfabe8b5"],"drop":["Payroll"],"add":[["Health professional licences","required","Ordre des infirmières et infirmiers"]]}
+{"k":"4220d0d7bd5e61b8","ids":["72646a8616"],"drop":["Operations management"],"add":[["Aviation operations","required","operating air ambulance and charter flights"]]}
+{"k":"4224325370091878","ids":["5ca3495980"],"drop":[],"add":[["B2B sales","required","sell our products to general dentists"]]}
+{"k":"4225cc353502dd5f","ids":["9a369d4041"],"drop":["Marketing","Market research","Robotics","Recruitment","Onboarding"],"add":[["Networking","asset","video, networking, or IoT"]]}
+{"k":"42269440ccceca6c","ids":["5040e6ab1d"],"drop":[],"add":[["Machine learning and AI","required","key industry AI application scenarios"]]}
+{"k":"422720825d519a1b","ids":["cddf8cf63b"],"drop":["Market research","Chatbot development"],"add":[["Software development","required","PhD or Master degree in Computer Science"],["Technical writing","asset","publications at CHI, UIST, NeurIPS"]]}
+{"k":"422910bbcdf87939","ids":["a6fad2d7f6"],"drop":["Candidate experience"],"add":[["API design and documentation","required","API design patterns"],["DevOps and cloud","required","databases, cloud platforms, and modern integration"],["Project management","required","Exceptional communication, project management, and strategic"]]}
+{"k":"4229ab518c059e78","ids":["a28ce2bc8b"],"drop":[],"add":[]}
+{"k":"422a6d3b4713a48d","ids":["3beb2e3801"],"drop":[],"add":[]}
+{"k":"423608e85aa8acea","ids":["bc4f336756"],"drop":["Insurance underwriting","Compensation and benefits"],"add":[["Product design","required","7+ years of product management"]]}
+{"k":"423a30260acace7b","ids":["a461ba9a2b"],"drop":["Credit analysis and lending","Language levels (CEFR)"],"add":[]}
+{"k":"423e305cc2e8cb01","ids":["82e2fbc7cf"],"drop":["Incident on-call operations","Sales","Software development","Production supervision","Agile and Scrum","macOS administration"],"add":[["Networking","required","Own the network across our Vancouver"]]}
+{"k":"424b62a005f832eb","ids":["9b4d6ef77a","ad611a1c43"],"drop":[],"add":[["Food safety and hospitality","required","compelling visual merchandising strategies"]]}
+{"k":"424c3eae49d8533a","ids":["1bddc40e3d"],"drop":["Human factors engineering","Quality management","Aerospace experience","Other languages","Recruitment","Human resources","Phone handling","Ethics","Integrity"],"add":[["Systems engineering","required","system requirements verification and validation"]]}
+{"k":"424dc6e1d9dd2c4a","ids":["de517c8252"],"drop":["Learning agility","Results orientation"],"add":[]}
+{"k":"425297439e6bd8f5","ids":["f0a337f3a4"],"drop":["Networking","Public administration","Radio and broadcasting","Telecommunications","Mechanical commissioning","Resilience","Valuation methods","Team management","Electric machines","Enthusiasm","Security guard services","Film and television","Cybersecurity","Program and service delivery"],"add":[]}
+{"k":"4252ad7171c486e8","ids":["e98c0d623c"],"drop":["Enthusiasm"],"add":[]}
+{"k":"42532f03de2837da","ids":["3ded85a53c"],"drop":["Mechanical engineering"],"add":[["Machining trades","required","looking for a General Machinist"],["Technical drawings","required","Read and interpret basic technical drawings"],["Welding","required","Perform weld fitment of bending components"]]}
+{"k":"4255d34b5e36ddbb","ids":["3b7804a196"],"drop":["Learning agility"],"add":[["Red Seal and trade certificates","required","310s Red Seal or equivalent certification"]]}
+{"k":"42564688abf4f370","ids":["446add1a00"],"drop":["Financial analysis","Accounting","Budgeting","Demand forecasting","Construction and estimating"],"add":[["API design and documentation","required","RESTful APIs using JSON"]]}
+{"k":"425aa580ddaefd8d","ids":["9cb85d8fd1"],"drop":["Mechanical design","Finite element analysis","Accounting","ISO standards","IT support","Taxation","Machine learning and AI","Recruitment","Takes on challenges"],"add":[]}
+{"k":"425b2e673922896d","ids":["bd791b85d2"],"drop":[],"add":[["Customer communication tools","task","Speak with customers in assigned local territories"],["Customer needs analysis","task","Help customers choose the best package"]]}
+{"k":"425f822fb4831f08","ids":["5866c8292d"],"drop":["Credit analysis and lending"],"add":[["Risk management","required","Accountable for the overall risk"],["Change management","required","Significant change and partner management"]]}
+{"k":"426fa6fe38713418","ids":["23e2ad5010"],"drop":["Punctuality"],"add":[]}
+{"k":"42701548b792fcd6","ids":["a99ef240c4"],"drop":["Phone handling","Recruitment"],"add":[["Nutrition and dietetics","task","cooking and preparing meals for youth, nutrition"],["Social and community services","required","crisis intervention/management"]]}
+{"k":"428c6ed5609f78a9","ids":["6e27d28b96"],"drop":["Payroll clerk duties"],"add":[["Driving licences","required","Valid driver’s license"]]}
+{"k":"428d2df0273e89f4","ids":["2ee2a7f346"],"drop":["Production management"],"add":[]}
+{"k":"428e7f7d13a59780","ids":["98a83d5f65"],"drop":["Training and development"],"add":[["Food safety and hospitality","required","food safety and handling standards"]]}
+{"k":"428faf9c903d0cdf","ids":["1ac6554ca9"],"drop":["Scientific computing","Chemical and life-science processes","Electric machines","Corporate finance analysis","Agile and Scrum","Test and measurement","Capacity and utilization analysis","Revenue and yield management","Public health","Freelancer and provider management","Language levels (CEFR)","Financial analysis","Maintenance and reliability","Testing and validation"],"add":[]}
+{"k":"42910794e2a9b14d","ids":["245c255050"],"drop":["Tailoring and alterations","Testing and validation","Market research","Marketing","Training and teaching"],"add":[]}
+{"k":"429759fbbee911a7","ids":["791916bac8"],"drop":["Business continuity (cyber)","Resilience","Proactivity","Works under pressure","IT service management"],"add":[]}
+{"k":"4298142991066a44","ids":["3f85fec722"],"drop":["Credit analysis and lending","Financial analysis","Petrochemicals","Software development"],"add":[]}
+{"k":"429df565b160f86c","ids":["78772bcc83"],"drop":["Web performance and SEO tech","Market research","UX design","Commission and incentives","Compensation and benefits"],"add":[["Customer success","required","partner daily with Product, Product Marketing, Sales, and Customer Success"]]}
+{"k":"429fc1eb7f1c812c","ids":["f1dfdb9f4b"],"drop":["SQL","Works under pressure"],"add":[["Container and Kubernetes security","asset","containerization technologies (Docker, Kubernetes)"]]}
+{"k":"42a49a178be84d99","ids":["ee6b5699cf"],"drop":["Technical drawings","Compliance"],"add":[["Authentication protocols","required","authentication, authorization, data sanitization"]]}
+{"k":"42a725000598e237","ids":["866c7c39e6"],"drop":["Chemical and life-science processes","Manufacturing experience","Social and community services","Health informatics","Works under pressure","Dialysis care","Proactivity","Career development","Compensation and benefits","Ethics","Hospital and healthcare engineering"],"add":[["Project management","required","leadership de projet et exécution"]]}
+{"k":"42abb49b14e359bf","ids":["0fc6bf04ec"],"drop":[],"add":[["Business administration","required","Bachelor’s Degree or higher in a relevant"]]}
+{"k":"42b21af18a21e548","ids":["563ca8dca5"],"drop":[],"add":[]}
+{"k":"42b373775144a64d","ids":["2ce04967a9"],"drop":[],"add":[]}
+{"k":"42b77664058c5952","ids":["f853eb9930"],"drop":[],"add":[]}
+{"k":"42c24f4997234e14","ids":["1d6e06b217"],"drop":["Accounting","Indigenous languages","Indigenous relations","Testing and validation","Healthcare and clinical","Sales"],"add":[]}
+{"k":"42cd011d487291cf","ids":["9f44a611c2"],"drop":[],"add":[]}
+{"k":"42cdcf075de924d5","ids":["afc97784fa"],"drop":[],"add":[["Machine learning and AI","required","artificial intelligence and machine learning solutions"],["Cloud architecture","required","Microsoft Azure cloud data services"]]}
+{"k":"42ce5e38d792f1e7","ids":["1f829309a1"],"drop":["Recruitment","Sales"],"add":[["Ordre professionnel","required","Membre en règle de l’OIIQ"]]}
+{"k":"42d37245d350039f","ids":["70c13458a0"],"drop":["Recruitment","Maintenance and reliability","Works under pressure"],"add":[["Insurance","required","Knowledge of Insurance, Group Benefits"],["Data analysis","required","Strong critical thinking, analytical skills"]]}
+{"k":"42d399dac6ade946","ids":["b0a66c5f09"],"drop":["Month-end close"],"add":[["Automotive retail","required","serviced a wide network of automobile dealers"]]}
+{"k":"42d5873f93619252","ids":["605d9e71ea"],"drop":["Maintenance and reliability","Proactivity","Accounting"],"add":[]}
+{"k":"42d5a5b0ca8d5288","ids":["3c6994a60b"],"drop":["Financial analysis"],"add":[]}
+{"k":"42e330af40e7b859","ids":["52fab7fa77"],"drop":["Maintenance and reliability","ISO standards"],"add":[]}
+{"k":"42e3b6320110003c","ids":["8f38fd2770"],"drop":["Hotel operations"],"add":[]}
+{"k":"42ef2c257f7bfc2e","ids":["731ff1f976"],"drop":["IT support","CRM tools"],"add":[["Electrical engineering","required","génie mécanique, électrique, automatisation"]]}
+{"k":"42efa4e15decff8b","ids":["68928e5392"],"drop":["Landscape architecture","Civil and structural engineering","Outdoor recreation"],"add":[["Driving licences","required","Permis de conduire valide"]]}
+{"k":"42f59f8ec2561047","ids":["bf23312b4d"],"drop":["Accounts payable and receivable","Accounting"],"add":[]}
+{"k":"42fe6a83e1283f86","ids":["e828a2759e"],"drop":["Delivery driving","Materials engineering","Grocery and pharmacy retail","Diversity and inclusion"],"add":[]}
+{"k":"4306427513bb39bf","ids":["fca9ca3d2d"],"drop":["Recruitment","Social media and content"],"add":[]}
+{"k":"430aca1ee217414c","ids":["f4baaf3a73"],"drop":["Health and safety","Language assessments (Canada)","Electronics assembly","Embedded Linux"],"add":[]}
+{"k":"430b41aebd67c61b","ids":["f3f15b4de2"],"drop":["Sales","Software development"],"add":[["Technical writing","required","Develop advanced technical content"],["Cybersecurity","required","security services"],["API design and documentation","required","APIs"]]}
+{"k":"4315447cadcc1c8f","ids":["15a1231369","2d4914dee8","98dcc161af"],"drop":["Software development","Sales","IT support","Procurement","Safety certifications"],"add":[["Digital electronics","required","designing and delivering complex FPGA-based systems"],["Technical writing","required","author test plans, design description"]]}
+{"k":"431afc9781b94b5c","ids":["3717e97493"],"drop":["Bank operations"],"add":[["Creative writing","required","authentic storytelling"]]}
+{"k":"432051dd5c953ae3","ids":["5264c796de"],"drop":[],"add":[["Ordre professionnel","required","Membre en règle de l’ Ordre"]]}
+{"k":"4321e15643094876","ids":["645af35a08"],"drop":["DevOps and cloud","Product design","Publishing","Social media and content"],"add":[["Corporate training","task","curriculum and facilitation for live new hire"],["Technical writing","required","translate complex business and product strategies"]]}
+{"k":"43254cd1f22fca14","ids":["45d89b649f"],"drop":["Thermal and fluid systems","Manufacturing experience","Mining engineering"],"add":[["Electrical maintenance","required","Journeyperson certification in Electrical/Instrumentation"],["Healthcare and clinical","required","First Aid and WHMIS certifications"]]}
+{"k":"432b7a1178a8d37e","ids":["45f91a4a82"],"drop":[],"add":[]}
+{"k":"4333e50125cf054f","ids":["d41a35238e"],"drop":["Restaurant management","Food safety and hospitality"],"add":[["Retail management systems","required","diriger l'exploitation de la boutique"],["Customer loyalty (retail)","required","assurer un service à la clientèle exceptionnel"]]}
+{"k":"4336079faac4055c","ids":["cb28ff8418"],"drop":["IT support","Networking","Recruitment","Phone handling","Integrity"],"add":[]}
+{"k":"433c452f4fea687e","ids":["0738d8f4ac"],"drop":["Computer hardware","Results orientation","Technical drawings","Compliance"],"add":[["Construction contracts","task","supplies architectural doors, frames and hardware"]]}
+{"k":"43407d019b7aeb9a","ids":["02db9eb666"],"drop":["Configuration management","Computer hardware","Programming","Security testing tools","SD-WAN and network services"],"add":[]}
+{"k":"434225c477c620ee","ids":["3594f4af4a"],"drop":["Computer hardware","Industrial controls and PLC","Chemical and life-science processes","Metrology and inspection","Logistics","Mining engineering"],"add":[["Cloud architecture","required","Microsoft Azure, or AWS"]]}
+{"k":"434f2d85b75d3c6b","ids":["a369a4379b"],"drop":["Metrology and inspection"],"add":[]}
+{"k":"435f16ae2136d8e9","ids":["df186639d4"],"drop":["Kitting and picking","Vibration analysis","Diversity and inclusion"],"add":[]}
+{"k":"4367addf942b9467","ids":["4a6642ba48"],"drop":["Chemical and life-science processes","Dairy and poultry production","Human resources","Diversity and inclusion"],"add":[["Menu planning and food costing","required","Plan and develop menus and recipes"]]}
+{"k":"4367beb708a82ed5","ids":["e6b7cfb30b"],"drop":[],"add":[["Investment management","required","knowledge of investment funds"]]}
+{"k":"4368b72a3e928f71","ids":["71ec1ed938"],"drop":["Accountability","Cybersecurity"],"add":[["Firmware development","required","experience in embedded systems, firmware, systems"],["Technical writing","required","resolve issues and document results"]]}
+{"k":"436a03c5dc784f3e","ids":["30337065f5","5fbef8a6c2","db92c9a039"],"drop":["Testing and validation"],"add":[["Credit analysis and lending","required","Performing credit assessments, processing payments"]]}
+{"k":"436ee9535de34770","ids":["c4ad599b55"],"drop":["Long-term care"],"add":[["Critical care","required","experience récente en soins critiques"],["Driving licences","required","Permis de conduire valide"],["Ordre professionnel","required","Membre en règle de l' OIIQ"]]}
+{"k":"43730463c767f62c","ids":["52ab102adf"],"drop":[],"add":[["Travel booking","required","meetings, travel, appointments and day-to-day logistics"]]}
+{"k":"437b4a0ccd588b49","ids":["e82168a9d2"],"drop":["Career development","Testing and validation","Accounting"],"add":[]}
+{"k":"4387d82b833b51a2","ids":["8492a24b79"],"drop":["Data analysis"],"add":[["Customer success","required","turn leads into advocates"]]}
+{"k":"4396f0603b9e519a","ids":["dd3a95c887"],"drop":["Recruitment","Metrology and inspection","Airport operations analysis","Social media and content","Market research","Wildfire management","Employee and labour relations","Learning agility","React"],"add":[["Driving licences","required","valid Ontario Class “G” Driver’s Licence"]]}
+{"k":"4399c464c44c5946","ids":["6adf1542a7"],"drop":["Indigenous languages","Testing and validation","Youth work","Occupational health nursing"],"add":[["Crisis communication","required","intervention de crise"]]}
+{"k":"439d779d1c0d6eb0","ids":["70db9d2699"],"drop":[],"add":[["Menu planning and food costing","task","Participer à la création de s menus"]]}
+{"k":"439fd8594d186020","ids":["30872295d2"],"drop":["Production management","Works under pressure"],"add":[["Automotive repair","required","delivering high-quality collision repair services"],["Hand and power tools","required","using hand tools and power equipment"]]}
+{"k":"43b43be318eaf671","ids":["2fc0017b0d"],"drop":[],"add":[]}
+{"k":"43b6b1fdd5f2821a","ids":["02c9231dd0"],"drop":["Robotics","Recruitment"],"add":[]}
+{"k":"43b72a3e142f48ae","ids":["b2e8b64736"],"drop":["Crane and rigging"],"add":[]}
+{"k":"43b8cd39e83d7ecf","ids":["a3fd3d2a91"],"drop":["Building maintenance","Sales"],"add":[]}
+{"k":"43ba250e8f5816cd","ids":["3ac8f7d76f"],"drop":["Technical drawings","Building permits"],"add":[["API design and documentation","required","APIs (REST/SOAP)"]]}
+{"k":"43cd63e0b5bf02b2","ids":["f638b3c21e"],"drop":["Financial analysis","Procurement","Compensation and benefits"],"add":[]}
+{"k":"43d2a3a83b23eb4c","ids":["534612e247"],"drop":["DevOps and cloud","Taxation","Law enforcement","Sales","Management consulting","Pathology"],"add":[["Technical writing","required","study-specific operational documentation and tools"]]}
+{"k":"43d8ef9343a07c8e","ids":["fbd275acf8"],"drop":[],"add":[["Culinary arts","required","1-3+ years of culinary experience"]]}
+{"k":"43da865b85db75bb","ids":["f0b6dc5a0d"],"drop":["Customer journey mapping","Human resources","Office equipment","Budgeting"],"add":[]}
+{"k":"43de20af489714d8","ids":["27cc94d95f"],"drop":["Team management","Maintenance and reliability","Market research","Public health"],"add":[["Business administration","required","degree or diploma in Human Resources, Business Administration"]]}
+{"k":"43e07c8cd98701c2","ids":["272505712e"],"drop":["Marketing","Human resources","Adult education","Personal financial planning"],"add":[]}
+{"k":"43e14a806e26dbb0","ids":["06a9bd0a43","26f68dbd69","8ac28d254e","9b92f164ce","c8dd896c2e"],"drop":[],"add":[]}
+{"k":"43e7f92d026d2782","ids":["7b1bfc9256"],"drop":["Banking","Healthcare and clinical"],"add":[["Configuration management","required","understanding of configuration management"]]}
+{"k":"43e913bd9128c881","ids":["d66d381cb1"],"drop":["Performing arts","Learning agility"],"add":[]}
+{"k":"43f6f94f51dd0bad","ids":["a14184daba"],"drop":["Character design","Healthcare and clinical"],"add":[["CAD","required","Knowledge of Photoshop, Maya and Nuke is"]]}
+{"k":"43f885149f011fb7","ids":["ac6cb0d27e"],"drop":["Entrepreneurial spirit","Environmental sustainability"],"add":[]}
+{"k":"43fb375b5c433099","ids":["00549b9f5d"],"drop":["Recommender systems","Financial analysis"],"add":[]}
+{"k":"43ffa3397e1c1ed3","ids":["2aeb7a0614"],"drop":["Loss prevention and investigations","Mining engineering","Compensation and benefits"],"add":[]}
+{"k":"44057bd365c60786","ids":["f221cd568a"],"drop":["Sales"],"add":[["Corporate finance","task","strategies for clients to capitalize on business"]]}
+{"k":"44085969e1f5310c","ids":["9940720880"],"drop":["IT support","Thermal and fluid systems","Chemical and life-science processes","Process design","ISO standards","Management"],"add":[]}
+{"k":"440ada416ec0932e","ids":["7fd0c39ce2"],"drop":["Molecular biology","Enthusiasm","Frontend tooling","Recruitment"],"add":[["Kitchen management","task","Tenir un poste sur la brigade"]]}
+{"k":"440cf07658fefdd7","ids":["0efc69efc8"],"drop":["Production supervision","Martial arts and combat sports"],"add":[]}
+{"k":"4410810c088b67e0","ids":["c06d000a93"],"drop":["Networking","VBA","Integrity","Business case and feasibility","Enthusiasm","Facility layout","Works under pressure","Proactivity","Programming"],"add":[["Technical writing","task","Provide regular status updates"]]}
+{"k":"441ad508459c36d2","ids":["8a83e26cb7"],"drop":["Primary care","DevOps and cloud","Automotive aftermarket","Sales","Management consulting","SQL","Maintenance and reliability","Management information systems","Data cleaning","Digital transformation","History and archives research"],"add":[]}
+{"k":"441b2ac7126ba525","ids":["20f31d7289"],"drop":["Environmental sustainability","Testing and validation"],"add":[["B2B sales","required","closing complex SaaS deals"]]}
+{"k":"4422d9fc6a50e76a","ids":["21c10a3cfb"],"drop":["Nonprofit management","Outdoor recreation"],"add":[["Ordre professionnel","required","membre de l’Ordre des psychoéducateurs"]]}
+{"k":"4423a8f2e107358c","ids":["4d58391f7b"],"drop":["Sales","Proactivity","Market research","Accountability","Google Workspace","Agile and Scrum","Meets deadlines","Team management"],"add":[["Customer success","required","champion of client success"]]}
+{"k":"442b46adfae470ef","ids":["b1bd7dc696","bf2ccac1b6","d1a25917b2"],"drop":["Mining engineering","Testing and validation"],"add":[["Construction and estimating","required","construction and maintenance of a northern"]]}
+{"k":"442b75f5dd972a22","ids":["925afe210f"],"drop":["Tailoring and alterations","Excel","Freelance and gig work"],"add":[["Primary care","required","foundation in primary care"],["Patient education","required","educating patients"]]}
+{"k":"442bb6c9066c5ac2","ids":["d3cc14b862"],"drop":["Indigenous languages","Tourism"],"add":[["Food manufacturing","required","production de la cuisine centrale"]]}
+{"k":"442d0c0ac4e23f98","ids":["860e06b2a9"],"drop":["Microsoft Office","Punctuality","Cloud storage"],"add":[["Technical writing","task","Produire la documentation technique et les guides utilisateurs"],["Training and development","task","Assurer la formation des administrateurs de la plateforme"]]}
+{"k":"443b7538e570bf6e","ids":["5cbf3042f4"],"drop":["Version control","Accountability","Cybersecurity","Procurement","Programming"],"add":[]}
+{"k":"443ba0f7bda9e7b3","ids":["88cc10794f"],"drop":["Performing arts","Programming","Aviation operations","Financial analysis","Sales","Small business management","Excel","Compensation and benefits","Market research"],"add":[]}
+{"k":"443d0565b359f681","ids":["4a8699e0ae"],"drop":[],"add":[["Agricultural machinery","task","work on large ag machinery"]]}
+{"k":"4444f749ab53ab94","ids":["64f7bac469"],"drop":[],"add":[["Software development","required","degree in Computer Science or related"]]}
+{"k":"444c15a66af036db","ids":["27478c20b7"],"drop":["Electrical engineering","Occupational health nursing","Standard work"],"add":[["Electrical maintenance","required","lighting, plumbing, and electrical systems"]]}
+{"k":"444e97ae2b2c08bf","ids":["051345ade9"],"drop":["Maintenance and reliability","Accounting","Distribution","Healthcare and clinical"],"add":[]}
+{"k":"4451000cccf6ce79","ids":["8925362371"],"drop":[],"add":[["Health professional licences","required","Membre en règle de l'OIIQ"]]}
+{"k":"445790ad4bb22a6b","ids":["fd8a1edcce"],"drop":["Environmental sustainability","DevOps and cloud"],"add":[["Technical writing","required","high-quality written content for technical"],["Presentation design","required","blogs, white papers, presentations, and case"]]}
+{"k":"445dc60c08a73ef9","ids":["e900d33c6e"],"drop":["Production line startup","Inventory control","Domain-driven design"],"add":[["Java","required","REST APIs using Java and Spring"],["React","required","Build TypeScript and React interfaces"]]}
+{"k":"44606c2ac32c5bcd","ids":["6966d3af89"],"drop":["Procurement","Adult education","Personal financial planning"],"add":[["Data analysis","required","Use recruiting data to monitor pipeline"]]}
+{"k":"4467781d84ae95ab","ids":["287b88438e"],"drop":[],"add":[]}
+{"k":"4478148fbe94da3a","ids":["32e6cb7d52"],"drop":["Testing and validation","Cultural awareness"],"add":[["Accounting","required","Baccalauréat en comptabilité"]]}
+{"k":"44789e190c3711ec","ids":["d86b282b83"],"drop":["Fashion design"],"add":[["Retail customer service","required","premier point de contact pour notre clientèle"],["Active listening","required","une écoute active pour répondre efficacement"],["KPIs","required","Indicateurs de rendement (KPI) : OPH, SPH"]]}
+{"k":"44863bb425f8c573","ids":["905b4a3fdd"],"drop":["Oil and gas","Mechanical design","Sales","Accounting","Metrology and inspection","Demand forecasting"],"add":[]}
+{"k":"449735aa543aca31","ids":["03e8d5330a"],"drop":["Youth work","Bilingual (EN/FR)"],"add":[]}
+{"k":"449af7b71222d49b","ids":["8984ebcc92"],"drop":[],"add":[["French","required","Santé Québec Haute Côte-Nord recherche"]]}
+{"k":"44a8221af2010c04","ids":["4994023a7b"],"drop":["Market research","Management"],"add":[["Technical writing","required","produce clear, detailed project scoping"],["Requirements analysis","required","Elicit and develop clear, traceable requirements"]]}
+{"k":"44ac3fd8806e19b7","ids":["072ff86d0f"],"drop":[],"add":[["Procurement","required","managing production timelines, vendor relationships"]]}
+{"k":"44b3d10660b70d0c","ids":["c104b7cc9e"],"drop":[],"add":[["CRM tools","asset","Familiarity with Salesforce or similar CRM"]]}
+{"k":"44b40cf93d0d02b4","ids":["622b71ac9e"],"drop":["Production supervision","Martial arts and combat sports"],"add":[]}
+{"k":"44bc07a248cbf1ea","ids":["d8eed2811e"],"drop":["Property management","Integrity","Environmental sustainability","Food safety and hospitality","Maintenance and reliability","Landscape architecture","Compliance","Management"],"add":[]}
+{"k":"44c6761626b8a7ec","ids":["5a7f82f537"],"drop":["Entrepreneurial spirit","Accountability","Demand forecasting","KPIs","Accounts payable and receivable","Construction estimating software"],"add":[["Health and safety","required","enforce health, safety, and environmental standards"]]}
+{"k":"44cda65b4c2e7a9c","ids":["b734cf8148"],"drop":["Management","Proactivity","Project execution and monitoring","Microsoft Office"],"add":[["Technical writing","required","tracking of technical documents"]]}
+{"k":"44e00dada4b20734","ids":["645a0d3084"],"drop":["Civil and structural engineering","Architecture"],"add":[["Driving licences","required","Valid drivers license"]]}
+{"k":"44e66b28a3a9e272","ids":["a3186b352b"],"drop":["Financial analysis","Dashboards","Recruitment"],"add":[]}
+{"k":"44e9d3ec6313e6c1","ids":["97edaeec83"],"drop":["C and C++","UX design","Cybersecurity","Accounting","Onboarding","Live production","Project execution and monitoring"],"add":[]}
+{"k":"44ef58972af4b573","ids":["5ac6807795"],"drop":["Networking","Packaging design","Mechanical design"],"add":[]}
+{"k":"44f3a2bda9b82b21","ids":["02324b47c5"],"drop":[],"add":[["Customer success","required","offrir une expérience client de qualité"]]}
+{"k":"44f4b0bc19e39b55","ids":["b0c8a8328e"],"drop":["Project portfolio management","Chemical and life-science processes","Agile and Scrum","DevOps and cloud"],"add":[]}
+{"k":"44fd624c7f9daf86","ids":["a18656a78e"],"drop":["Budgeting","Demand forecasting","Open source contribution"],"add":[["Coaching certifications","required","Provide strong coaching and mentoring"]]}
+{"k":"4501719b32f5b27e","ids":["4ade655e64"],"drop":["Accounting","Industrial engineering","Warehouse operations","Statistical analysis","Accounts payable and receivable","IT support","Growth strategy","Benchmark and best practices","Systematic literature search","Entrepreneurial spirit"],"add":[]}
+{"k":"45022b121a4617a5","ids":["9632afa74e"],"drop":["Year-end financial statements","Employee and labour relations","Database management","Training and teaching","Market research","Course coordination","Human resources"],"add":[]}
+{"k":"450734713885e6d2","ids":["7fac26dfc6"],"drop":["Statistical process control","Customer needs analysis","Browsing behavior analysis"],"add":[["Coaching certifications","asset","directly coaching customer-facing teams"]]}
+{"k":"450cb3e98d9a1143","ids":["f3f46aae38"],"drop":["Project management"],"add":[]}
+{"k":"450f1abf466637f4","ids":["61c91ef4cd"],"drop":["Accounting","Recruitment"],"add":[]}
+{"k":"45165b69b3a84731","ids":["2288044953"],"drop":["C and C++","Financial analysis"],"add":[["API design and documentation","asset","Avoir développé des API REST"]]}
+{"k":"4521a3bd8ba38086","ids":["25ddcdb199"],"drop":["Language levels (CEFR)","Recruitment","Tendering","Electromagnetic compatibility","Other languages"],"add":[["Ordre professionnel","required","Membre en règle de l'OIIQ obligatoire"]]}
+{"k":"4528e431e845959e","ids":["3165826c6e"],"drop":["Data center operations","High-performance computing","Conveyor design"],"add":[]}
+{"k":"45292dcb15bc0871","ids":["006c3fe7cd"],"drop":["Landscape architecture","IT vendor management"],"add":[]}
+{"k":"45343cdc20d7fc31","ids":["37d872b064"],"drop":[],"add":[]}
+{"k":"4537bebcb4df3888","ids":["85e5ceaed2"],"drop":["Accountability","Human resources","Empathy","Program and service delivery","Proactivity","Strategic thinking","Data storytelling and reporting","Accounts payable and receivable","Works under pressure"],"add":[]}
+{"k":"4541b6315fd29bcf","ids":["2d8ac568c9"],"drop":["Accountability","Recruitment"],"add":[]}
+{"k":"4543d74981b3c5d4","ids":["12aa6b9ada"],"drop":[],"add":[]}
+{"k":"4544bdf34bd10457","ids":["e341160603"],"drop":["Microsoft Office","Human resources","Indigenous languages","Statistical process control"],"add":[]}
+{"k":"455052b4aa941875","ids":["de5cfd9e10"],"drop":["Procurement","Enthusiasm","Works under pressure","Martial arts and combat sports"],"add":[["Driving licences","required","Permis de conduire en règle requis"]]}
+{"k":"4555e0ebb794a8fb","ids":["70bfbf0fd9"],"drop":["Commercial contracts","Electrical engineering","Networking","Computer hardware","Facilitation"],"add":[["Driving licences","required","Valid driver’s license"]]}
+{"k":"455970dfaeb67118","ids":["18205d5845"],"drop":["Machine learning and AI","Quality assurance","Quality management","Works under pressure"],"add":[]}
+{"k":"455a8156f3b9c62e","ids":["6e16d37603"],"drop":[],"add":[["Ordre professionnel","required","membre en règle de l' OIIQ"]]}
+{"k":"456474cea9e8c896","ids":["71b8f52e03"],"drop":["Programming"],"add":[["Clinical documentation","required","orally and in writing"]]}
+{"k":"456680c64445a2aa","ids":["2336ce1e6e"],"drop":[],"add":[["Restaurant management","required","overall success of a multi-million-dollar Restaurant"],["Team management","required","developing a high performing team"],["Strategic thinking","required","execute quarterly strategic planning goals"]]}
+{"k":"457591d60c1b74a7","ids":["9abbe44d23"],"drop":["Records and information management (government)"],"add":[["Architecture","required","including departments such as Architecture"]]}
+{"k":"457b2eb75fc0605b","ids":["3168650c18","7b67b05f97"],"drop":[],"add":[["Technical writing","required","Rédiger les spécifications fonctionnelles"],["BPM","required","concepts de modélisation (BPML)"]]}
+{"k":"4586ac3384625a19","ids":["d4c773135c"],"drop":["Natural resources management"],"add":[]}
+{"k":"458c16b16504e2d8","ids":["dd1e9880e4"],"drop":["Laboratory diagnostics","Payroll","Dispatching"],"add":[["Emergency nursing","required","urgence"],["Oncology","required","oncologie"],["Critical care","required","soins intensifs"]]}
+{"k":"4590ad13d5a7cbb3","ids":["158bfd9fd3"],"drop":["Civil and structural engineering"],"add":[["Embedded systems","required","embedded devices"],["Machine learning and AI","required","AI/ML"]]}
+{"k":"4599949486d89e24","ids":["28d7536863"],"drop":["Financial controls","Version control","Budgeting","Trading and securities","Excel"],"add":[["Corporate finance","required","VP of Finance Strategy"]]}
+{"k":"459b8069f75d7a39","ids":["d5be71a2ea"],"drop":["Project management","Microsoft Office","Team management","SEO and paid media","Compliance","Ethics","Machine learning and AI","Recruitment","Takes on challenges"],"add":[["Engineering degrees","required","degree in Civil Engineering Technology"]]}
+{"k":"45a223d05046a612","ids":["fe371773b0"],"drop":[],"add":[["Retail operations","required","success in a retail environment"]]}
+{"k":"45a3b21443f1aeaa","ids":["d5fb90d729"],"drop":[],"add":[["Product design","required","Product Manager, Regulatory to own"]]}
+{"k":"45a5693d53ff9ffb","ids":["fc31d12f7d"],"drop":["Food safety and hospitality"],"add":[]}
+{"k":"45ae0d387b7fc4ad","ids":["7e87cd3c64"],"drop":["Resilience","Sales","SQL","Root cause analysis"],"add":[]}
+{"k":"45af5bf7dd418c3f","ids":["6281a1f144"],"drop":["Project management","Maintenance and reliability"],"add":[["Office management","task","All facets of office administration"]]}
+{"k":"45b0e8c132965272","ids":["a03181aceb"],"drop":["Health promotion programs","Customer retention","Microsoft Office","Performing arts","Works under pressure"],"add":[]}
+{"k":"45b2e8f8ee917cda","ids":["3065b0cbba"],"drop":["Healthcare and clinical"],"add":[["Go","asset","Node.js, Go, Python, React"]]}
+{"k":"45bb2765f7b49d6e","ids":["3852429807"],"drop":["Sales proposals","Health and safety"],"add":[["Machine learning and AI","required","focus on agentic AI and multimodal interaction"],["Systems engineering","required","Strong systems thinking, with an understanding"]]}
+{"k":"45bc7528d65e492e","ids":["01c846e5bc"],"drop":["Aircraft systems engineering","Compilers and languages"],"add":[]}
+{"k":"45c56a1b1a1f9402","ids":["5964ee55b8"],"drop":[],"add":[]}
+{"k":"45d4e439983ab4b6","ids":["65716236ac"],"drop":[],"add":[["Technical writing","required","Bonne capacité en rédaction"]]}
+{"k":"45dbf538d3a1377a","ids":["c8f2a4f571"],"drop":["Databases","Credit analysis and lending","Law practice"],"add":[["Governance, risk and compliance tools","task","gouvernance, indicateurs, outillage"]]}
+{"k":"45df7e8a0a558963","ids":["11291c4016"],"drop":["Transportation regulations","Customer complaints in store"],"add":[["Data entry","task","transactions liées aux permis de conduire"]]}
+{"k":"45e6f94666a3985d","ids":["014a6bb913"],"drop":["Automotive aftermarket"],"add":[]}
+{"k":"45ed58cf0ee90ec6","ids":["89cf281b26"],"drop":["Sales","Agile and Scrum"],"add":[]}
+{"k":"45f302d4e46d65d9","ids":["90f9aa3eae"],"drop":["Inventory control"],"add":[]}
+{"k":"45f5f3907760e7db","ids":["60c2d714a6"],"drop":["Programming","Health promotion programs","Multivariate analysis"],"add":[]}
+{"k":"45f6742503074e89","ids":["a8ac8c8241"],"drop":["Integrity","Disability support","Machine learning and AI"],"add":[]}
+{"k":"45fc8eaa018d350a","ids":["148bc713dd"],"drop":["Quality management","Grading and feedback","Building systems maintenance"],"add":[]}
+{"k":"45fce7791ae6dccd","ids":["a483a66a0f"],"drop":["Strategic thinking"],"add":[]}
+{"k":"4604f3676b6fec68","ids":["f9a60e0bb9"],"drop":["Environmental impact assessment","Chemical and life-science processes"],"add":[]}
+{"k":"460630b2c5ee8d4f","ids":["fa772085cb"],"drop":["Data entry","Synthesis","CAD and engineering software","Computer hardware","Technical drawings","Embedded protocols"],"add":[["Electronics","required","Design PCBs and power electronics"]]}
+{"k":"4607001f63a574a6","ids":["b592cf50a2"],"drop":["Program and service delivery","Management","Month-end close","Language levels (CEFR)"],"add":[]}
+{"k":"460ccf9cf260befa","ids":["585870106d"],"drop":["Proactivity","Works under pressure","Accountability","Discretion and confidentiality","Machine learning and AI"],"add":[["Performance reviews","task","performance management"]]}
+{"k":"4616eb7683dad947","ids":["5f18132da4"],"drop":["Accounting","Training and teaching","Higher education teaching","Enthusiasm","Meets deadlines","Diplomacy and tact","Discretion and confidentiality","Disability support","Recruitment","Testing and validation"],"add":[["Event coordination (hospitality)","task","coordination d’événements"]]}
+{"k":"4618e7840f42aa2d","ids":["060fb0b653"],"drop":["Quality management","Engineering degrees","Surgery and operating room"],"add":[["Psychosocial intervention","task","intervention, and counseling"]]}
+{"k":"462058244cbcf781","ids":["a907b9a170"],"drop":["Problem-solving methodologies"],"add":[["Software development","required","designing and implementing innovative, high-quality software"]]}
+{"k":"462122d6509c17cf","ids":["02ed5d2f1b","db608ffb55"],"drop":["DevOps and cloud","Clinical documentation","Flexible manufacturing systems","Results orientation","Employee and labour relations","ISO standards","Recruitment","Human resources","Phone handling","Ethics","Integrity"],"add":[]}
+{"k":"4623b1113b49d4b2","ids":["97bc9d4f8f"],"drop":["Computer hardware","Networking","Technical college diplomas","Agile and Scrum","Project communication","Entrepreneurial spirit","Results orientation","Environmental sustainability","Healthcare and clinical"],"add":[["PCB assembly testing","required","PCB layouts for test station"]]}
+{"k":"46293fc610cff7e2","ids":["219ca26c23"],"drop":["Environmental sustainability","Financial analysis","Chemical and life-science processes","Fundraising for startups","Computer hardware"],"add":[["Team management","required","Lead, mentor, and grow a high-performing"]]}
+{"k":"462acdde2aafe10d","ids":["928b977a7f"],"drop":["Retail operations","Works under pressure"],"add":[]}
+{"k":"462b6f594f342c79","ids":["91dfb70425"],"drop":[],"add":[]}
+{"k":"462c2d17d32ed479","ids":["90a3c8b337"],"drop":["Cultural awareness","Warehouse operations"],"add":[]}
+{"k":"4636c14f7e84b267","ids":["dce926643e"],"drop":["Computer hardware","Healthcare and clinical","Change and culture"],"add":[["Hand and power tools","required","sufficient to operate tools or equipment"]]}
+{"k":"4636cad99bd49c55","ids":["ff417957ae"],"drop":["Project management"],"add":[["Driving licences","required","Valid Alberta class 2-4 drivers’ license"]]}
+{"k":"463f61c27c06a89e","ids":["3494f6730b"],"drop":["Machine learning and AI"],"add":[["Business strategy","task","implement a marketing plan for the region"]]}
+{"k":"46405aa9c2fcf62e","ids":["c481ccbdb0"],"drop":[],"add":[["Firmware development","required","software and firmware, validation"]]}
+{"k":"4650957f2cd44638","ids":["d560363a62"],"drop":[],"add":[]}
+{"k":"4650fffe24cd1e27","ids":["84844d278d"],"drop":["Social media and content","Financial analysis","Building permits"],"add":[["Technical writing","task","Update texts, as required, and offer editorial support"]]}
+{"k":"4653eda3feb21984","ids":["a568de2c44"],"drop":["Equipment installation","Early childhood education","Recruitment"],"add":[["Emergency medical response","asset","formation en réanimation néonatale (PRN)"]]}
+{"k":"4655986e46fabb02","ids":["f77d88db8c"],"drop":["Machine learning and AI"],"add":[]}
+{"k":"4661f9607ffcf100","ids":["45f8f7efc9"],"drop":["Strategic thinking","Budgeting"],"add":[["Anti-bribery and sanctions","required","Anti-Money Laundering/Anti-Terrorist Financing/Sanctions Evasion"]]}
+{"k":"46624e91c77fe9cd","ids":["0034361670"],"drop":[],"add":[["Culinary arts","required","1-3+ years of culinary experience"]]}
+{"k":"46698220ab248289","ids":["ba51ad7e84"],"drop":["Food safety and hospitality","Sales","Accounting","Learning agility"],"add":[["Google Sheets","required","MS Office and Google sheets"],["AI agents","task","work through an AI lens"]]}
+{"k":"466f820099b9fb72","ids":["403017a465"],"drop":["Financial analysis","Healthcare and clinical"],"add":[]}
+{"k":"46704faa32c7ebde","ids":["ee3b9b0561"],"drop":["Banking","Event venues","Fintech","Training and teaching","Compensation and benefits","Market research"],"add":[["Product design","required","Senior Product Designer"]]}
+{"k":"4682c42611f7cb70","ids":["4042c86415"],"drop":["Chemical and life-science processes","Supply chain","Supply chain risk management","Cloud certifications","Recruitment"],"add":[]}
+{"k":"46839753af743c38","ids":["d215536ce5"],"drop":["Networking","SQL","Financial analysis","Public administration","Public security policy","Procurement","Compensation and benefits"],"add":[["Technical writing","required","Develop documentation and training resources"]]}
+{"k":"468610ac602e250a","ids":["3755716fe2","d08dc13200","ec58ed005b"],"drop":["Electrical engineering","Contract negotiation (legal)","Sales","Little's law and flow","Compensation and benefits"],"add":[["Cost control and variance","required","analyze job-level indirect costs"]]}
+{"k":"46899d42dfd0e172","ids":["dd3fe06ceb"],"drop":["Computer hardware","Payroll clerk duties","DevOps and cloud"],"add":[["Technical writing","required","marine system technical documentation"]]}
+{"k":"468b435813662e7c","ids":["89d4cfa3be"],"drop":[],"add":[]}
+{"k":"468f6736eb45cecb","ids":["d130e8d489"],"drop":["English"],"add":[["Social and community services","required","recrute un(e) travailleur(se) social"]]}
+{"k":"468f72682b15764e","ids":["303f23f3ac"],"drop":["Procurement"],"add":[]}
+{"k":"4691ce0ff0178420","ids":["cd479f18fe"],"drop":[],"add":[["Databases","asset","Une expérience avec PySpark est un"]]}
+{"k":"46987f0fb1e6e890","ids":["1fb0cdde2d"],"drop":[],"add":[]}
+{"k":"46b9278d46d83394","ids":["3e36a58266"],"drop":["Team management","Queueing theory"],"add":[["Customer success","required","offrir un soutien rapide, fluide et fiable"]]}
+{"k":"46bb1edc21875588","ids":["c35f919b93"],"drop":["Marketing","Sales","Lean leadership","Digital Literacy"],"add":[]}
+{"k":"46cb2994eff2c359","ids":["93fc429ec6"],"drop":["Project communication","Legislative process","Recruitment","Social media and content"],"add":[["Psychosocial intervention","task","Apporter un soutien psychologique et moral"]]}
+{"k":"46d03077d87610c2","ids":["1b757a7ede"],"drop":["Compliance","Logistics","Productivity improvement","Mining engineering","Change and culture"],"add":[["Driving licences","required","Must have a Valid Drivers License"]]}
+{"k":"46e0a7e30ddab46a","ids":["d491bd3813"],"drop":["UX design","Agile and Scrum","Microsoft Office","Version control","Building permits"],"add":[["Technical writing","required","clear, plain-language documentation"]]}
+{"k":"46e2bb7f87cb13ca","ids":["98d6a45bb4"],"drop":["Nonprofit management","Sales","Market research","Integrity"],"add":[]}
+{"k":"46ebc95feec091b2","ids":["d7149ccfef"],"drop":["Industrial controls and PLC"],"add":[["Environmental engineering","required","Environmental Control System (ECS)"]]}
+{"k":"46f8a151b02fd942","ids":["cadd8d89ef"],"drop":["Records and information management (government)","Empathy","Nonprofit management","Human resources","Marketing"],"add":[["Architecture","required","Bachelor's Degree in Architecture"]]}
+{"k":"46fa3931126e629b","ids":["103d8ab6fa"],"drop":[],"add":[["Team management","required","1-3+ years of experience in team leadership"],["Coaching certifications","required","ability to develop, coach and inspire"]]}
+{"k":"4700805044be22a8","ids":["4faf124023"],"drop":["Healthcare and clinical"],"add":[["Building automation","required","engineering advanced control systems"]]}
+{"k":"4702a4892e06edc5","ids":["0c62f69c08"],"drop":["Wealth and private banking"],"add":[["Payroll","required","Payroll, Absence, Time Tracking, Benefits"],["ERP","required","administering and configuring Workday"]]}
+{"k":"4706ce1561fd7af5","ids":["d4211b5b33"],"drop":["Program and service delivery"],"add":[["Financial analysis","required","strong problem solving, analytical"]]}
+{"k":"470c5ff816303944","ids":["c605999118"],"drop":["Excel"],"add":[["Microsoft Office","required","Proficient in Microsoft and Share Point"]]}
+{"k":"47109bc8869fb993","ids":["c41d039818"],"drop":["Management consulting","Public administration","English","French"],"add":[["Privacy and data protection","asset","Partner with internal specialists on privacy"]]}
+{"k":"471ff5c7721d7ccc","ids":["e101128d1c"],"drop":["Civil and structural engineering"],"add":[["Systems engineering","required","design, integration, and support of aircraft"]]}
+{"k":"47287eccac5803b3","ids":["94152540fb"],"drop":["Payroll clerk duties","Mechanical inspection","Electrical engineering"],"add":[]}
+{"k":"472d9a52cb816c36","ids":["e25fcddecf"],"drop":["Healthcare and clinical","Evaluation","Databases","Recruitment"],"add":[["Driving licences","required","valid Ontario Driver’s License"]]}
+{"k":"47304de52a2b4c9b","ids":["997b19fe76"],"drop":["Cultural awareness","Accounts payable and receivable"],"add":[]}
+{"k":"4730c6c2a8801b06","ids":["0d15e9a06b"],"drop":["Machine learning and AI","Statistical analysis"],"add":[["Data mining","required","architecting data ETL workflows"]]}
+{"k":"47330a585104e410","ids":["e36ac57b21"],"drop":[],"add":[["Professional engineer","required","P.Eng. designation required"]]}
+{"k":"4735cf24952ebc2c","ids":["abd60f5f67"],"drop":["Proactivity"],"add":[["Customer success","required","ensure member/client satisfaction"]]}
+{"k":"473b8ffb1a14cb42","ids":["86444afdb2"],"drop":["Law enforcement","Municipal services","Operational excellence","Technical drawings","Training and development"],"add":[["Financial statements analysis","required","conciliation des cotisations annuelles"]]}
+{"k":"473f6d44664829a8","ids":["6db6cca6ae"],"drop":[],"add":[["Personal hygiene","required","Soins d'hygiène"]]}
+{"k":"4742d5ee9b2de920","ids":["7548454381"],"drop":["Cultural awareness","Performing arts","Indigenous languages","Diplomacy and tact","Queueing simulation models","Culinary arts","Facilitation","Food security programs"],"add":[["Inventory control","required","gérer les stocks"]]}
+{"k":"474d4593afb18be6","ids":["2eba492bc0"],"drop":["Marketing","Freelance and gig work"],"add":[["Customer success","required","SaaS customer success/support"]]}
+{"k":"474dbf6e93bcf7c8","ids":["63fabebffe"],"drop":["Retail operations","Culinary arts","Persuasion and influence","Excel"],"add":[["Strategic thinking","required","Develop & gain executive alignment"]]}
+{"k":"4754d3cc2f3bc09d","ids":["bf6e008162"],"drop":["Training and development","Year-end financial statements"],"add":[]}
+{"k":"475925e88045cb04","ids":["f951f7f260"],"drop":["Technical drawings"],"add":[]}
+{"k":"475f86ac23b0c5a4","ids":["4e7e59d64f"],"drop":["Early childhood education","Training and teaching","Print design","Entrepreneurial spirit","Accountability","Strategic thinking","Performance reviews","Results orientation","Persuasion and influence","Statistical analysis","Corporate finance analysis","Proactivity","Resourcefulness","Explaining complex ideas","Building systems maintenance"],"add":[["E-commerce operations","required","ecommerce brand selling across Amazon, Shopify"]]}
+{"k":"47666777413310bc","ids":["457e2e267a"],"drop":[],"add":[["Technical writing","required","promote best development practices"]]}
+{"k":"4769f4222210b3e5","ids":["2083d6dac8"],"drop":["Chemical and life-science processes"],"add":[["Warehouse operations","required","in a warehouse environment"]]}
+{"k":"476f6740a98a19f4","ids":["c49e7f4d6b"],"drop":["Maintenance and reliability"],"add":[["Office coordination","required","screening and directing calls"]]}
+{"k":"4770a1ad58ece6d8","ids":["ea7670eafc"],"drop":["Google Workspace","Dashboards"],"add":[]}
+{"k":"477100a3578467e0","ids":["2251c08824"],"drop":["Human resources"],"add":[]}
+{"k":"4772dc4a9e01fdd6","ids":["b7b0144fc8"],"drop":["Human resources","Sales"],"add":[]}
+{"k":"477d6366e5c9a1fd","ids":["a1daa1c0ec"],"drop":["Excel","Financial analysis","Actuarial science","Marketing budget","Sales","Data storytelling and reporting","English"],"add":[]}
+{"k":"47827cd493bac0fa","ids":["b826e86d61"],"drop":["Strategic thinking","Supply chain planning","Maintenance and reliability","Accounting","Project controls (construction)","ERP"],"add":[]}
+{"k":"4784c065ad64b284","ids":["1894476258"],"drop":["Enthusiasm","Strategic thinking","Ecology field work","Accountability","Accounting"],"add":[]}
+{"k":"4786aac81a05d1b9","ids":["c52b50dd49"],"drop":["Earthworks","DevOps and cloud","Research project management"],"add":[["Code documentation","required","Write detailed technical explanations and rationales"]]}
+{"k":"4787038ed0b4c809","ids":["c84c2252f3"],"drop":["Petrochemicals","Accountability","Cybersecurity","Compensation and benefits","Market research"],"add":[["Technical writing","required","design document and code reviews"]]}
+{"k":"4795413664ff881e","ids":["39bd76c6c0"],"drop":["Food safety and hospitality"],"add":[]}
+{"k":"479fac495f74a45f","ids":["a4a5ed8d7e","b205983a38"],"drop":["Product testing","C and C++"],"add":[["Document control (quality)","task","Documenter les exigences fonctionnelles"]]}
+{"k":"47a11e133281572d","ids":["5d26212f7a"],"drop":["Cybersecurity","Human resources","Personal hygiene","Networking","Quality management","Proactivity","Software development","Adult education","Personal financial planning"],"add":[]}
+{"k":"47a122e9966c66a7","ids":["6a26ea9b2e"],"drop":["Financial analysis","Little's law and flow","Accountability","Compliance","Accessibility services","Diversity and inclusion"],"add":[["Restaurant POS systems","required","systèmes de point de vente (POS)"]]}
+{"k":"47a5756143c3eaee","ids":["9bfb16b9cf"],"drop":["Food safety and hospitality","Sales"],"add":[]}
+{"k":"47a6ee6cd606811d","ids":["58044126a4"],"drop":["Mechanical design","Bottleneck analysis","Diversity and inclusion"],"add":[["Technical writing","required","Write clear documentation"]]}
+{"k":"47a7cc65d070da36","ids":["395ec36bea"],"drop":["Mechanical design","Natural resources management","Mechanical drafting","Resourcefulness"],"add":[["Finite element analysis","required","structural, and hydraulic analysis"]]}
+{"k":"47ac522cf65a82fc","ids":["93baff14c4"],"drop":["Recruitment","Financial analysis","Web performance and SEO tech","Commission and incentives","Compensation and benefits"],"add":[["Go-to-market strategy","required","drive the product and GTM strategy"]]}
+{"k":"47af094e655dcdc4","ids":["2b23d61983"],"drop":["Construction trades coordination"],"add":[["Team management","required","gestion d’une équipe de programmation"]]}
+{"k":"47b0cebde979655f","ids":["7f55c793b6"],"drop":["Assembly","Computer hardware","Equipment installation","Human resources","Recruitment","Onboarding"],"add":[["Project management","required","driving major automation and process-improvement initiatives"]]}
+{"k":"47b668b2993ecb04","ids":["fccb9e7b06"],"drop":["Equipment installation","Embedded protocols"],"add":[["Emergency response","required","Prendre en charge les urgences critiques"]]}
+{"k":"47c3731b64ca2866","ids":["f946d24f81"],"drop":["Software development","Building systems maintenance","Clustering and segmentation","Procurement","Financial analysis","Problem-solving methodologies"],"add":[["Driving licences","required","Valid driver's license"]]}
+{"k":"47ca268c8eb35124","ids":["c8e8d8f8b2"],"drop":["Master production scheduling","Business analysis","Marketing","Publishing","Market research","Retail operations","JavaScript and TypeScript","Software development"],"add":[["Design systems","required","maintain a living design system"]]}
+{"k":"47cc4dd9d15425d2","ids":["1061b83516"],"drop":["Accountability","Environmental sustainability","Personal financial planning","Month-end close"],"add":[]}
+{"k":"47d107d1814882ec","ids":["8025739d0e"],"drop":["Sales","Human resources","Digital transformation","Commission and incentives","Compensation and benefits"],"add":[["Product design","required","IT product or program management"],["Collaboration platforms","required","enterprise collaboration and productivity platforms"]]}
+{"k":"47db77974299fde6","ids":["9d86fff16a"],"drop":["Data analysis","Petrochemicals"],"add":[["Product design","required","10 years in product management"]]}
+{"k":"47db9f5add8f51ab","ids":["514f490885"],"drop":["Production management","Metrology and inspection"],"add":[]}
+{"k":"47e87a9368c26799","ids":["d56dceb7d9"],"drop":["Healthcare and clinical","Project management certificates (university)","Electromagnetic compatibility","Patents and intellectual property","Public administration"],"add":[["Educational technology","required","au niveau des outils d'aide technologique"]]}
+{"k":"47edda2226c332e2","ids":["0ddad4ed68"],"drop":["Other languages","C and C++","Databases","Law practice"],"add":[]}
+{"k":"47eebb3079ba881b","ids":["2f71f7bdda"],"drop":["Recruitment","Facilitation"],"add":[["Red Seal and trade certificates","required","\"Red Seal\" Certificate- Industrial Mechanic Millwright"]]}
+{"k":"47f1ba2ea16bf952","ids":["f50a8e1e4a"],"drop":["SQL","Building services (MEP)","Compensation and benefits","Healthcare and clinical","Social entrepreneurship"],"add":[["API design and documentation","required","Experience designing APIs"],["Container and Kubernetes security","required","Docker, and Kubernetes"]]}
+{"k":"47f24bba5a434ff0","ids":["d34e871645"],"drop":[],"add":[]}
+{"k":"47f28173c5d0b5d3","ids":["a5d84168d8"],"drop":["Pavement engineering"],"add":[["Driving licences","required","Valid Class 5 Driver's license"],["Fleet maintenance","required","scheduled maintenance on construction equipment"]]}
+{"k":"47f8aab7d08e9800","ids":["a2bd4214ae"],"drop":["Healthcare and clinical","Housing and homelessness services","Property management","Settlement services","Social and community services"],"add":[]}
+{"k":"47f8e0daff427dba","ids":["0b77659430"],"drop":[],"add":[["Python","required","fullstack code (Python and React)"],["React","required","fullstack code (Python and React)"],["RAG","required","server-side RAG/agentic applications"],["AI agents","required","Develop autonomous agents"]]}
+{"k":"47f948b64ca0aa41","ids":["59b85ee665"],"drop":["SQL"],"add":[]}
+{"k":"47f9b2dc6f5cff07","ids":["d0c6b6d717"],"drop":["Renovation"],"add":[["Systems engineering","required","architectural foundation that makes it work"]]}
+{"k":"47f9f6f51921eff1","ids":["9ed2f4eb49"],"drop":["Agile and Scrum","Assembly"],"add":[]}
+{"k":"47fa4e3ea7df049b","ids":["aa518dc09f"],"drop":["Marketing"],"add":[["Phone handling","required","par téléphone"]]}
+{"k":"48005a19c045d52f","ids":["e3de724ec0"],"drop":["Robotics","Game development"],"add":[]}
+{"k":"4801ee88b4d83d43","ids":["a382b95835"],"drop":["Neuroengineering","ORM and data access","Healthcare and clinical"],"add":[]}
+{"k":"48051456094a2be4","ids":["cc227ec36b"],"drop":["Investment management","Chemical and life-science processes","IT service management","Construction and estimating","Building permits"],"add":[["PMP","required","Mandatory PMP Certification"]]}
+{"k":"4807895d533808f5","ids":["97eb0f6c7b"],"drop":["Enthusiasm","Compensation and benefits","Sales management"],"add":[]}
+{"k":"481694750c229e54","ids":["4b1375d434"],"drop":["Law practice"],"add":[["Cybersecurity","required","Maintain high standards for security"]]}
+{"k":"481bac1d1375b826","ids":["1359e26271"],"drop":[],"add":[]}
+{"k":"481d502528b19559","ids":["c9b185bfb8"],"drop":["Programming","Materials engineering","Restaurant management","Agile and Scrum"],"add":[["Facilities management","asset","construction, real estate, or facilities teams"]]}
+{"k":"481e64e0c10a8bd1","ids":["bd19f03dd2"],"drop":["Cryptocurrency and digital assets","Financial products","Tax","Trading and securities","Maintenance and reliability"],"add":[["Corporate training","task","mandatory and compliance training"]]}
+{"k":"48243df110faa33d","ids":["af1488288d"],"drop":["Recruitment","Grocery and pharmacy retail","Special education","Metrology and inspection","Evaluation"],"add":[["Driving licences","required","minimum F class license"]]}
+{"k":"482638fccfc2c6a8","ids":["360204793d"],"drop":["Data analysis","Management consulting","Market research","Open source contribution","Entrepreneurial spirit"],"add":[["Cloud architecture","required","major hyperscaler — AWS, Azure, or GCP"]]}
+{"k":"482b54a8e43bfbe1","ids":["d942cfc0d7"],"drop":["Mobility services","Computer hardware","Proactivity","Data analysis","Machine learning and AI"],"add":[["Java","required","Experience with Kotlin"]]}
+{"k":"48390c78cac6bee7","ids":["79d21d0bcb"],"drop":[],"add":[["Business administration","required","Baccalauréat en administration des affaires"]]}
+{"k":"4840c6052d8ade46","ids":["0e2f425231"],"drop":["C and C++","Progressive web apps","Industrial maintenance support to production"],"add":[["Technical writing","required","documenting technical decisions"]]}
+{"k":"4846d1791852ac21","ids":["bc1dc4f89f"],"drop":["Healthcare administration","Nonprofit management"],"add":[["Crisis communication","required","Deals with client crises"],["Driving licences","required","Valid Driver’s license"]]}
+{"k":"4847bcf40ee8b276","ids":["6d4c80d98c"],"drop":["Customer complaints in store","Market research","Skills assessment"],"add":[["Copy and messaging","required","Write clear, persuasive copy"]]}
+{"k":"484bc7a422e64016","ids":["ed4ad26082"],"drop":[],"add":[["Driving licences","required","possess a 310T license"],["Automotive repair","required","light-duty diesel repair, as well as gasoline"]]}
+{"k":"48508aa6d215c125","ids":["eca6ea68cb"],"drop":["CAD"],"add":[]}
+{"k":"485650294a062e0e","ids":["3dbc10933f"],"drop":["Hotel operations","Works under pressure","Proactivity","Root cause analysis","Work organization"],"add":[["Risk management","required","centralized counterparty credit risk function"],["Financial risk management","required","Monitor concentration limits and stress testing"]]}
+{"k":"4859c9d487d97451","ids":["44396a677a"],"drop":[],"add":[["Demand forecasting","required","short and long-term forecasts"]]}
+{"k":"48639951a0218a6f","ids":["6348535f67"],"drop":["Logistics","Retail operations","Maintenance and reliability","Learning agility","Works under pressure","Integrity","Technical drawings","Recruitment"],"add":[]}
+{"k":"486787b382812450","ids":["955ad1017f"],"drop":[],"add":[["Bilingual (EN/FR)","required","Bilinguisme français-anglais requis"],["Driving licences","required","Permis de conduire requis"]]}
+{"k":"4872b763d049577f","ids":["ceeaa2227e"],"drop":[],"add":[]}
+{"k":"48762544eece5117","ids":["1f2ff19ecc"],"drop":["Customer self-service","Indigenous languages","Recruitment","Team management","Machine learning and AI","Curiosity"],"add":[]}
+{"k":"4876bd218c8e74fd","ids":["9f09b5f0d8"],"drop":["Social media and content","Software development","Research and development","Accounts payable and receivable","Hours of service and logbooks","Proactivity","Project management","Recruitment"],"add":[["Data entry","required","JSON/TSV/CSV/Markdown data manipulation"]]}
+{"k":"487756c9f83ec628","ids":["4753408421"],"drop":[],"add":[["Accounting","required","GL, AP, AR, and reporting"],["Technical writing","required","Document resolutions and maintain support logs"]]}
+{"k":"487f9412aef1c828","ids":["b7d5365996"],"drop":[],"add":[["Health professional licences","required","Membre en règle de l' OIIQ"],["Infection prevention","required","suivi et la sensibilisation liés aux maladies"]]}
+{"k":"488092649775c091","ids":["df6fbc4f52"],"drop":["Social media and content","Human resources","Data governance","Compensation and benefits"],"add":[["Strategic planning facilitation","required","translate R&D strategy into learning experiences"],["Organizational psychology","asset","advanced degree in a relevant field"]]}
+{"k":"48841c7e4658f220","ids":["4da061c34d"],"drop":["Accounting","Public administration","Accountability","Tax","Maintenance and reliability","Organizational transformation","Logistics","DevOps and cloud","Infrastructure"],"add":[["Corporate finance","task","working closely with Finance, Tax, People"]]}
+{"k":"48855fe93a295624","ids":["f03fe106e1"],"drop":["Software development","Retail operations"],"add":[["B2C sales","required","acquisition de nouveaux clients"]]}
+{"k":"489984ab41a7e534","ids":["ae3610fbd6"],"drop":["Food safety and hospitality"],"add":[["Data entry","required","Accurately records customer transactions"]]}
+{"k":"489b393aa98b31cb","ids":["3a53750582"],"drop":["Electrical engineering","Production supervision","Works under pressure","Accountability"],"add":[["Electrical maintenance","required","maintenance préventive et corrective"]]}
+{"k":"489f75d937614c1f","ids":["26d8c451f5"],"drop":["Employee and labour relations","Testing and validation"],"add":[["Medicine","required","Medical Services, Legal, Rehabilitation"],["Technical writing","required","developing policies, standards, frameworks"]]}
+{"k":"48a0bf91361e03b6","ids":["348f4c78f5"],"drop":[],"add":[["Team management","asset","develop your baking and leadership skills"]]}
+{"k":"48a5074649ad9fc3","ids":["3fa71adeae"],"drop":["Space engineering"],"add":[["Issue and decision tracking","required","Track defects and results in Jira"]]}
+{"k":"48a6ed181cab90c1","ids":["395c70d724"],"drop":[],"add":[["Customer success","required","Delivers exceptional customer service"]]}
+{"k":"48b8ffd2a3620598","ids":["2aee563746"],"drop":["Health informatics","Sales"],"add":[["API design and documentation","required","integration initiatives including APIs"],["Business case analysis","required","comfort with business casing"]]}
+{"k":"48bb662022c89c49","ids":["aadab6071b"],"drop":["Team management","Customer complaints in store"],"add":[["API design and documentation","required","with the Stripe API"]]}
+{"k":"48bd42dcd8103eec","ids":["6dc0eac866"],"drop":["Human resources"],"add":[]}
+{"k":"48be3b0a97a65d66","ids":["2b99da0c9c"],"drop":["English","Team management","IT support","Accountability","Recruitment","Human resources","Phone handling","Ethics","Integrity"],"add":[]}
+{"k":"48bf41ed4be64cb7","ids":["c60e4268c0"],"drop":["Film and television","Machine learning and AI"],"add":[["Technical writing","required","Write, edit and gather multimedia content"],["English","required","Excellent oral and written communication skills"]]}
+{"k":"48c141e7cf43ab90","ids":["1f53524f6a"],"drop":["Social media and content","Life and career coaching","Learning agility","Kinematics and dynamics","Metal processing"],"add":[]}
+{"k":"48c144fcaa1e07d5","ids":["a5274e9a03"],"drop":["Grinding and finishing"],"add":[["Team management","required","attracting, retaining, and mentoring a dynamic"],["Career development","required","Career development, education, and growth opportunities"]]}
+{"k":"48caad939a7a7b2a","ids":["0f5825c54c"],"drop":["Punctuality"],"add":[["Hand and power tools","required","Guide wood pieces against saws"]]}
+{"k":"48cc6415c61db2ba","ids":["e2c44106e7"],"drop":["Recruitment","Unit operations","Works under pressure","Proactivity","KPIs","Version control","Distribution","Social media and content"],"add":[["Cloud architecture","required","building cloud-based services on AWS"]]}
+{"k":"48d19d8c9aa0c915","ids":["a500f1b286"],"drop":[],"add":[["Ordre professionnel","required","membre en règle de l' OIIQ"]]}
+{"k":"48d84af81182a828","ids":["677043fa11"],"drop":["Cultural awareness","Works under pressure"],"add":[["Aircraft maintenance licence","required","Transport Canada Aircraft Maintenance Engineer (AME)"]]}
+{"k":"48e6f9810002d2c9","ids":["2883a249ca"],"drop":["Diplomacy and tact","Cybersecurity"],"add":[["Security guard services","required","including basic guard through supervisory"]]}
+{"k":"48eaa9c5684bc982","ids":["9f1b071f2c"],"drop":[],"add":[["Culinary arts","required","1-3+ years of culinary experience"]]}
+{"k":"48eba61910af6efe","ids":["bbb4f76e4e"],"drop":["Natural resources management","Performing arts","Shared services","Cultural awareness"],"add":[]}
+{"k":"48f41d7a140ce9e4","ids":["d3ba12ea9d"],"drop":[],"add":[["Health professional licences","required","Membre en règle de l'Ordre"]]}
+{"k":"48f4ba097d924128","ids":["45968d62f9"],"drop":["Product design"],"add":[["Lean Manufacturing","required","initiatives Lean"]]}
+{"k":"48fbd15bef344f19","ids":["a13c08f767"],"drop":[],"add":[["Management consulting","required","strategy consulting experience at a consulting"],["Technical writing","task","creation of well-articulated thought leadership assets"]]}
+{"k":"48fe5baf91eb0c96","ids":["191417cfe9"],"drop":["Sales"],"add":[["Construction management software","task","following Maple Reinders’ process and procedures"]]}
+{"k":"48fec321c5655d3c","ids":["2cf928da1c"],"drop":["Recruitment"],"add":[["Active listening","required","visual and hearing ability to recognize"]]}
+{"k":"4901065cff6b852e","ids":["107e0d8312"],"drop":["Earthworks","Engineering degrees","Microsoft Office","Human resources","Employee and labour relations"],"add":[["Curriculum development","task","curation of materials and resources"]]}
+{"k":"490e52cb7c427a98","ids":["f54c76f160"],"drop":["Marketing","Cultural awareness","Works under pressure","Learning agility","Project execution and monitoring","Diversity and inclusion"],"add":[["Presentation design","task","conducting small group presentations"]]}
+{"k":"490e5fc018a85713","ids":["bc5cafd813"],"drop":["Networking","Team management","Mechanical commissioning","Patrol and surveillance"],"add":[]}
+{"k":"490e9036da0207d3","ids":["53b265f2d3"],"drop":["Proactivity","Persuasion and influence","Results orientation","Feasibility and trade-off studies"],"add":[]}
+{"k":"49114e5cc6a5cfcd","ids":["b41908e4cc"],"drop":[],"add":[["Instrumentation trade","asset","Experience in Instrumentation and/or Electrical trades"],["Electrical maintenance","asset","Electrical trades is considered a strong asset"]]}
+{"k":"4918b84d28d0aeee","ids":["c33c0ec74d"],"drop":["Functional safety"],"add":[["Emergency medical services","required","infirmier(ère) auxiliaire pour un mandat"]]}
+{"k":"491a284e483c97f2","ids":["70adc729cd"],"drop":["Financial analysis","Food safety and hospitality","Digital Literacy"],"add":[["Coaching certifications","task","Coach and develop store and management"],["Driving licences","asset","Possession of a valid driver's license"]]}
+{"k":"491a3b44dfe50ade","ids":["3de8cf0687"],"drop":["Landscape architecture","Facility layout","Compliance"],"add":[["Blueprint and code reading","required","Lire et appliquer les plans d’aménagement"]]}
+{"k":"491b746dcb84605a","ids":["e1eeb0b7cc"],"drop":["Public security policy","Compensation and benefits","Multivariate analysis","Management","Human resources"],"add":[["Career and academic advising","task","Provide academic guidance, coaching, mentorship"]]}
+{"k":"491c9306f3e07de8","ids":["04b925f4e1"],"drop":["Management","Project reporting","Team management","Maintenance and reliability","Sales proposals","Social media and content","Career development"],"add":[]}
+{"k":"494c91c6f65ae3f4","ids":["9030bb9c14"],"drop":["Candidate experience"],"add":[["Key account planning","task","Perform account planning in partnership"]]}
+{"k":"49511013bf5c585c","ids":["cec5da59e9"],"drop":["Aerospace experience","Health and safety","Avionics systems integration","Digital transformation","Military service","Production line startup","Maintenance and reliability","Strategic thinking","Curiosity","Process optimization","JavaScript and TypeScript","Healthcare and clinical","Italian proficiency tests","Recruitment","Candidate experience"],"add":[]}
+{"k":"49578deb9e7cb43b","ids":["d24b2bc86d"],"drop":[],"add":[]}
+{"k":"49685f06e8abfffc","ids":["8b64874de5"],"drop":["Human resources","Indigenous languages","Project management","Statistical process control"],"add":[["Technical writing","task","Rédiger les rapports d'incident"]]}
+{"k":"497aa3550e9565b0","ids":["681e00eb30"],"drop":["Compensation and benefits","Market research"],"add":[["Product design","required","7+ years of product management experience"]]}
+{"k":"497f69db7cc056fa","ids":["09a8d3f963"],"drop":["Accounts payable and receivable","Budgeting"],"add":[["Training and development","task","testing, training, and go-live support"]]}
+{"k":"4989c3c8cd397cd6","ids":["e6291db9a2"],"drop":[],"add":[["B2C sales","task","Introduce Bell Internet, TV, and Mobile"]]}
+{"k":"498c21f4bc1f1b6d","ids":["ed22be2e9c"],"drop":["Language levels (CEFR)"],"add":[["Technical writing","task","Documenter les procédures et configurations"]]}
+{"k":"4999dc4e604899c8","ids":["b748f05181"],"drop":["Proactivity","DevOps and cloud","Taxation","Law enforcement","Land development","Procurement","IT vendor management"],"add":[]}
+{"k":"499b164796eba1d6","ids":["da8797a2a9"],"drop":["Bilingual (EN/FR)","Programming","Works under pressure","Marketing","Proactivity","Enthusiasm","Market research"],"add":[["Lead management","task","Lead Generation & Pipeline Management"]]}
+{"k":"499f321eb9ce4aee","ids":["1c072e5ac2"],"drop":["Conflict resolution","Law enforcement","Digital Literacy","Integrity","Recruitment"],"add":[["Legal administrative support","required","supporting one lawyer in the handling"]]}
+{"k":"49a0e989c61b3140","ids":["07272f958c"],"drop":["Resilience"],"add":[["CRM tools","required","sales tools such as Salesforce, Outreach"],["Customer needs analysis","required","Qualify leads through thorough discovery"]]}
+{"k":"49b19d923058ae93","ids":["21b46d4ab9","6337146a6c"],"drop":["Accountability"],"add":[["Security risk assessment","required","analyse de risques"],["Technical writing","required","rigueur documentaire"]]}
+{"k":"49b3f28a1cc50bde","ids":["4e3823d36b"],"drop":["Production supervision","Thermal management"],"add":[["Groundskeeping","required","journaliers du terrain de golf"],["Driving licences","required","permis de conduire valide"]]}
+{"k":"49b5a4b707a722dc","ids":["45b3289428"],"drop":["Kitting and picking","Learning agility"],"add":[["Driving licences","required","valid drive's license"],["Cleaning and sanitation","required","General maintenance and cleaning"]]}
+{"k":"49bc651866fde05d","ids":["84d2a530b8"],"drop":[],"add":[["Semiconductors","required","specializes in semiconductors, and chipset solutions"]]}
+{"k":"49bd7d8373f9a01f","ids":["69e7d30e3d"],"drop":["Industrial electrical work","Finite element analysis","IT support"],"add":[["Civil and structural engineering","required","DEC en technologie du génie civil"],["Technical drawings","required","Préparer et mettre à jour les documents techniques"]]}
+{"k":"49c025f9192db598","ids":["56be6335cc"],"drop":["Small business management","DevOps and cloud"],"add":[["Technical writing","required","technical documentation, publications and training"]]}
+{"k":"49c0f5cd60666d2f","ids":["9f6e57946a"],"drop":["Market research","Sales","Sales presentations and demos","Supplier selection","B2B sales"],"add":[["LLM APIs","required","Hands-on experience with LLM APIs"]]}
+{"k":"49c28ddf2d79c085","ids":["9b95ff1dbf"],"drop":["Proactivity","Programming","Sales","Synthesis","Product knowledge","Frontend tooling","Resourcefulness","Software development","Career development","Data analysis","Publishing","Sales presentations and demos","Accountability"],"add":[["Technical writing","task","documentation de processus"]]}
+{"k":"49d5c812e94ff543","ids":["d114dbdb68"],"drop":["Production reporting","Recruitment","Earthworks","Health and safety"],"add":[]}
+{"k":"49db0d3730aa62f0","ids":["74b15a25ab"],"drop":["Machine learning and AI","Version control","Networking"],"add":[["C","required","embedded C code"]]}
+{"k":"49ee9aaf92e469bb","ids":["3176273fd7"],"drop":["Chatbot development"],"add":[["Event project management","task","private invite-only events"]]}
+{"k":"49efa715753728bf","ids":["7234967057"],"drop":[],"add":[["Driving licences","required","Minimum class 5 driver’s license"]]}
+{"k":"49f908b509550911","ids":["2008dafeac"],"drop":["Program and service delivery","Marketing","Sales management","Records management"],"add":[["B2B sales","required","B2B Sales"]]}
+{"k":"4a08eb4a8b6e313a","ids":["d2b759e7fd"],"drop":["Data analysis","Financial analysis"],"add":[["Technical writing","task","Architect, design, develop, and maintain"]]}
+{"k":"4a15f9956f5d9904","ids":["7610949dcf"],"drop":["Laboratory diagnostics","Recruitment"],"add":[["Business strategy","required","lead the strategic development"]]}
+{"k":"4a18e6ee11ce062b","ids":["08341dbc43"],"drop":[],"add":[]}
+{"k":"4a1d67ce24f9d6bf","ids":["48497d7a75"],"drop":["Machine learning and AI","Problem-solving methodologies"],"add":[]}
+{"k":"4a218fd1fef63d2d","ids":["6a1b98dd9e"],"drop":["Newcomer integration","Loss prevention and investigations","Industrial maintenance support to production","Budgeting"],"add":[]}
+{"k":"4a27eb5f40534503","ids":["3e3a3fc2b2"],"drop":[],"add":[]}
+{"k":"4a32e3ac90d5dc14","ids":["d969d4af2b"],"drop":[],"add":[["Customer communication tools","task","Communicating with clients by phone and email"]]}
+{"k":"4a389d29c1f588fa","ids":["3cb8f880f9"],"drop":["Networking","Public administration","Mechanical commissioning","Valuation methods","Process engineering for operations","Management","Recruitment","Evaluation","Machine learning and AI","Industrial controls and PLC","Rock mechanics","Candidate experience"],"add":[["Electrical engineering","required","Electrical, or Electronic Engineering or equivalent"]]}
+{"k":"4a460efef9cff534","ids":["9cf906c51b"],"drop":["Testing and validation"],"add":[["Bookkeeping software skills","required","tenue de livres et la gestion"]]}
+{"k":"4a4796fcd7a92319","ids":["df04b34296"],"drop":["Sales","Software development","Programming","Grading and feedback","Learning agility","Results orientation"],"add":[["Technical writing","task","Document and share prompts, workflows"],["Customer journey mapping","task","journeys are complex"]]}
+{"k":"4a4abdf0a62a402c","ids":["82cbd8193e"],"drop":["Results orientation"],"add":[["Business administration","required","communications, business administration, or a related"]]}
+{"k":"4a5c90a334f054fb","ids":["f6814dbcb3"],"drop":["Sales","IT support","Embedded Linux","Healthcare and clinical"],"add":[["Technical writing","required","technical maturity"]]}
+{"k":"4a712900c4ca3442","ids":["f52ff3eee2"],"drop":["Procurement","Testing and validation"],"add":[["Human resources","required","Talent Acquisition function"],["Strategic thinking","required","proactive recruitment strategies"]]}
+{"k":"4a7557b27830aea5","ids":["a38dbdd1e1"],"drop":["Social and community services"],"add":[["Health and safety","required","santé et sécurité au travail"]]}
+{"k":"4a7667e1bbdd5830","ids":["a1ecc9b89b"],"drop":["Integrity","Marketing"],"add":[["B2C sales","required","Internet, TV, and Mobile services"]]}
+{"k":"4a7b81f88b151bde","ids":["e55724c62f"],"drop":["Human resources","Accounting","Training and teaching","Management"],"add":[["Customer success","required","working in a customer-focused role"]]}
+{"k":"4a8164cd121b99e1","ids":["fa792f5c12"],"drop":[],"add":[["Cloud architecture","required","Snowflake AI Data cloud"],["DevOps and cloud","required","support model training and production with DevOps"]]}
+{"k":"4a859d9d3bd244b7","ids":["352a7b6e50"],"drop":[],"add":[["Data analysis","task","Contribute to research, data analysis, reporting"],["Report writing (security)","task","including reports, briefs, presentations"]]}
+{"k":"4a9358ca0169b976","ids":["ab4de99287"],"drop":["International relations"],"add":[["Business strategy","required","Définir et mettre en œuvre la stratégie"]]}
+{"k":"4a9bc3a01816998c","ids":["6ff41f8eba"],"drop":["Software development","Compensation and benefits"],"add":[["Coaching certifications","required","Train, mentor, and provide ongoing feedback"]]}
+{"k":"4a9f1d67608ab2da","ids":["e4a64b3265"],"drop":["Works under pressure"],"add":[]}
+{"k":"4aa2f307e5038afb","ids":["15765dfb70"],"drop":["Financial analysis","Financial software (ERP finance)","Environmental sustainability"],"add":[]}
+{"k":"4aac908344c44dcc","ids":["f742cde07a"],"drop":["Accounting","Machine learning and AI","Statistical analysis","Team management","Earthworks"],"add":[]}
+{"k":"4ab123e9158a7bdb","ids":["7bf98bae4d"],"drop":["Sales","Patient education","Empathy","Public health"],"add":[["Healthcare operations","task","exposure to healthcare operations"],["Active listening","task","Listen actively and document information"]]}
+{"k":"4ab22ddad3767289","ids":["57c7ca57ad"],"drop":["Procurement","Proactivity","Software development"],"add":[]}
+{"k":"4ab5faf294757ec2","ids":["fa3138888d"],"drop":["Budgeting"],"add":[["Technical writing","task","Prepare business requirements and documentation"]]}
+{"k":"4ac096018e869cba","ids":["7ea7b49e57"],"drop":["Marketing"],"add":[["B2C sales","required","proactive sales—not just waiting"]]}
+{"k":"4ac0e94939d6161a","ids":["07cea1b087"],"drop":["Crane and rigging","Team management","Proactivity","Innovation management","Networking"],"add":[["Technical writing","required","haut niveau de qualité technique"]]}
+{"k":"4acf831b119e231c","ids":["bc0844f293"],"drop":["International recruitment","Grocery and pharmacy retail","Accounts payable and receivable","Demand forecasting","Recruitment","Construction and estimating","Agile and Scrum","IT support","Financial analysis"],"add":[["Policy analysis","asset","Policy design, remote work policy"]]}
+{"k":"4acfddb2c810163f","ids":["48483458a7"],"drop":["Data center operations","High-performance computing","Project execution and monitoring","Management","Marketing","Project management"],"add":[["Business administration","asset","Diploma or degree in Business Administration"]]}
+{"k":"4ad3d9831f7b106f","ids":["180f6c4095"],"drop":["Vehicle testing","SEO and paid media"],"add":[["Ordre professionnel","required","membre en règle de l' OTSTCFQ"],["Driving licences","required","Permis de conduire valide requis"]]}
+{"k":"4ad6487b22ed0e21","ids":["1fbbda9983"],"drop":["Food safety and hospitality","Networking"],"add":[["CRM tools","required","scope runs from HubSpot and outbound"],["Data analysis","required","Use it to research, draft, analyze"],["Customer success","required","Product, Customer Success, and our external"],["SEO and paid media","required","PPC and SEO partners"]]}
+{"k":"4ad9750c06e8c9fc","ids":["e43079e532"],"drop":["Recreation and leisure","Maintenance and reliability","Category and assortment"],"add":[["B2C sales","required","développer le marché résidentiel de ton"]]}
+{"k":"4ae3fa08d5926638","ids":["498591ce14"],"drop":[],"add":[]}
+{"k":"4ae448f1dd7403a9","ids":["f3770d6f42"],"drop":[],"add":[]}
+{"k":"4ae482816060d5ce","ids":["7f9a3fa131"],"drop":["Procurement","Help desk ticketing"],"add":[["Customer success","task","Provide fans and customers with outstanding service"]]}
+{"k":"4ae57f845a4de67b","ids":["5a731d81aa"],"drop":["Construction and estimating"],"add":[["Food safety and hospitality","task","keep the bakery clean"]]}
+{"k":"4ae7a2efce3f4f67","ids":["9054365422"],"drop":["Sales","Loss prevention and investigations","Project closure"],"add":[]}
+{"k":"4ae8ea89c82890a5","ids":["2d953f360d"],"drop":["Management"],"add":[["Bookkeeping software skills","required","databases, and accounting software"]]}
+{"k":"4aee4a663ac59d12","ids":["693a2cf790"],"drop":["Software development","Retail operations"],"add":[]}
+{"k":"4af0c97d7b1516e9","ids":["833d728ab8"],"drop":["Marketing","Tailoring and alterations","Earthworks","Hydraulic structures","Software development","Accounts payable and receivable","Change management","Metrology and inspection","Sales","Proactivity","Healthcare and clinical","Management consulting"],"add":[["Professional engineer","required","Licensed as a Professional Engineer in Ontario"]]}
+{"k":"4af313f97bcaab80","ids":["3b76ab79dd"],"drop":["Construction claims","Financial regulation","Accountability"],"add":[]}
+{"k":"4af91dd40a924060","ids":["b6b412c5b1"],"drop":["Home care"],"add":[]}
+{"k":"4afebb328c77e378","ids":["857de1c1c7"],"drop":["Production line startup","Training and development"],"add":[]}
+{"k":"4b10e9bb716272d1","ids":["5fc19b96ee"],"drop":[],"add":[["Strategic thinking","required","deliver and execute quarterly strategic planning"]]}
+{"k":"4b16c46edbaa7b96","ids":["64b3968f32"],"drop":["Quality management","Financial analysis","Project execution and monitoring","Sales","Procurement"],"add":[["Document control (quality)","required","collection and production of documents"]]}
+{"k":"4b17606ff4c824ee","ids":["9b12341a51"],"drop":["Contracts and legal","DevOps and cloud","Learning agility","Management","Reading Comprehension"],"add":[["Legal administrative support","required","Provide administrative support such as scheduling"]]}
+{"k":"4b18a3290e166e38","ids":["83c0322ec8"],"drop":[],"add":[]}
+{"k":"4b1d300794f5434a","ids":["52e944f7bd"],"drop":["Financial analysis","Industrial controls and PLC","Reception and switchboard tools","Programming","Key account planning","Testing and validation"],"add":[["B2B sales","required","appels à froid en grand volume"]]}
+{"k":"4b1dcbdbe6242809","ids":["d611ce6c96"],"drop":["Personal financial planning","Accounts payable and receivable","Project proposals","Growth strategy"],"add":[["Budgeting","required","manage their territory expenses, budgets"]]}
+{"k":"4b238cd21318e964","ids":["26f42cfdbf"],"drop":["Cryptocurrency and digital assets","Financial products","Trading and securities"],"add":[["Compliance","required","indirect tax compliance (GST/HST, QST, PST)"],["Financial accounting","required","month-end and quarter-end close"],["ERP","required","tax software, ERP systems"]]}
+{"k":"4b252b6cb107be3b","ids":["dbc690d5ab"],"drop":["Ecology field work","Maintenance and reliability"],"add":[["Driving licences","required","Must have a valid Driver Licence"]]}
+{"k":"4b347ca96ee82168","ids":["2640cf4247"],"drop":["Human resources","Social media and content"],"add":[]}
+{"k":"4b366c40f91c75f4","ids":["ef009dadfa"],"drop":["Healthcare and clinical"],"add":[]}
+{"k":"4b3b94e645a9366f","ids":["87aad08c49"],"drop":["Market research","Healthcare and clinical","Thermal and fluid systems","Recruitment"],"add":[["AutoCAD","required","proficient in AutoDesk Software Suite"]]}
+{"k":"4b3d1620f7a007f8","ids":["5967168072"],"drop":["Healthcare and clinical","Procurement","Sales","Go-to-market strategy","Human resources","Marketing"],"add":[["Due diligence (financial)","required","assessment through due diligence"]]}
+{"k":"4b448c75d50f49a9","ids":["7d65f82f13"],"drop":["Food safety and hospitality"],"add":[["Retail customer service","required","high level of customer service"],["Loss prevention and investigations","required","Ensuring Loss prevention best practices"]]}
+{"k":"4b486cc8de3464dc","ids":["1544340b2d"],"drop":[],"add":[["Data analysis","task","Analyze experimental and observational data"]]}
+{"k":"4b4aa1737b03d5e1","ids":["a3b98fec01"],"drop":["Agile and Scrum","Incident on-call operations"],"add":[["Technical writing","required","clear technical communication through runbooks"]]}
+{"k":"4b53dec0e3edef2a","ids":["a168a7e333"],"drop":["Recruitment","Computer hardware"],"add":[]}
+{"k":"4b592bcb963049e0","ids":["91454d270a"],"drop":["Mechanical drafting","Civil and structural engineering","Training and development"],"add":[["Blueprint and code reading","required","lecture de plans"]]}
+{"k":"4b59905c8d303c71","ids":["ae67753e20"],"drop":["Accountability","Month-end close","Microsoft Office"],"add":[]}
+{"k":"4b60e37d928d7f88","ids":["2f94ec50c1"],"drop":[],"add":[]}
+{"k":"4b7167fe96049094","ids":["1fd113c418"],"drop":[],"add":[["Laboratory safety","task","Maintain a safe working environment"],["Standard operating procedures","task","Standard Operating Procedures (SOPs)"],["Excel","task","MS Word & Excel Software"],["Troubleshooting","task","Perform basic troubleshooting"]]}
+{"k":"4b71da98e02880b2","ids":["f9dbdda7a7"],"drop":["Entrepreneurial spirit","IT support","Software development","Synthesis","Dashboards","Google Workspace","Public administration","Architecture","Diversity and inclusion","JavaScript and TypeScript"],"add":[]}
+{"k":"4b72eab236563fad","ids":["7905e55090"],"drop":[],"add":[]}
+{"k":"4b73e41c2f981a1f","ids":["8ddfd2b9f8"],"drop":["CRM tools","Mining engineering","Recruitment","Freelancer and provider management"],"add":[["PMP","required","PMP or CSM certification"],["Scrum certification","required","PMP or CSM certification"]]}
+{"k":"4b7655fc524fbc03","ids":["d45f829b08"],"drop":["Sales","Accountability","Proactivity","Software development","Accounting","Financial analysis"],"add":[["API design and documentation","required","technical foundation across APIs"],["Technical writing","asset","process guides"]]}
+{"k":"4b7d3d09257e1343","ids":["e8719c4d87"],"drop":["Marketing","Sales","Second-hand and resale","SQL"],"add":[["Go","required","Languages: Go, Python, Scala"]]}
+{"k":"4b90806b4b3fb2e3","ids":["27be0d370c","b80420943a"],"drop":["Management information systems","Valuation methods","Diversity and inclusion","C and C++","Customer needs analysis"],"add":[["Accessibility design","asset","Notions d'accessibilité Web"]]}
+{"k":"4b91cbd29830bb2f","ids":["9edab5f672"],"drop":["Onboarding","Respiratory therapy"],"add":[["Infection control audits","required","veiller au maintien de l'asepsie"]]}
+{"k":"4b94217d29eee177","ids":["18ad1df07e"],"drop":["Proactivity"],"add":[]}
+{"k":"4b960f9793635d83","ids":["3755dbddc7"],"drop":["Earthworks","Employee and labour relations","Market research","Microsoft Office","Public health","Human resources"],"add":[["SQL","asset","Prior experience with Azure ML, SQLServer ML"]]}
+{"k":"4b9943115c952511","ids":["bd2803c276"],"drop":["Performing arts","Branding"],"add":[["Business strategy","required","définir et de mettre en œuvre la stratégie"]]}
+{"k":"4ba3666d0e8b1f0a","ids":["0f209e433c","1ec6b9de05"],"drop":["B2C sales","Customer needs analysis"],"add":[["Technical writing","required","Excellente capacité de documentation technique"]]}
+{"k":"4ba67b511c62098f","ids":["aa7f760ad0"],"drop":["Networking","Telecommunications","Environmental sustainability"],"add":[["Engineering degrees","required","Bachelor’s Degree in Construction Science"],["Construction safety","required","renewable energy projects safely"]]}
+{"k":"4ba8d05ac2900b79","ids":["d36377497b"],"drop":[],"add":[["Product design","required","5+ years of product management experience"],["Data analysis","required","you are comfortable in the data"]]}
+{"k":"4bab6c014426989a","ids":["d1f6ad3dc5"],"drop":["Market research"],"add":[["Quality control","required","Perform quality assurance (QA)"]]}
+{"k":"4bb460074e1ccac2","ids":["681eacea74"],"drop":["Healthcare and clinical","Grading and feedback","Industrial IoT platforms","Industrial controls and PLC","Statistical process control"],"add":[]}
+{"k":"4bb544a9bb4a13e2","ids":["a83f1f1549"],"drop":["Marketing","Works under pressure"],"add":[["Product design","required","Staff Product Manager Governance"]]}
+{"k":"4bb6b99adc31c266","ids":["9e24d211dd"],"drop":["Food safety and hospitality"],"add":[]}
+{"k":"4bb884b7f8d1f80c","ids":["282d5e0d8e","c597fec7d8"],"drop":["Enthusiasm","Omnichannel retail","Food safety and hospitality"],"add":[]}
+{"k":"4bbcf7a18ece49b7","ids":["3734fa36e1"],"drop":["Accounting"],"add":[]}
+{"k":"4bbf989f7a00a83e","ids":["0a07801114"],"drop":["Sales","Accounting"],"add":[["Risk management","task","addresses heightened risk elements"]]}
+{"k":"4bc026f8a0c4bd70","ids":["d72a2d9c24"],"drop":["Programming","Business model design","JavaScript and TypeScript","Software development","Healthcare and clinical","Privacy and data protection"],"add":[["Technical writing","task","Build strong design documentation"]]}
+{"k":"4bc44a2c59aa8dcf","ids":["65d19e68ec"],"drop":["Hotel operations","Management"],"add":[]}
+{"k":"4bc7f407a434fffb","ids":["43072747c7"],"drop":["Materials engineering"],"add":[]}
+{"k":"4bcd9557f7645973","ids":["63b667409d"],"drop":[],"add":[["Driving licences","required","Valid driver's license"]]}
+{"k":"4bcda14382b09675","ids":["8b40d1a4ea"],"drop":["Loss prevention and investigations"],"add":[]}
+{"k":"4bcdb51bb94a24bf","ids":["eab2d21a63"],"drop":[],"add":[["DevOps and cloud","required","Terraform, Kubernetes"]]}
+{"k":"4bd365a4b51bae0a","ids":["e997f27f9f"],"drop":[],"add":[]}
+{"k":"4bd5e58a67718ff2","ids":["c9e1302208"],"drop":["Sales proposals","Recruitment","SEO and paid media","Market research"],"add":[]}
+{"k":"4bd902dea39efa0e","ids":["fbb802378c"],"drop":[],"add":[]}
+{"k":"4be1665f3c151ea4","ids":["685930ad41"],"drop":["React","Risk management","Databases","Programming","Compensation and benefits"],"add":[]}
+{"k":"4be2f4988c98a147","ids":["49cf6130d4"],"drop":["Candidate experience","Recruitment"],"add":[["Financial statements analysis","task","NAV, financial statements and associated reports"]]}
+{"k":"4be35178acfc8711","ids":["f2b3eb5507"],"drop":["Tourism"],"add":[["Business administration","asset","Diploma or certificate in business administration"]]}
+{"k":"4bea02a94eaf9cba","ids":["963496e952"],"drop":["Machine setup"],"add":[["Negotiation","required","negotiating large-scale broadcast and direct digital"]]}
+{"k":"4bf03483471fe85b","ids":["610fcdd86d"],"drop":[],"add":[["Technical writing","task","Create and maintain technical design documentation"]]}
+{"k":"4bf3b9c69aa9cb84","ids":["82c66dc186"],"drop":[],"add":[["Ordre professionnel","required","Membre en règle de l' OPIQ"]]}
+{"k":"4c03c20188e880c8","ids":["331294b953"],"drop":["Food safety and hospitality","Labour market analysis"],"add":[]}
+{"k":"4c07a4b682b44b76","ids":["90a0a9834b"],"drop":[],"add":[]}
+{"k":"4c0b944b4e38fff7","ids":["ac3a74d3e1"],"drop":[],"add":[["Cash office","asset","handling cash, credit card and debit"]]}
+{"k":"4c0ee91639097a5e","ids":["2695a79154"],"drop":[],"add":[["Academic research","required","conduct research on hypersonic technologies"]]}
+{"k":"4c193a2f792b3107","ids":["6d92331a10"],"drop":["Construction and estimating"],"add":[["Technical writing","required","Prepare, review and maintain project documentation"],["PMP","asset","Project Management Professional (PMP) preferred"]]}
+{"k":"4c1addc2cedd2101","ids":["c6a6c76f4b"],"drop":["Language levels (CEFR)"],"add":[["Cost-benefit analysis for engineering","required","études coûts-bénéfices"]]}
+{"k":"4c1e610b4dcd4cb9","ids":["e1fc1e18d2"],"drop":["Compensation and benefits"],"add":[["API design and documentation","required","building backend services and APIs"]]}
+{"k":"4c29a41af760594b","ids":["169c55ec03","8a453670b3","ae4d38ebb7"],"drop":["Recruitment","Public consultation","Compilers and languages","Synthesis","Machine learning and AI","Sales"],"add":[["Business administration","asset","diplôme en Administration/Finance"],["Customer success","required","soutien à la clientèle"]]}
+{"k":"4c2bab9d0b6c4573","ids":["7f0b1e00c1","f082fa18d8"],"drop":["Travel booking"],"add":[["SEO and paid media","required","GA4, SEO and email marketing"],["Email platforms","required","SEO and email marketing"],["CRM tools","required","HubSpot or a comparable CRM"]]}
+{"k":"4c32d1c5acef632d","ids":["0d2d05d487"],"drop":["Tourism","Proactivity","Management","Recruitment","Microfinance and development finance"],"add":[]}
+{"k":"4c354d80fba2a0b8","ids":["0c122e016f"],"drop":["Accountability","Supplier quality","Learning agility","Proactivity","Works under pressure","Infrastructure"],"add":[]}
+{"k":"4c41e70a35fe9b61","ids":["c9527e88c4"],"drop":[],"add":[]}
+{"k":"4c4a64ac40ab90c2","ids":["ea30c74674"],"drop":["Law enforcement","Military service","Quality management","Cybersecurity"],"add":[["Driving licences","asset","valid Nova Scotia's Driver's License"]]}
+{"k":"4c4c53587e69451c","ids":["771075fdf0"],"drop":["Ecology field work","Turbomachinery","Recruitment","Onboarding"],"add":[["Electrical maintenance","required","maintenance of high voltage equipment"]]}
+{"k":"4c4e3d1ef92e8552","ids":["56d8f2c4d7"],"drop":["Sales","Compliance"],"add":[]}
+{"k":"4c4e95f573649dc8","ids":["bf391c18af"],"drop":["Statistical analysis","Curiosity","Results orientation","Synthesis","Negotiation"],"add":[]}
+{"k":"4c5a92f032591df8","ids":["c962810f04","e509f036e5"],"drop":[],"add":[["Troubleshooting","required","Diagnostiquer et résoudre les problèmes techniques"]]}
+{"k":"4c5d11c1ac192706","ids":["cfe1226370"],"drop":["Credit analysis and lending","Insurance underwriting","Team management","Recruitment"],"add":[["Financial statements analysis","required","strategic and performance management processes"]]}
+{"k":"4c670819faa5154b","ids":["d84c39dabc"],"drop":["Marketing","Persuasion and influence","Market research"],"add":[["B2B sales","required","full sales cycle for SMB accounts"]]}
+{"k":"4c6ed032593c6b89","ids":["3a8ba66cb4"],"drop":["Auditing"],"add":[["Bookkeeping software skills","required","Proficient in the use of Sage 50"]]}
+{"k":"4c78e7570dc8b7f3","ids":["d0f3a38000"],"drop":["Accounting","Indigenous languages","Indigenous relations","Healthcare and clinical","Cryptocurrency and digital assets"],"add":[["Technical writing","required","Documenter de manière exhaustive les outils"]]}
