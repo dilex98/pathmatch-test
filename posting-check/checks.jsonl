@@ -5463,3 +5463,17 @@
 {"k":"637c3371482c145b","ids":["c2879bdf9a"],"drop":["Budgeting","Infrastructure","Accountability","Recruitment","Retail operations"],"add":[]}
 {"k":"637c676a3385f28a","ids":["c8e5f94f69"],"drop":["Ecology field work","Automation","Maintenance and reliability"],"add":[["Driving licences","required","Must have a valid Driver Licence"]]}
 {"k":"637cf7183fb680d5","ids":["2401733d75"],"drop":["Programming","Freelancer and provider management","Project closure","Bullwhip effect and coordination","Project management","Public transit planning"],"add":[]}
+{"k":"637e204b30a9d670","ids":["b8689cf89d"],"drop":["Software development","Retail operations","Excel","Machine elements","Works under pressure","Proactivity","Compensation and benefits"],"add":[["Employment services","required","regulatory, employment and privacy matters"]]}
+{"k":"63806e533897f9b4","ids":["505bcc6d6a","abc9bd6755","af5c7416c0","dbd9d5eaed"],"drop":["IT vendor management","Accounting","Technical drawings"],"add":[["Driving licences","required","Valid driver’s license"]]}
+{"k":"63818596d107c2d3","ids":["135eca1c71"],"drop":["Public policy implementation"],"add":[["Technical writing","required","create engaging digital training content"],["Training and development","required","Senior Training & Development Consultant"]]}
+{"k":"638200fa21709c20","ids":["e46f66f515"],"drop":["Compensation and benefits"],"add":[]}
+{"k":"638b900ed41e3fb1","ids":["50dd51f9ab"],"drop":["Benefits realization","Digital Literacy","ERP"],"add":[["Driving licences","required","Valid driver’s license"]]}
+{"k":"63909b61f8d74ed6","ids":["ae0cb6d3fd"],"drop":["Works under pressure","Food safety and hospitality","Management","Labour market analysis"],"add":[["Retail selling","required","visual merchandising"]]}
+{"k":"6398943cc5947c67","ids":["37934948db"],"drop":["Accounting","Maintenance and reliability","Works under pressure"],"add":[]}
+{"k":"639f34b0036d8a34","ids":["ec94d4e85b"],"drop":["Procurement","Software development","Works under pressure","Adult education","Personal financial planning"],"add":[["Job analysis","required","clarify business needs, role outcomes"]]}
+{"k":"63a17fb04c8f6d17","ids":["54c86c3227","5d2f230ecf"],"drop":["Agile and Scrum","Industrial IoT platforms","Construction and estimating","Retail customer service"],"add":[["Technical writing","required","Evaluating I&C documentation"]]}
+{"k":"63a48be5bd605558","ids":["fa049cfa31"],"drop":["Learning agility"],"add":[]}
+{"k":"63a5622d644d314f","ids":["248dce4219"],"drop":["Compliance","Tableau"],"add":[["Health professional licences","required","Membre en règle et inscription valide"]]}
+{"k":"63a860d1f83930b9","ids":["407c449f0f"],"drop":["Database updates"],"add":[]}
+{"k":"63b2a23bf725ce09","ids":["3714a7e57c"],"drop":["Grounding and bonding","Change management","Earthworks","Data scraping APIs","KPIs","Digital transformation","Production line startup","Technical drawings","Mechanical design","Valuation methods","Personal financial planning"],"add":[["API design and documentation","required","high-level and low-level designs covering application components, APIs"]]}
+{"k":"63b994009af226cb","ids":["0d07166b21"],"drop":["Back of house"],"add":[]}
