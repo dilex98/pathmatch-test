@@ -7433,3 +7433,19 @@
 {"k":"8f2aa2167ac8cdbb","ids":["090244dc5c"],"drop":["Financial analysis","Marketing","Recruitment"],"add":[["Emergency medical response","required","Marine Advanced First Aid and CPR"]]}
 {"k":"8f2f60403e16b780","ids":["248b9c6175"],"drop":["Mechanical design","Management"],"add":[["Technical writing","required","Develop and maintain design documentation"]]}
 {"k":"8f33435a9bb29ac3","ids":["87b26e2327"],"drop":[],"add":[["Electrical maintenance","required","mechanical, electrical, hydraulic, and pneumatic systems"]]}
+{"k":"8f36d7870758034f","ids":["1ba749d519"],"drop":["Market research"],"add":[["Food safety and hospitality","task","Mejuri brand standards of visual presentation"],["KPIs","required","meet and exceed key performance indicators"]]}
+{"k":"8f37922144a788f4","ids":["c0a33d42f1"],"drop":["Software development","Month-end close","Personal financial planning","Management consulting","Compensation and benefits","Employee and labour relations","Proactivity","Recruitment"],"add":[["Technical writing","required","present technical information, both written and verbally"]]}
+{"k":"8f3904c8f721470c","ids":["7740acbca4"],"drop":["Machine learning and AI"],"add":[]}
+{"k":"8f3a5997ac6655ac","ids":["aa66207eac"],"drop":[],"add":[["CAD and engineering software","required","using CAD/CAM software"],["GD&T","required","geometric dimensioning and tolerancing (GD&T)"],["5S","task","housekeeping, 5S, and continuous improvement"]]}
+{"k":"8f3be809bf9c8203","ids":["66e8870c5e"],"drop":["Program and service delivery","Proactivity","Accountability"],"add":[["Customer success","required","sales, professional services, and customer success"],["Contract negotiation (legal)","required","commercial discussions, contract negotiations, and revenue"]]}
+{"k":"8f3fd5156d658fbd","ids":["4e586471d8"],"drop":["SQL","Kaggle and competitions","Works under pressure","Cybersecurity","Data analysis","Electrical engineering","KPIs","Earthworks"],"add":[]}
+{"k":"8f4842cc3761f8be","ids":["2298e93ad1"],"drop":["Data scraping APIs","KPIs","Business analysis","Electrical engineering","Sales proposals","Sales"],"add":[]}
+{"k":"8f4962b5dfeb31d4","ids":["0fbec27c20"],"drop":["Metrology and inspection","Electrical engineering","Electronic signature and forms","Construction and estimating","Compensation and benefits"],"add":[["Construction safety","required","applicable Contract, Client Standards, Provincial and Federal"]]}
+{"k":"8f54dec3fc8794e5","ids":["673ad4de26"],"drop":["Onboarding"],"add":[["Customer success","task","outstanding customer experience"],["Active listening","required","active listening abilities"]]}
+{"k":"8f5d1dd281881071","ids":["617ba7361f"],"drop":[],"add":[["AI agents","asset","Experience with AI agents"]]}
+{"k":"8f614db359df8248","ids":["2d015baf2f"],"drop":["Life and career coaching","Software development","Compensation and benefits","Training and development"],"add":[]}
+{"k":"8f645eb92e04a19f","ids":["a3b550c9e0"],"drop":["Excel"],"add":[["Team management","required","developing a high-performing team"]]}
+{"k":"8f6c9081fa7adb8e","ids":["613acf517b"],"drop":["Web performance and SEO tech","Embedded protocols","Compensation and benefits","Healthcare and clinical","Social entrepreneurship"],"add":[["Cybersecurity","asset","Knowledge of cybersecurity principles"],["Technical writing","required","clear communication with stakeholders"]]}
+{"k":"8f705ee21ed5d9bd","ids":["79ccff452d"],"drop":["Food safety and hospitality","Labour market analysis"],"add":[]}
+{"k":"8f708fcb6797a5c4","ids":["46ca4b4c8b"],"drop":["Month-end close"],"add":[["Financial statements analysis","required","prepare working papers and financial statements"]]}
+{"k":"8f843680507a42a2","ids":["c9fe9e05bd"],"drop":["Industrial controls and PLC"],"add":[]}
