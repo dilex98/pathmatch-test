@@ -5477,3 +5477,27 @@
 {"k":"63a860d1f83930b9","ids":["407c449f0f"],"drop":["Database updates"],"add":[]}
 {"k":"63b2a23bf725ce09","ids":["3714a7e57c"],"drop":["Grounding and bonding","Change management","Earthworks","Data scraping APIs","KPIs","Digital transformation","Production line startup","Technical drawings","Mechanical design","Valuation methods","Personal financial planning"],"add":[["API design and documentation","required","high-level and low-level designs covering application components, APIs"]]}
 {"k":"63b994009af226cb","ids":["0d07166b21"],"drop":["Back of house"],"add":[]}
+{"k":"63bde917cba7910a","ids":["d301c108b8"],"drop":["Accountability","Category and assortment","Learning agility","Problem-solving methodologies"],"add":[["Technical writing","required","translate deep technical or scientific work"],["Crisis communication","asset","story needs to be actively repositioned"]]}
+{"k":"63c497a75cb48785","ids":["908a86b40c"],"drop":["Data analysis","KPIs","SQL","Accountability","Proactivity"],"add":[["API design and documentation","required","developing and launching APIs at scale"]]}
+{"k":"63c64a31529dafc3","ids":["d78d6cc60a"],"drop":["Accountability","Learning agility","Decision analysis","Compliance"],"add":[["Mechanical design","required","Support the design, build, and testing"]]}
+{"k":"63c8c176529a9c89","ids":["e0b085cb92"],"drop":["Food safety and hospitality","Culinary arts"],"add":[]}
+{"k":"63c8c605e6a0ebf8","ids":["e852201dc3"],"drop":["Mobile backend services","Quality assurance"],"add":[["Creative writing","task","brief, review, and iterate on assets"]]}
+{"k":"63c9929546af5cd9","ids":["8c5ff72f3b"],"drop":["Machine learning and AI"],"add":[]}
+{"k":"63ccc69cfac83a65","ids":["5756ae625b"],"drop":["Team management"],"add":[["Technical writing","required","documenter et signaler les bogues"]]}
+{"k":"63d3199ee2e07298","ids":["d875b00fd3"],"drop":[],"add":[["Medical office procedures","required","administrative support for client admissions"]]}
+{"k":"63e11657a9724e3a","ids":["9ed6aca2a6"],"drop":["Production line startup","Mechanical design","Punctuality","Works under pressure","Enthusiasm"],"add":[["API design and documentation","required","compréhension des API RESTful"]]}
+{"k":"63e1c703cc7277ff","ids":["c996973ce4"],"drop":["Disability support","Proactivity"],"add":[]}
+{"k":"63f144406267ce1d","ids":["249737f073"],"drop":[],"add":[]}
+{"k":"63f5ab74d823e7d2","ids":["aa32bf5c17"],"drop":["Shared services","Punctuality"],"add":[]}
+{"k":"63f5ce500862e397","ids":["0f5946c3ce"],"drop":[],"add":[["Architecture","required","Experience architecting, developing, and testing"]]}
+{"k":"63f740f5d48e8194","ids":["ed62bb1ead"],"drop":[],"add":[["Food safety and hospitality","asset","familiarity with visual merchandising"]]}
+{"k":"63f7e1457ec74c28","ids":["5d0207be90","69e483347d","79013d89e0"],"drop":[],"add":[["Team management","required","Leading and developing a team"],["AI agents","required","Helping the team use AI intelligently"]]}
+{"k":"63fd48806b65b3b3","ids":["24c4ae0042"],"drop":["Agile and Scrum"],"add":[["Business administration","required","Bachelor’s degree in Engineering, Sciences, Business Administration"]]}
+{"k":"6417a9c58dfd3505","ids":["c781e08c35"],"drop":[],"add":[]}
+{"k":"641b2fbfe8ad3a41","ids":["a5e03c0a2d"],"drop":["Mechanical drafting","Project execution and monitoring"],"add":[["Construction and estimating","required","plateformes d’AutoCAD et de Civil3D"],["Hydraulics engineering","task","modèles numériques hydrauliques et hydrologiques"]]}
+{"k":"6421238dccb3806d","ids":["b270e7ecda"],"drop":["Financial analysis","Hotel operations","Networking"],"add":[["Driving licences","required","Valid BC’s Driver’s License"]]}
+{"k":"64247578a0456565","ids":["04a6822b33"],"drop":["Data analysis","Network optimization","Employee and labour relations"],"add":[]}
+{"k":"64250382bc4ac88b","ids":["8f994e353e"],"drop":[],"add":[["Endpoint management","required","endpoint and device security"],["Automation","required","create automation or workflows that use"]]}
+{"k":"643c9ef26743479b","ids":["e381f95df2"],"drop":[],"add":[]}
+{"k":"643fa7e542baac6c","ids":["ecaaab6935"],"drop":["Petrochemicals","Character design"],"add":[]}
+{"k":"64460537cc6140d2","ids":["af5e3ed5d9"],"drop":["Truck driving"],"add":[["Driving licences","required","Permis de conduire classe 5 valide"]]}
