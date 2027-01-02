@@ -29,15 +29,17 @@ const note = (page) => page.evaluate(() => (document.getElementById("liveNote") 
   const browser = await chromium.launch();
   try {
     console.log("L1. Postings load; the meaning model waits for them");
-    let { ctx, page } = await open(browser);
+    /* the list takes 12 s to come, as on a slow phone: without that, a model that does not wait goes unnoticed here */
+    let { ctx, page } = await open(browser, async (r) => { await new Promise((z) => setTimeout(z, 12000)); await r.continue(); });
     await page.waitForFunction(() => typeof DICT !== "undefined" && DICT && AI.strict, null, { timeout: 120000 });
     await page.evaluate((t) => { showPage("details"); $("paste").value = t; $("go").click(); }, CV);
     await page.waitForFunction(() => LIST_READY || /could not|could not be/i.test((document.getElementById("liveNote") || {}).textContent), null, { timeout: 300000, polling: 50 });
-    const jobsAt = await page.evaluate(() => performance.now()) - 200;   /* the check runs every 50 ms; allow for the round trip */
+/* the browser's own times: a stopwatch here runs late while the page is busy scoring (failed now and then until Jan 2) */
+    const jobsAt = await page.evaluate(() => { const e = performance.getEntriesByType("resource").filter((x) => /\/jobs\.json/.test(x.name) && x.responseEnd > 0); return e.length ? Math.min(...e.map((x) => x.responseEnd)) : null; });
     ok("the postings are listed", (await page.evaluate(() => JOBS.length)) > 1000, await note(page));
     await page.waitForFunction(() => typeof MEAN !== "undefined" && MEAN.t0 !== undefined, null, { timeout: 180000 }).catch(() => {});
     const t0 = await page.evaluate(() => (typeof MEAN !== "undefined" ? MEAN.t0 : null));
-    ok("the meaning model started only once the postings were in", t0 !== null && t0 >= jobsAt - 600, [t0, jobsAt]);
+    ok("the meaning model started only once the postings were in", t0 !== null && jobsAt !== null && t0 >= jobsAt, [t0, jobsAt]);
     await ctx.close();
 
     console.log("L2. The list cannot be downloaded");

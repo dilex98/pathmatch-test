@@ -397,3 +397,9 @@ tools/meaning_ensemble.py; report in meaning-ensemble/report.json. Rules were pi
 - Four CVs, before -> after: top 10 kept 10, 8, 8, 8; averages 51.5/48.4/45.6/62.2 -> 52.0/50.3/45.6/61.4. The lists hardly move; the gain is fewer false gaps. CV 4 gains a "Health and Safety Advisor", which does not fit.
 - Re-run `node tools/posting_check_apply.cjs ai-after` as more checks arrive. **After a refresh of jobs.json, in this order:** ai_postings.cjs, study_build.cjs, years_build.cjs, posting_check_apply.cjs.
 - Gemini jobs now retry when Google does not answer in time (two runs had stopped on it).
+
+## Gemini's removals: 6,410 postings (Jan 2, test copy)
+- 6,032 of 12,591 texts checked, about 500 requests and 2,000 postings a day. 8,148 more skills out; counted skills per checked posting 15.0 -> 13.9.
+- Hand check of 40 removals from the 4-per-request postings (Claude, not blind): of the 36 whose words could be shown, about 32 right. Wrong ones: "BI tools" (Dashboards), "Notions de bases de données" (Database management), "invoicing".
+- Four CVs: same top 10s and averages as on Dec 30.
+- tests/phone_load.test.js: its first check failed now and then because its stopwatch ran late while the page was busy. It now uses the browser's own download times and a job list slowed to 12 s; it fails on a copy where the model does not wait, and passed 5 of 5 on the real one.
